@@ -8,9 +8,11 @@ namespace JobsWebScraper.Services
 {
     public sealed class SeleniumScraper : IDisposable
     {
-        private readonly IWebDriver _driver;
-        private readonly Actions _actions;
-        private readonly IJavaScriptExecutor _ex;
+        // Chrome starts on first use, because some scrapers don't need it
+        private readonly Lazy<IWebDriver> _lazyDriver;
+        private IWebDriver _driver => _lazyDriver.Value;
+        private Actions _actions => new Actions(_driver);
+        private IJavaScriptExecutor _ex => (IJavaScriptExecutor)_driver;
         private readonly Random _rnd;
 
         public SeleniumScraper(bool headless = false)
@@ -24,9 +26,7 @@ namespace JobsWebScraper.Services
                 options.AddArgument("--window-size=1600,1200");
             }
 
-            _driver = new ChromeDriver(options);
-            _actions = new Actions(_driver);
-            _ex = (IJavaScriptExecutor)_driver;
+            _lazyDriver = new Lazy<IWebDriver>(() => new ChromeDriver(options));
             _rnd = new Random();
         }
 
@@ -55,8 +55,11 @@ namespace JobsWebScraper.Services
 
         public void Dispose()
         {
-            _driver.Quit();
-            _driver.Dispose();
+            if (_lazyDriver.IsValueCreated)
+            {
+                _driver.Quit();
+                _driver.Dispose();
+            }
         }
 
         /// <summary>Waits until at least one element matches. Returns an empty list if none appears in time.</summary>
