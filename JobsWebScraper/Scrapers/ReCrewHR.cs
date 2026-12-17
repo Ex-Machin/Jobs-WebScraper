@@ -7,13 +7,13 @@ namespace JobsWebScraper.Scrapers
 {
     class ReCrewHR : IScraper
     {
+
+        public List<Job> jobsLink { get; } = new List<Job>();
         // not enough offers to check pagination logic
         public async Task<List<Job>> Scrape(string url, SeleniumScraper scraper) {
             await scraper.GetHtmlAsync(url);
 
             ReadOnlyCollection<IWebElement> jobsList = await scraper.WaitForElementsAsync(By.XPath(".//div[@class='list-data']"));
-            
-            List<Job> jobsLink = new List<Job>();
             
             foreach (var job in jobsList)
             {

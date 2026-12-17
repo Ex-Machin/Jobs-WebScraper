@@ -7,11 +7,11 @@ namespace JobsWebScraper.Scrapers
 {
     class Alior : IScraper
     {
+        public List<Job> jobsLink { get; } = new List<Job>();
+
         public async Task<List<Job>> Scrape(string url, SeleniumScraper scraper)
         {
             await scraper.GetHtmlAsync(url);
-
-            List<Job> jobsLink = new List<Job>();
 
             var lastPageContainer = await scraper.WaitForElementAsync(By.XPath(".//ul[@class='pagination']//li[@class='item'][last()]//a"));
             string lastPage = lastPageContainer.GetAttribute("innerHTML").Split(" ")[3];

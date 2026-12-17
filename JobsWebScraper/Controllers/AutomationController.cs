@@ -28,8 +28,10 @@ namespace JobsWebScraper.Controllers
             // scrapers.Add("https://tfbank.teamtailor.com/jobs", new Tfbank());
             // scrapers.Add("https://klinikabocian.pl/klinika/kariera", new KlinikaBocian());
             // scrapers.Add("https://recrewhr.pl/oferty-pracy", new ReCrewHR());
-            scrapers.Add("https://careers.marsh.com/eu/en/poland-warsaw-opportunities", new Marsh());
+            // scrapers.Add("https://careers.marsh.com/eu/en/poland-warsaw-opportunities", new Marsh());
+            scrapers.Add("https://careers.hiab.com/go/Job-Listing/9554501/", new Hiab());
 
+        
             // var websitesForScraping = db.LoadWebsites();
 
             List<string> websitesForScraping = new List<string>  {
@@ -39,7 +41,8 @@ namespace JobsWebScraper.Controllers
                 // "https://tfbank.teamtailor.com/jobs",
                 // "https://klinikabocian.pl/klinika/kariera",
                 // "https://recrewhr.pl/oferty-pracy",
-                "https://careers.marsh.com/eu/en/poland-warsaw-opportunities"
+                // "https://careers.marsh.com/eu/en/poland-warsaw-opportunities",
+                "https://careers.hiab.com/go/Job-Listing/9554501/"
             };
 
             foreach (string website in websitesForScraping)

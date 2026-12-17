@@ -7,6 +7,7 @@ namespace JobsWebScraper.Scrapers
 {
     class Marsh : IScraper
     {
+        public List<Job> jobsLink { get; } = new List<Job>();
         public async Task<List<Job>> Scrape(string url, SeleniumScraper scraper)
         {
             await scraper.GetHtmlAsync(url);
@@ -16,9 +17,6 @@ namespace JobsWebScraper.Scrapers
 
             // clear default filters
             await scraper.ClickElementAsync(By.XPath(".//ppc-content[@key='clearAllFacets']"));
-
-
-            List<Job> jobsLink = new List<Job>();
 
             while (await scraper.isPresentInDom(By.XPath(".//a[@aria-label='View next page']")))
             {

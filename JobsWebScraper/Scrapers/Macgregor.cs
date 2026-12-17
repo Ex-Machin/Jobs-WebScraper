@@ -7,13 +7,12 @@ namespace JobsWebScraper.Scrapers
 {
     class Macgregor : IScraper
     {
+        public List<Job> jobsLink { get; } = new List<Job>();
         public async Task<List<Job>> Scrape(string url, SeleniumScraper scraper)
         {
             await scraper.GetHtmlAsync(url);
 
             var pagination = await scraper.WaitForElementsAsync(By.XPath(".//ul[@class='pagination']//li"));
-
-            List<Job> jobsLink = new List<Job>();
 
             ReadOnlyCollection<IWebElement> jobsList = await scraper.WaitForElementsAsync(By.XPath(".//tr[@class='data-row']"));
 

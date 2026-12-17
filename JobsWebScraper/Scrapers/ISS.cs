@@ -7,6 +7,7 @@ namespace JobsWebScraper.Scrapers
 {
     class ISS : IScraper
     {
+        public List<Job> jobsLink { get; } = new List<Job>();
         public async Task<List<Job>> Scrape(string url, SeleniumScraper scraper)
         {
             await scraper.GetHtmlAsync(url);
@@ -18,8 +19,6 @@ namespace JobsWebScraper.Scrapers
             int lastPagerCount = Int32.Parse(lastPagerEl.Text) - 1;
 
             ReadOnlyCollection<IWebElement> jobsList = await scraper.WaitForElementsAsync(By.XPath(".//tr[@class='skk_row_odd'] | .//tr[@class='skk_row_even']"));
-
-            List<Job> jobsLink = new List<Job>();
 
             foreach (var job in jobsList)
             {

@@ -9,7 +9,7 @@ namespace JobsWebScraper.Scrapers
 {
     class Hiab : IScraper
     {
-        private List<Job> jobsLink = new List<Job>();
+        public List<Job> jobsLink { get; } = new List<Job>();
 
         private async Task ScrapePage(SeleniumScraper scraper)
         {
@@ -41,7 +41,7 @@ namespace JobsWebScraper.Scrapers
                     WorkingType = workingType
                 };
 
-                this.jobsLink.Add(newJob);
+                jobsLink.Add(newJob);
             }
         }
 

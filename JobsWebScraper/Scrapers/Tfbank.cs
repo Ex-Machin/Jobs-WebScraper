@@ -7,6 +7,7 @@ namespace JobsWebScraper.Scrapers
 {
     class Tfbank : IScraper
     {
+        public List<Job> jobsLink { get; } = new List<Job>();
         public async Task<List<Job>> Scrape(string url, SeleniumScraper scraper) {
             await scraper.GetHtmlAsync(url);
 
@@ -22,8 +23,6 @@ namespace JobsWebScraper.Scrapers
             }
 
             ReadOnlyCollection<IWebElement> jobsList = await scraper.WaitForElementsAsync(By.XPath(".//ul[@id='jobs_list_container']//li"));
-            
-            List<Job> jobsLink = new List<Job>();
             
             foreach (var job in jobsList)
             {

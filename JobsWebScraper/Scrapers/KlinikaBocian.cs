@@ -5,16 +5,17 @@ using JobsWebScraper.Models;
 
 namespace JobsWebScraper.Scrapers
 {
+
     class KlinikaBocian : IScraper
     {
+        public List<Job> jobsLink { get; } = new List<Job>();
+        
         // Most probably this website doesn't have the pagination implemented yet
         public async Task<List<Job>> Scrape(string url, SeleniumScraper scraper) {
             await scraper.GetHtmlAsync(url);
 
             // Deny cookies
             await scraper.ClickElementAsync(By.Id("CybotCookiebotDialogBodyButtonDecline"));
-
-            List<Job> jobsLink = new List<Job>();
 
             ReadOnlyCollection<IWebElement> jobsList = await scraper.WaitForElementsAsync(By.ClassName("offer__item"));
 
