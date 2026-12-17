@@ -40,6 +40,8 @@ namespace JobsWebScraper.Controllers
                 ("https://nngroup.wd3.myworkdayjobs.com/WDExternal", new Workday("Nationale-Nederlanden")),
                 ("https://wilhelmsen.wd3.myworkdayjobs.com/Wilhelmsen", new Workday("Wilhelmsen")),
                 ("https://fujifilm.wd3.myworkdayjobs.com/Regional_External_Career", new Workday("Fujifilm")),
+                ("https://careers.smartrecruiters.com/WNSGlobalServices144", new SmartRecruiters("WNS")),
+                ("https://careers.smartrecruiters.com/Coface", new SmartRecruiters("Coface")),
             };
 
             var results = new List<ScrapeResult>();
