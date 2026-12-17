@@ -42,6 +42,8 @@ namespace JobsWebScraper.Controllers
                 ("https://fujifilm.wd3.myworkdayjobs.com/Regional_External_Career", new Workday("Fujifilm")),
                 ("https://careers.smartrecruiters.com/WNSGlobalServices144", new SmartRecruiters("WNS")),
                 ("https://careers.smartrecruiters.com/Coface", new SmartRecruiters("Coface")),
+                ("https://apply.workable.com/getresponse", new Workable("GetResponse")),
+                ("https://apply.workable.com/acoustic-3", new Workable("Acoustic")),
             };
 
             var results = new List<ScrapeResult>();
