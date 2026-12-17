@@ -13,7 +13,10 @@ namespace JobsWebScraper.Scrapers
             await scraper.GetHtmlAsync(url);
 
             // remove parent of shadow DOM element to unblock the view
-            await scraper.removeElementFromDOM(By.Id("usercentrics-cmp-ui"));
+            if (await scraper.isPresentInDom(By.Id("usercentrics-cmp-ui"), 5))
+            {
+                await scraper.removeElementFromDOM(By.Id("usercentrics-cmp-ui"));
+            }
 
             var lastPagerEl = await scraper.WaitForElementAsync(By.XPath(".//a[@class='skk_pager_last']"));
             int lastPagerCount = Int32.Parse(lastPagerEl.Text) - 1;
