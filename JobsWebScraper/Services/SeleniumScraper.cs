@@ -6,34 +6,24 @@ using System.Collections.ObjectModel;
 
 namespace JobsWebScraper.Services
 {
-    public class SeleniumScraper
+    public sealed class SeleniumScraper : IDisposable
     {
         private readonly IWebDriver _driver;
         private readonly Actions _actions;
         private readonly IJavaScriptExecutor _ex;
         private readonly Random _rnd;
 
-        public SeleniumScraper()
+        public SeleniumScraper(bool headless = false)
         {
-            // close previous sessions (if any)
-            try
-            {
-                Dispose();
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"no previous sessions: {ex.ToString()}");
-            }
-
             var options = new ChromeOptions();
 
-            //options.AddArgument("--headless"); // for testing
-            // Explicit local driver service so Selenium never invokes its
-            // bundled selenium-manager (which phones home to GitHub to
-            // resolve/download a matching geckodriver) - avoids a multi-minute
-            // hang against the domain-allowlist firewall for no benefit, since
-            // a matching geckodriver is already installed locally.
-            // var service = ChromeDriverService.CreateDefaultService("/home/ian/.local/bin");
+            if (headless)
+            {
+                options.AddArgument("--headless=new");
+                // The headless default is small enough to trigger mobile layouts.
+                options.AddArgument("--window-size=1600,1200");
+            }
+
             _driver = new ChromeDriver(options);
             _actions = new Actions(_driver);
             _ex = (IJavaScriptExecutor)_driver;
@@ -65,8 +55,8 @@ namespace JobsWebScraper.Services
 
         public void Dispose()
         {
-            _driver?.Quit();
-            _driver?.Dispose();
+            _driver.Quit();
+            _driver.Dispose();
         }
 
         /// <summary>Waits until at least one element matches. Returns an empty list if none appears in time.</summary>

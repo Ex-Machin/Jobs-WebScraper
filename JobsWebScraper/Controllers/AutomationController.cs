@@ -13,9 +13,11 @@ namespace JobsWebScraper.Controllers
     {
         private readonly MyAPIContext _context;
         private readonly ILogger<AutomationController> _logger;
+        private readonly IConfiguration _configuration;
 
-        public AutomationController(MyAPIContext context, ILogger<AutomationController> logger)
+        public AutomationController(MyAPIContext context, ILogger<AutomationController> logger, IConfiguration configuration)
         {
+            _configuration = configuration;
             _context = context;
             _logger = logger;
         }
@@ -23,7 +25,7 @@ namespace JobsWebScraper.Controllers
         [HttpPost("all")]
         public async Task<ActionResult<List<ScrapeResult>>> Post()
         {
-            SeleniumScraper scraperInstance = new SeleniumScraper();
+            using var scraperInstance = new SeleniumScraper(_configuration.GetValue<bool>("Scraper:Headless"));
 
             var scrapers = new List<(string Url, IScraper Scraper)>
             {
