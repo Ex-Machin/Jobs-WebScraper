@@ -1,3 +1,5 @@
+using JobsWebScraper.Models;
+
 namespace JobsWebScraper.Web.Services
 {
     /// <summary>
@@ -13,10 +15,12 @@ namespace JobsWebScraper.Web.Services
             _http = http;
         }
 
-        public async Task TriggerScrapeAsync(CancellationToken cancellationToken = default)
+        public async Task<List<ScrapeResult>> TriggerScrapeAsync(CancellationToken cancellationToken = default)
         {
             var response = await _http.PostAsync("api/automation/all", null, cancellationToken);
             response.EnsureSuccessStatusCode();
+
+            return await response.Content.ReadFromJsonAsync<List<ScrapeResult>>(cancellationToken) ?? [];
         }
     }
 }

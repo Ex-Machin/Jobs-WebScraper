@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using JobsWebScraper.Services;
 using JobsWebScraper.Scrapers;
 using JobsWebScraper.Models;
@@ -12,52 +12,74 @@ namespace JobsWebScraper.Controllers
     public class AutomationController : ControllerBase
     {
         private readonly MyAPIContext _context;
-        public AutomationController(MyAPIContext context)
+        private readonly ILogger<AutomationController> _logger;
+
+        public AutomationController(MyAPIContext context, ILogger<AutomationController> logger)
         {
             _context = context;
+            _logger = logger;
         }
+
         [HttpPost("all")]
-        public async Task<IActionResult> Post()
+        public async Task<ActionResult<List<ScrapeResult>>> Post()
         {
             SeleniumScraper scraperInstance = new SeleniumScraper();
 
-            var scrapers = new Dictionary<string, IScraper>();
-            // scrapers.Add("https://careers.macgregor.com/search", new Macgregor());
-            // scrapers.Add("https://www.aliorbank.pl/dodatkowe-informacje/kariera/aktualne-oferty-pracy.html", new Alior());
-            // scrapers.Add("https://www.pl.issworld.com/kariera/oferty-pracy#skk-container", new ISS());
-            // scrapers.Add("https://tfbank.teamtailor.com/jobs", new Tfbank());
-            // scrapers.Add("https://klinikabocian.pl/klinika/kariera", new KlinikaBocian());
-            // scrapers.Add("https://recrewhr.pl/oferty-pracy", new ReCrewHR());
-            // scrapers.Add("https://careers.marsh.com/eu/en/poland-warsaw-opportunities", new Marsh());
-            scrapers.Add("https://careers.hiab.com/go/Job-Listing/9554501/", new Hiab());
-
-        
-            // var websitesForScraping = db.LoadWebsites();
-
-            List<string> websitesForScraping = new List<string>  {
-                // "https://careers.macgregor.com/search",
-                // "https://www.aliorbank.pl/dodatkowe-informacje/kariera/aktualne-oferty-pracy.html",
-                // "https://www.pl.issworld.com/kariera/oferty-pracy#skk-container",
-                // "https://tfbank.teamtailor.com/jobs",
-                // "https://klinikabocian.pl/klinika/kariera",
-                // "https://recrewhr.pl/oferty-pracy",
-                // "https://careers.marsh.com/eu/en/poland-warsaw-opportunities",
-                "https://careers.hiab.com/go/Job-Listing/9554501/"
+            var scrapers = new List<(string Url, IScraper Scraper)>
+            {
+                // ("https://careers.macgregor.com/search", new Macgregor()),
+                // ("https://www.aliorbank.pl/dodatkowe-informacje/kariera/aktualne-oferty-pracy.html", new Alior()),
+                // ("https://www.pl.issworld.com/kariera/oferty-pracy#skk-container", new ISS()),
+                // ("https://tfbank.teamtailor.com/jobs", new Tfbank()),
+                // ("https://klinikabocian.pl/klinika/kariera", new KlinikaBocian()),
+                // ("https://recrewhr.pl/oferty-pracy", new ReCrewHR()),
+                // ("https://careers.marsh.com/eu/en/poland-warsaw-opportunities", new Marsh()),
+                ("https://careers.hiab.com/go/Job-Listing/9554501/", new Hiab()),
             };
 
-            foreach (string website in websitesForScraping)
+            var results = new List<ScrapeResult>();
+
+            foreach (var (url, scraper) in scrapers)
             {
-                var scraper = scrapers[website];
+                string company = scraper.GetType().Name;
 
-                List<Job> jobs = await scraper.Scrape(website, scraperInstance);
+                try
+                {
+                    List<Job> jobs = await scraper.Scrape(url, scraperInstance);
 
-                // delete eveything to make sure everything is up to date
-                await _context.Job.Where(j => j.Company == scraper.GetType().Name).ExecuteDeleteAsync();
-                _context.Job.AddRange(jobs);
-                await _context.SaveChangesAsync();
+                    if (jobs.Count == 0)
+                    {
+                        // More likely a slow or changed page than a company with no openings.
+                        _logger.LogWarning("{Company}: no jobs found, keeping the saved ones", company);
+                        results.Add(new ScrapeResult(company, 0, "No jobs found, kept the saved ones"));
+                        continue;
+                    }
+
+                    await ReplaceJobs(company, jobs);
+                    results.Add(new ScrapeResult(company, jobs.Count, null));
+                }
+                catch (Exception ex)
+                {
+                    // One broken website must not stop the others.
+                    _logger.LogError(ex, "{Company}: scraping failed", company);
+                    _context.ChangeTracker.Clear();
+                    results.Add(new ScrapeResult(company, 0, "Scraping failed, see the API log"));
+                }
             }
 
-            return Ok();
+            return Ok(results);
+        }
+
+        /// <summary>Replaces the company's jobs in one transaction, so a failed insert keeps the old ones.</summary>
+        private async Task ReplaceJobs(string company, List<Job> jobs)
+        {
+            await using var transaction = await _context.Database.BeginTransactionAsync();
+
+            await _context.Job.Where(j => j.Company == company).ExecuteDeleteAsync();
+            _context.Job.AddRange(jobs);
+            await _context.SaveChangesAsync();
+
+            await transaction.CommitAsync();
         }
     }
 }
