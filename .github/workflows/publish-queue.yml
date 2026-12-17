@@ -1,0 +1,56 @@
+name: Publish queued commits
+
+# Moves one commit per run from the "queue" branch to master, oldest first.
+# Each commit has to build before it is pushed. When the queue is empty, the run does nothing.
+on:
+  schedule:
+    # Times are UTC (Poland is UTC+1 in winter). 18-20 December only.
+    - cron: "17 8 18-20 12 *"
+    - cron: "43 12 18-20 12 *"
+    - cron: "26 17 18-20 12 *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-queue
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Apply the next queued commit
+        id: next
+        run: |
+          # "+" marks commits whose changes are not on master yet.
+          sha=$(git cherry HEAD origin/queue | awk '$1 == "+" { print $2; exit }')
+          if [ -z "$sha" ]; then
+            echo "The queue is empty."
+            exit 0
+          fi
+
+          git config user.name "$(git show -s --format=%an "$sha")"
+          git config user.email "$(git show -s --format=%ae "$sha")"
+          git cherry-pick "$sha"
+          git commit --amend --no-edit --reset-author
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-dotnet@v5
+        if: steps.next.outputs.sha
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build
+        if: steps.next.outputs.sha
+        run: dotnet build JobsWebScraper.slnx --configuration Release
+
+      - name: Push to master
+        if: steps.next.outputs.sha
+        run: git push origin HEAD:master
