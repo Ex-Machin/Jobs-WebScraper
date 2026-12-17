@@ -21,8 +21,8 @@ namespace JobsWebScraper.Scrapers
                 var titleLink = job.FindElement(By.ClassName("jobTitle-link"));
                 var title = titleLink.GetAttribute("innerHTML");
                 string link = titleLink.GetAttribute("href") ?? "";
-                string department = job.FindElement(By.ClassName("jobFacility")).Text;
-                string[] location = job.FindElement(By.XPath(".//span[@class='jobLocation']")).Text.Split(',');
+                string department = job.FindElement(By.XPath(".//td[contains(@class, 'colFacility')]")).Text;
+                string[] location = job.FindElement(By.XPath(".//td[contains(@class, 'colLocation')]")).Text.Split(',');
                 string city = location[0];
                 DateTime? datePublished = null;
                 string workingType = "";
@@ -53,8 +53,8 @@ namespace JobsWebScraper.Scrapers
                     var titleLink = job.FindElement(By.ClassName("jobTitle-link"));
                     var title = titleLink.GetAttribute("innerHTML");
                     string link = titleLink.GetAttribute("href") ?? "";
-                    string department = job.FindElement(By.ClassName("jobFacility")).Text;
-                    string[] location = job.FindElement(By.XPath(".//span[@class='jobLocation']")).Text.Split(',');
+                    string department = job.FindElement(By.XPath(".//td[contains(@class, 'colFacility')]")).Text;
+                    string[] location = job.FindElement(By.XPath(".//td[contains(@class, 'colLocation')]")).Text.Split(',');
                     string city = location[0];
                     DateTime? datePublished = null;
                     string workingType = "";

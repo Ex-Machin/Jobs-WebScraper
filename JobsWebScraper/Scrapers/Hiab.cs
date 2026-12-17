@@ -2,8 +2,7 @@ using JobsWebScraper.Services;
 using OpenQA.Selenium;
 using System.Collections.ObjectModel;
 using JobsWebScraper.Models;
-using Microsoft.IdentityModel.Tokens;
-using System.Diagnostics;
+using System.Globalization;
 
 namespace JobsWebScraper.Scrapers
 {
@@ -19,14 +18,16 @@ namespace JobsWebScraper.Scrapers
             {
                 var heading = job.FindElement(By.ClassName("jobTitle-link"));
                 string title = heading.Text;
-                string department = job.FindElement(By.ClassName("jobFacility")).Text ?? "";
-                var city = job.FindElement(By.ClassName("jobLocation")).Text ?? "";
+                string department = job.FindElement(By.XPath(".//td[contains(@class, 'colFacility')]")).Text;
+                // each row also holds a hidden copy for phones, so read the table column
+                var city = job.FindElement(By.XPath(".//td[contains(@class, 'colLocation')]")).Text;
                 string link = heading.GetAttribute("href") ?? "";
-                string DatePreParced = job.FindElement(By.ClassName("jobDate")).Text;
+                // the date is only in the hidden copy, and Text is empty for hidden elements
+                string dateText = job.FindElement(By.ClassName("jobDate")).GetAttribute("textContent")?.Trim() ?? "";
                 DateTime? datePublished = null;
-                if (!DatePreParced.IsNullOrEmpty())
+                if (DateTime.TryParseExact(dateText, "d MMM yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsedDate))
                 {
-                    datePublished = DateTime.Parse(DatePreParced);
+                    datePublished = parsedDate;
                 }
                 string workingType = "";
 

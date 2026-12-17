@@ -28,7 +28,7 @@ namespace JobsWebScraper.Scrapers
             {
                 try
                 {
-                    var title = job.FindElement(By.TagName("span")).Text;
+                    var title = job.FindElement(By.TagName("a")).Text;
                     string link = job.FindElement(By.TagName("a")).GetAttribute("href") ?? "";
                     var descriptionBlock = job.FindElement(By.XPath(".//div[contains(@class, 'text-md mt-4')]"));
 
