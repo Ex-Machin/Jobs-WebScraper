@@ -102,12 +102,17 @@
 
         try
         {
-            await JobsApi.TriggerScrapeAsync();
+            var results = await JobsApi.TriggerScrapeAsync();
 
             jobs = null;
             await grid.RefreshDataAsync();
 
-            ShowMessage(ToastType.Success, "Scrape finished", "The jobs list has been refreshed.");
+            ShowMessage(ToastType.Success, "Scrape finished", $"{results.Sum(r => r.JobsSaved)} jobs saved.");
+
+            foreach (var failed in results.Where(r => r.Error is not null))
+            {
+                ShowMessage(ToastType.Warning, failed.Company, failed.Error!);
+            }
         }
         catch (Exception ex)
         {

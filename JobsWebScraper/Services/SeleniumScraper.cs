@@ -69,11 +69,25 @@ namespace JobsWebScraper.Services
             _driver?.Dispose();
         }
 
+        /// <summary>Waits until at least one element matches. Returns an empty list if none appears in time.</summary>
         public async Task<ReadOnlyCollection<IWebElement>> WaitForElementsAsync(By by, int timeoutSeconds = 10)
         {
             var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(timeoutSeconds));
-            return await Task.Run(() => wait.Until(d => d.FindElements(by)));
+
+            try
+            {
+                return await Task.Run(() => wait.Until(d =>
+                {
+                    var elements = d.FindElements(by);
+                    return elements.Count > 0 ? elements : null;
+                })) ?? ReadOnlyCollection<IWebElement>.Empty;
+            }
+            catch (WebDriverTimeoutException)
+            {
+                return ReadOnlyCollection<IWebElement>.Empty;
+            }
         }
+
         public async Task<IWebElement> WaitForElementAsync(By by, int timeoutSeconds = 10)
         {
             var wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(timeoutSeconds));
