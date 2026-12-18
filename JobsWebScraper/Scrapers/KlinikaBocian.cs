@@ -22,7 +22,7 @@ namespace JobsWebScraper.Scrapers
             foreach (IWebElement job in jobsList)
             {
                 string title = job.FindElement(By.XPath(".//div[@class='erecruiter']/h3")).GetAttribute("innerHTML");
-                string link = job.FindElement(By.XPath("//a[@target='play-frame']")).GetAttribute("href") ?? "";
+                string link = job.FindElement(By.XPath(".//a[@target='play-frame']")).GetAttribute("href") ?? "";
                 string department = "";
                 string city = job.FindElement(By.XPath(".//div[@class='erecruiter']/p[contains(@class, 'region')]"))
                     .GetAttribute("textContent")
