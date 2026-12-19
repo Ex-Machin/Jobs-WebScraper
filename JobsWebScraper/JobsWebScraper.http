@@ -1,37 +1,11 @@
 @JobsWebScraper_HostAddress = http://localhost:5235
 
 ###
-GET {{JobsWebScraper_HostAddress}}/api/tasks/ 
+GET {{JobsWebScraper_HostAddress}}/api/jobs?page=1&pageSize=20
 Accept: application/json
 
 ###
-GET {{JobsWebScraper_HostAddress}}/api/tasks/2
-Accept: application/json
-
-###
-POST {{JobsWebScraper_HostAddress}}/api/tasks
-Content-Type: application/json
-{
-  "title": "Read Book",
-  "description": "Head First Design Patterns",
-  "state": 0
-}
-
-###
-PUT {{JobsWebScraper_HostAddress}}/api/tasks/2
-Content-Type: application/json
-{
-  "title": "Changed",
-  "description": "Changed",
-  "state": 0
-}
-
-###
-DELETE {{JobsWebScraper_HostAddress}}/api/tasks/4
-Accept: application/json
-
-###
-GET {{JobsWebScraper_HostAddress}}/api/jobs
+GET {{JobsWebScraper_HostAddress}}/api/jobs?company=Hiab
 Accept: application/json
 
 ###
@@ -41,34 +15,36 @@ Accept: application/json
 ###
 POST {{JobsWebScraper_HostAddress}}/api/jobs
 Content-Type: application/json
-{ 
-  "company": "Amazon",
-  "status": 1,
-  "interviewRound": 2,
-  "city": "Gdansk",
-  "Title": "Software developer",
-  "Region": "pomorskie",
-  "Department": "IT"
-}
+
+[
+  {
+    "company": "Amazon",
+    "title": "Software developer",
+    "department": "IT",
+    "city": "Gdansk",
+    "link": "https://www.amazon.jobs",
+    "workingType": "Hybrid"
+  }
+]
 
 ###
 PUT {{JobsWebScraper_HostAddress}}/api/jobs/5
 Content-Type: application/json
+
 {
-  "id": 1,
-  "company": "NDA",
-  "status": 0,
-  "interviewRound": 0
+  "company": "Amazon",
+  "title": "Senior software developer",
+  "department": "IT",
+  "city": "Gdansk",
+  "link": "https://www.amazon.jobs",
+  "workingType": "Onsite"
 }
 
 ###
 DELETE {{JobsWebScraper_HostAddress}}/api/jobs/1
-Accept: application/json
 
-### will timeout
+### Runs every scraper, so it can take minutes
 POST {{JobsWebScraper_HostAddress}}/api/automation/all
-Content-Type: application/json
 
 ###
-DELETE {{JobsWebScraper_HostAddress}}/api/jobs/bulk/issworld
-Content-Type: application/json
+DELETE {{JobsWebScraper_HostAddress}}/api/jobs/bulk/ISS

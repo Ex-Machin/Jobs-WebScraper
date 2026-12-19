@@ -17,14 +17,18 @@ namespace JobsWebScraper.Controllers
         [HttpGet]
         public async Task<ActionResult<List<Job>>> Get(int page = 1, int pageSize = 20, string company = "")
         {
-            int skipNumber = (page - 1) * pageSize;
+            page = Math.Max(page, 1);
+            pageSize = Math.Clamp(pageSize, 1, 100);
+
+            IQueryable<Job> jobs = _context.Job.AsNoTracking();
 
             if (!string.IsNullOrEmpty(company))
             {
-                return await _context.Job.Where(job => job.Company == company).ToListAsync();
+                jobs = jobs.Where(job => job.Company == company);
             }
 
-            return await _context.Job.Skip(skipNumber).Take(pageSize).ToListAsync();
+            // without a fixed order, pages can repeat or skip jobs
+            return await jobs.OrderBy(job => job.Id).Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
         }
 
         [HttpGet("{id}")]
@@ -72,6 +76,7 @@ namespace JobsWebScraper.Controllers
             job.Title = newJob.Title;
             job.Link = newJob.Link;
             job.DatePublished = newJob.DatePublished;
+            job.WorkingType = newJob.WorkingType;
 
             await _context.SaveChangesAsync();
 
