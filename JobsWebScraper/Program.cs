@@ -9,9 +9,10 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<MyAPIContext>(options =>
-options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
-);
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is not set. See the README.");
+
+builder.Services.AddDbContext<MyAPIContext>(options => options.UseSqlServer(connectionString));
 //builder.Services.AddScoped<IRepository, Repository>();
 builder.Services.AddCors(options =>
 {

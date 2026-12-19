@@ -9,10 +9,13 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is not set. See the README.");
+
 // A Blazor Server circuit is long-lived, so a scoped DbContext would live for the whole
 // session and could be used concurrently by overlapping renders. Create one per operation.
 builder.Services.AddDbContextFactory<MyAPIContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseSqlServer(connectionString));
 
 builder.Services.AddBlazorBootstrap();
 
