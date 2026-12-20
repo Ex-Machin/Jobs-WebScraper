@@ -37,19 +37,22 @@ namespace JobsWebScraper.Controllers
                 // ("https://recrewhr.pl/oferty-pracy", new ReCrewHR()),
                 // ("https://careers.marsh.com/eu/en/poland-warsaw-opportunities", new Marsh()),
                 ("https://careers.hiab.com/go/Job-Listing/9554501/", new Hiab()),
+                ("https://nngroup.wd3.myworkdayjobs.com/WDExternal", new Workday("Nationale-Nederlanden")),
+                ("https://wilhelmsen.wd3.myworkdayjobs.com/Wilhelmsen", new Workday("Wilhelmsen")),
+                ("https://fujifilm.wd3.myworkdayjobs.com/Regional_External_Career", new Workday("Fujifilm")),
             };
 
             var results = new List<ScrapeResult>();
 
             foreach (var (url, scraper) in scrapers)
             {
-                string company = scraper.GetType().Name;
+                string company = scraper.CompanyName;
 
                 try
                 {
                     List<Job> jobs = await scraper.Scrape(url, scraperInstance);
 
-                    if (jobs.Count == 0)
+                    if (jobs.Count == 0 && !scraper.CanBeEmpty)
                     {
                         // More likely a slow or changed page than a company with no openings.
                         _logger.LogWarning("{Company}: no jobs found, keeping the saved ones", company);

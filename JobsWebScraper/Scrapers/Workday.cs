@@ -1,0 +1,76 @@
+using System.Text.RegularExpressions;
+using JobsWebScraper.Models;
+using JobsWebScraper.Services;
+
+namespace JobsWebScraper.Scrapers
+{
+    /// <summary>
+    /// Jobs in Poland from any company that recruits through Workday.
+    /// The url looks like https://{tenant}.wd3.myworkdayjobs.com/{site}.
+    /// </summary>
+    class Workday(string companyName) : IScraper
+    {
+        private const string PolandId = "131d5ac7e3ee4d7b962bdc96e498e412"; // the same for every company
+        private const int PageSize = 20; // the most Workday allows
+
+        public string CompanyName => companyName;
+        public bool CanBeEmpty => true;
+        public List<Job> jobsLink { get; } = new List<Job>();
+
+        public async Task<List<Job>> Scrape(string url, SeleniumScraper scraper)
+        {
+            var site = new Uri(url);
+            string tenant = site.Host.Split('.')[0];
+            string api = $"https://{site.Host}/wday/cxs/{tenant}{site.AbsolutePath}/jobs";
+            int total;
+
+            do
+            {
+                var response = await JobsHttp.Client.PostAsJsonAsync(api, new
+                {
+                    appliedFacets = new { locationCountry = new[] { PolandId } },
+                    limit = PageSize,
+                    offset = jobsLink.Count,
+                    searchText = ""
+                });
+                response.EnsureSuccessStatusCode();
+
+                var page = await response.Content.ReadFromJsonAsync<Page>()
+                    ?? throw new InvalidOperationException("Workday returned an empty response");
+                total = page.Total;
+
+                if (page.JobPostings.Count == 0 && jobsLink.Count < total)
+                {
+                    throw new InvalidOperationException($"Found only {jobsLink.Count} of {total} jobs");
+                }
+
+                jobsLink.AddRange(page.JobPostings.Select(posting => new Job
+                {
+                    Title = posting.Title,
+                    Department = "",
+                    City = posting.LocationsText ?? "",
+                    Company = CompanyName,
+                    Link = url + posting.ExternalPath,
+                    DatePublished = ParsePostedOn(posting.PostedOn),
+                    WorkingType = ""
+                }));
+            }
+            while (jobsLink.Count < total);
+
+            return jobsLink;
+        }
+
+        /// <summary>Reads "Posted Today", "Posted Yesterday" and "Posted 5 Days Ago". "30+ Days" has no exact date.</summary>
+        private static DateTime? ParsePostedOn(string? postedOn)
+        {
+            if (postedOn == "Posted Today") return DateTime.Today;
+            if (postedOn == "Posted Yesterday") return DateTime.Today.AddDays(-1);
+
+            var match = Regex.Match(postedOn ?? "", @"^Posted (\d+) Days Ago$");
+            return match.Success ? DateTime.Today.AddDays(-int.Parse(match.Groups[1].Value)) : null;
+        }
+
+        private record Page(int Total, List<Posting> JobPostings);
+        private record Posting(string Title, string ExternalPath, string? LocationsText, string? PostedOn);
+    }
+}
