@@ -61,6 +61,7 @@ namespace JobsWebScraper.Controllers
                 ("https://ars-traffic.com/careers/", new WpJobOpenings("ARS T&TT")),
                 ("https://pracodawcy.pracuj.pl/company/20053996", new PracujPl("Funk International Polska")),
                 ("https://pracodawcy.pracuj.pl/company/20311616", new PracujPl("Odyssey Logistics")),
+                ("https://pracodawcy.pracuj.pl/profile/paula-fish-sp-k,bc0vmza,pl", new PracujPl("Paula Fish")),
             };
 
             var results = new List<ScrapeResult>();
