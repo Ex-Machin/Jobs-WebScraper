@@ -91,6 +91,7 @@ namespace JobsWebScraper.Controllers
             ("https://erstebp.wd502.myworkdayjobs.com/Kariera", new Workday("Erste", "")),
             ("https://grupaprogres.traffit.com/career/", new Traffit("Grupa Progres")),
             ("https://jit.traffit.com/career/", new Traffit("Just In Time")),
+            ("https://roedl.elevato.net/", new Elevato("Rödl & Partner")),
         };
 
         [HttpGet("sites")]
