@@ -96,6 +96,7 @@ namespace JobsWebScraper.Controllers
             ("https://career.greencarrier.com/", new Teamtailor("Greencarrier", "Poland")),
             ("https://jobs.lever.co/cargo-partner", new Lever("cargo-partner")),
             ("https://famobra.com/career", new HrManager("Famobra", "fleggaard", 18969)),
+            ("https://mowi.com/pl/kariera/oferty-pracy/", new HrManager("Mowi", "marineharvest", 21715)),
         };
 
         [HttpGet("sites")]
