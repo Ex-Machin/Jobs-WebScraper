@@ -119,6 +119,7 @@ namespace JobsWebScraper.Controllers
             ("https://kariera.comarch.pl/praca/", new Comarch()),
             ("https://kariera.pkobp.pl/search/?q=", new SuccessFactors("PKO Bank Polski")),
             ("https://www.akersolutions.com/careers/job-search/?country=Poland", new PageList("Aker Solutions", "//a[contains(@class,'job-item')]", ".//div[contains(@class,'job-item__title')]", city: ".//div[contains(@class,'job-item__location')]")),
+            ("https://www.adampolsa.com.pl/en/jobs/", new PageList("Adampol", "//a[contains(@class,'uk-tile-muted')]", ".//h3", city: ".//div[contains(@class,'el-content')]")),
         };
 
         [HttpGet("sites")]
