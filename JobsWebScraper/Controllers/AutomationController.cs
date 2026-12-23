@@ -176,6 +176,7 @@ namespace JobsWebScraper.Controllers
             ("https://pracodawcy.pracuj.pl/company/1074241027", new PracujPl("Savage Marketing")),
             ("https://efl.pl/pl/kariera/oferty-pracy", new PageList("EFL", "//div[contains(@class,'jobs-offer-list__item')]", ".//a[contains(@class,'single-job-link')]", city: "./div[2]", link: ".//a[contains(@class,'single-job-link')]")),
             ("https://nexler.com/kariera", new PageList("Nexler", "//li[contains(concat(' ',@class,' '),' www-job-off__con__ul__li ')]", ".//*[contains(@class,'www-job-off__con__ul__li--h')]", city: ".//*[contains(@class,'www-job-off__con__ul__li__loc')]", link: ".//a[contains(@class,'www-job-off__con__ul__li__apl')]")),
+            ("https://pracodawcy.pracuj.pl/company/5011569", new PracujPl("thyssenkrupp Materials Polska")),
         };
 
         [HttpGet("sites")]
