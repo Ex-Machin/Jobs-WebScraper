@@ -15,6 +15,8 @@ namespace JobsWebScraper.Scrapers
         private const string Pager = "ctl00$ContentPlaceHolder1$JobOffersList1$CollectionPager1";
         private const int MaxPages = 100;
 
+        public bool CanBeEmpty => true;
+
         public string CompanyName => companyName;
         public List<Job> jobsLink { get; } = new List<Job>();
 
