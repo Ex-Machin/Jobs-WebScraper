@@ -105,6 +105,7 @@ namespace JobsWebScraper.Controllers
             ("https://careers.wartsila.com/search/?q=&locationsearch=Poland", new SuccessFactors("Wärtsilä")),
             ("https://inbank.pl/kariera-w-inbank", new Greenhouse("Inbank", "inbank", "Poland")),
             ("https://emploi.armatis.com/pl/", new Recruitee("Armatis", "PL")),
+            ("https://jobs.ashbyhq.com/telus-digital", new Ashby("TELUS Digital", "Poland")),
         };
 
         [HttpGet("sites")]
