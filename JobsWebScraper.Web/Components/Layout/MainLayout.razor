@@ -1,49 +1,23 @@
 @inherits LayoutComponentBase
 
-<BlazorBootstrapLayout StickyHeader="true">
-    <HeaderSection>
-        <ThemeSwitcher Class="ps-3 ps-lg-2" Position="DropdownMenuPosition.End" />
-    </HeaderSection>
+<header class="navbar sticky-top border-bottom bg-body">
+    <div class="container-fluid px-3">
+        <a class="navbar-brand fw-semibold" href="">
+            Jobs <span class="fw-normal text-body-secondary">Gdańsk &middot; Sopot &middot; Gdynia</span>
+        </a>
 
-    <SidebarSection>
-        <Sidebar2 Href="/" ImageSrc="https://demos.blazorbootstrap.com/images/logo/logo-white.svg"
-                  Title="Blazor Bootstrap" BadgeText="4.0.0" DataProvider="Sidebar2DataProvider" WidthUnit="Unit.Px" />
-    </SidebarSection>
+        <div class="d-flex align-items-center gap-2">
+            <ThemeSwitcher Position="DropdownMenuPosition.End" />
+        </div>
+    </div>
+</header>
 
-    <ContentSection>
-        @Body
-    </ContentSection>
-
-    <FooterSection>
-        All rights reserved
-    </FooterSection>
-</BlazorBootstrapLayout>
+<main class="container-fluid px-3 py-3">
+    @Body
+</main>
 
 <div id="blazor-error-ui" data-nosnippet>
     An unhandled error has occurred.
     <a href="." class="reload">Reload</a>
     <span class="dismiss">🗙</span>
 </div>
-
-@code {
-    private IEnumerable<NavItem> navItems = default!;
-
-    private async Task<Sidebar2DataProviderResult> Sidebar2DataProvider(Sidebar2DataProviderRequest request)
-    {
-        if (navItems is null)
-            navItems = GetNavItems();
-
-        return await Task.FromResult(request.ApplyTo(navItems));
-    }
-
-    private IEnumerable<NavItem> GetNavItems()
-    {
-        navItems = new List<NavItem>
-                   {
-                       new NavItem { Id = "1", Href = "/", IconName = IconName.Grid, Text = "Jobs", Match=NavLinkMatch.All},
-                       new NavItem { Id = "2", Href = "/websites", IconName = IconName.Globe, Text = "Websites" },
-                   };
-
-        return navItems;
-    }
-}
