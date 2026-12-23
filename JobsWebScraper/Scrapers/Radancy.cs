@@ -42,7 +42,7 @@ namespace JobsWebScraper.Scrapers
                         Title = JobsHttp.CleanText(title),
                         Department = "",
                         // the location sits next to the link, not inside it
-                        City = JobsHttp.CleanText(link.ParentNode.SelectSingleNode(".//span[contains(@class, 'job-location')]")),
+                        City = JobsHttp.CleanText(link.ParentNode?.SelectSingleNode(".//span[contains(@class, 'job-location')]")),
                         Company = CompanyName,
                         Link = href,
                         DatePublished = null,
