@@ -167,6 +167,7 @@ namespace JobsWebScraper.Controllers
             ("https://pracodawcy.pracuj.pl/profile/hays-poland,o2fxunb,pl", new PracujPl("Hays Poland")),
             ("https://pracodawcy.pracuj.pl/profile/lyreco,zilzy0m,pl", new PracujPl("Lyreco")),
             ("https://pracodawcy.pracuj.pl/company/1074067005", new PracujPl("iTechArt")),
+            ("https://pracodawcy.pracuj.pl/profile/electrum-holding-sp-z-o-o,fg9pawb,pl", new PracujPl("Electrum")),
         };
 
         [HttpGet("sites")]
