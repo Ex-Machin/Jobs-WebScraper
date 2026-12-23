@@ -122,6 +122,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.adampolsa.com.pl/en/jobs/", new PageList("Adampol", "//a[contains(@class,'uk-tile-muted')]", ".//h3", city: ".//div[contains(@class,'el-content')]")),
             ("https://natek.eu/jobs", new PageList("NATEK", "//table//tr[td/a[contains(@class,'extra-bold')]]", ".//td[1]/a", city: ".//td[3]", department: ".//td[2]", link: ".//td[1]/a", nextPages: "https://natek.eu/jobs?page={0}", rendered: true)),
             ("https://pbs.pl/kariera/", new PageList("PBS", "//div[contains(@class,'tabs__content-item')][a[contains(.,'ofert')]]", ".//h4")),
+            ("https://sii.pl/oferty-pracy/", new PageList("Sii", "//a[contains(@href,'/oferty-pracy/id/')]", ".")),
         };
 
         [HttpGet("sites")]
