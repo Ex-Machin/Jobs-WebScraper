@@ -169,6 +169,7 @@ namespace JobsWebScraper.Controllers
             ("https://pracodawcy.pracuj.pl/company/1074067005", new PracujPl("iTechArt")),
             ("https://pracodawcy.pracuj.pl/profile/electrum-holding-sp-z-o-o,fg9pawb,pl", new PracujPl("Electrum")),
             ("https://pracodawcy.pracuj.pl/company/20396982", new PracujPl("SeaLand")),
+            ("https://pracodawcy.pracuj.pl/company/1074147712", new PracujPl("Investika")),
         };
 
         [HttpGet("sites")]
