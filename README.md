@@ -57,7 +57,7 @@ dotnet run --project JobsWebScraper
 dotnet run --project JobsWebScraper.Web
 ```
 
-Open http://localhost:5094 to see the jobs. Everyone can read them; to scrape, click **Sign in** in the top-right corner, enter the developer password, and click **Run scrapers**. Set `Scraper:Headless` to `true` in `JobsWebScraper/appsettings.json` to run Chrome without a window.
+Open http://localhost:5094 to see the jobs; everyone can read them. To scrape, click **Sign in** in the top-right corner, enter the developer password, and use **Run all websites** or a website's **Run** on the websites dashboard. Set `Scraper:Headless` to `true` in `JobsWebScraper/appsettings.json` to run Chrome without a window.
 
 ## Websites dashboard
 
