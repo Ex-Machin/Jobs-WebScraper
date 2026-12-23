@@ -66,6 +66,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.orlen.pl/pl/kariera/oferty-pracy", new ERecruiter("ORLEN")),
             ("https://one-house.pl/kariera-w-oh/", new OneHouse()),
             ("https://polishagro.pl/kariera/oferty-pracy", new HrManager("Polish Agro", "danishagro_tr", 18998)),
+            ("https://pracodawcy.pracuj.pl/company/1074110530", new PracujPl("HORPOL-TECH")),
         };
 
         [HttpGet("sites")]
