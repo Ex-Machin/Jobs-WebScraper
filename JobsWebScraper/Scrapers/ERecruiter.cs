@@ -10,7 +10,8 @@ namespace JobsWebScraper.Scrapers
     /// <summary>
     /// Any company whose career page shows an eRecruiter offer list, for example
     /// https://www.orlen.pl/pl/kariera/oferty-pracy. The page loads the list with a script from
-    /// skk.erecruiter.pl; this reads the same list straight from eRecruiter, page by page.
+    /// skk.erecruiter.pl, or links to its offers there; this reads the whole list straight from
+    /// eRecruiter, page by page.
     /// </summary>
     class ERecruiter(string companyName) : IScraper
     {
@@ -24,23 +25,36 @@ namespace JobsWebScraper.Scrapers
         {
             string page = await JobsHttp.Client.GetStringAsync(url);
 
-            // one id per list; a page can show more than one, for example jobs and internships
-            var lists = Regex.Matches(page, @"skk\.erecruiter\.pl/Code\.ashx\?cfg=([0-9a-fA-F-]{32,36})")
+            // one id per list; a page can show more than one, for example jobs and internships.
+            // Pages name the list in the script that loads it, in a placeholder for that script,
+            // or only in the links of offers they list themselves.
+            var lists = Regex.Matches(page, @"(?:Code\.ashx\?cfg=|skk_cfg_id=[""']|skk\.erecruiter\.pl/Offer\.aspx\?oid=\d+&(?:amp;)?cfg=)([0-9a-fA-F-]{32,36})")
                 .Select(m => m.Groups[1].Value)
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToList();
 
-            if (lists.Count == 0)
+            // eRecruiter's career sites (such as schindler.pracujunas.pl) read every offer from one feed;
+            // some pages write its slashes as "_~s~"
+            var feed = Regex.Match(page, @"offers\.erecruiter\.pl(?:/|\\/|_~s~)skk(?:/|\\/|_~s~)company(?:/|\\/|_~s~)(\d+)(?:/|\\/|_~s~)offers\.json\?hash=([0-9A-Fa-f]+)");
+
+            if (lists.Count == 0 && !feed.Success)
             {
                 throw new InvalidOperationException("No eRecruiter offer list on the page");
             }
 
             var seen = new HashSet<string>();
 
+            if (feed.Success)
+            {
+                await ReadFeedAsync($"https://offers.erecruiter.pl/skk/company/{feed.Groups[1].Value}/offers.json?hash={feed.Groups[2].Value}", seen);
+            }
+
             foreach (string list in lists)
             {
                 await ReadListAsync(list, seen);
             }
+
+            AddLinkedOffers(page, seen);
 
             return jobsLink;
         }
@@ -99,6 +113,71 @@ namespace JobsWebScraper.Scrapers
                     DatePublished = DateTime.TryParseExact(Cell("skk_col_publish_date"), "dd.MM.yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date)
                         ? date
                         : null,
+                    WorkingType = "",
+                });
+            }
+        }
+
+        private async Task ReadFeedAsync(string feedUrl, HashSet<string> seen)
+        {
+            using var feed = JsonDocument.Parse(await JobsHttp.Client.GetStringAsync(feedUrl));
+
+            foreach (var offer in feed.RootElement.GetProperty("jobs").EnumerateArray())
+            {
+                string link = Text(offer, "urlWithLayout") is { Length: > 0 } withLayout ? withLayout : Text(offer, "url");
+                string offerId = Regex.Match(link, @"[?&]oid=(\d+)").Groups[1].Value;
+
+                if (!seen.Add(offerId.Length > 0 ? offerId : link))
+                {
+                    continue;
+                }
+
+                jobsLink.Add(new Job
+                {
+                    Title = Text(offer, "title"),
+                    Department = offer.TryGetProperty("departments", out var departments) && departments.ValueKind == JsonValueKind.Array
+                        ? string.Join(", ", departments.EnumerateArray().Select(d => d.ValueKind == JsonValueKind.Object ? Text(d, "name") : d.ToString()))
+                        : "",
+                    City = Text(offer, "location"),
+                    Company = CompanyName,
+                    Link = link,
+                    DatePublished = DateTime.TryParse(Text(offer, "publishDate"), CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : null,
+                    WorkingType = "",
+                });
+            }
+        }
+
+        private static string Text(JsonElement element, string name)
+            => element.TryGetProperty(name, out var value) && value.ValueKind == JsonValueKind.String ? value.GetString()!.Trim() : "";
+
+        /// <summary>
+        /// Some pages list offers themselves and link straight to them, and their eRecruiter list
+        /// leaves some of those out. Those offers are added with the link's text as the title.
+        /// </summary>
+        private void AddLinkedOffers(string page, HashSet<string> seen)
+        {
+            var document = new HtmlDocument();
+            document.LoadHtml(page);
+
+            foreach (var link in document.DocumentNode.SelectNodes("//a[contains(@href,'skk.erecruiter.pl/Offer.aspx')]") ?? Enumerable.Empty<HtmlNode>())
+            {
+                string href = HtmlEntity.DeEntitize(link.GetAttributeValue("href", ""));
+                string offerId = Regex.Match(href, @"[?&]oid=(\d+)").Groups[1].Value;
+                string title = JobsHttp.CleanText(link);
+
+                if (offerId.Length == 0 || title.Length == 0 || !seen.Add(offerId))
+                {
+                    continue;
+                }
+
+                jobsLink.Add(new Job
+                {
+                    Title = title,
+                    Department = "",
+                    City = "",
+                    Company = CompanyName,
+                    Link = href,
+                    DatePublished = null,
                     WorkingType = "",
                 });
             }
