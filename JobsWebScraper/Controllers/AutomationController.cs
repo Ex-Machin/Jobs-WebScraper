@@ -118,6 +118,7 @@ namespace JobsWebScraper.Controllers
             ("https://bwsglobal.career.emply.com/en/career", new PageList("Blue Water Shipping", "//div[contains(@class,'css_jobsCell')]", ".//h5", city: ".//h6[contains(.,'Location')]", link: ".//a[@class='boxlink']", only: "Poland", rendered: true)),
             ("https://kariera.comarch.pl/praca/", new Comarch()),
             ("https://kariera.pkobp.pl/search/?q=", new SuccessFactors("PKO Bank Polski")),
+            ("https://www.akersolutions.com/careers/job-search/?country=Poland", new PageList("Aker Solutions", "//a[contains(@class,'job-item')]", ".//div[contains(@class,'job-item__title')]", city: ".//div[contains(@class,'job-item__location')]")),
         };
 
         [HttpGet("sites")]
