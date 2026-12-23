@@ -155,6 +155,7 @@ namespace JobsWebScraper.Controllers
             ("https://pracodawcy.pracuj.pl/company/20060880", new PracujPl("Air BP Aramco Poland")),
             ("https://pracodawcy.pracuj.pl/company/20204315", new PracujPl("Broadridge Poland")),
             ("https://pracodawcy.pracuj.pl/profile/omida-vls,nc4rbu0,pl", new PracujPl("Omida VLS")),
+            ("https://pracodawcy.pracuj.pl/company/1074030713", new PracujPl("Solveo")),
         };
 
         [HttpGet("sites")]
