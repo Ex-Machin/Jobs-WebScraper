@@ -53,6 +53,7 @@ namespace JobsWebScraper.Controllers
                 ("https://career.luxoft.com/jobs/poland-jobs", new Luxoft()),
                 ("https://qloc.elevato.net/", new Elevato("QLOC")),
                 ("https://www.globallogic.com/pl/career-search-page/", new GlobalLogic()),
+                ("https://www.lhsystems.pl/pl/career/offers", new LufthansaSystems()),
             };
 
             var results = new List<ScrapeResult>();
