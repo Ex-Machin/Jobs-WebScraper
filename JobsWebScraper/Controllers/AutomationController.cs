@@ -49,6 +49,7 @@ namespace JobsWebScraper.Controllers
                 ("https://wakacjetomy.pl/", new Softgarden("Wakacje.pl")),
                 ("https://kariera.ergohestia.pl/job-offers/list/", new ErgoHestia()),
                 ("https://collabmgmt.pl/career-page/", new CollabManagement()),
+                ("https://www.credit-agricole.pl/kariera", new CreditAgricole()),
             };
 
             var results = new List<ScrapeResult>();
