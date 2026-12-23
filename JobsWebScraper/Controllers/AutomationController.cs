@@ -158,6 +158,7 @@ namespace JobsWebScraper.Controllers
             ("https://pracodawcy.pracuj.pl/company/1074030713", new PracujPl("Solveo")),
             ("https://pracodawcy.pracuj.pl/company/18798844", new PracujPl("Grupa RMF")),
             ("https://pracodawcy.pracuj.pl/company/18803533", new PracujPl("Aspire Systems Poland")),
+            ("https://pracodawcy.pracuj.pl/company/1074126356", new PracujPl("Skills Group")),
         };
 
         [HttpGet("sites")]
