@@ -138,6 +138,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.imaginationtech.com/careers/vacancies/", new PageList("Imagination Technologies", "//li[contains(@class,'jobs-item')]", ".//h3/a", city: ".//span[contains(@class,'job-list-meta')]", link: ".//h3/a", only: "Poland", rendered: true)),
             ("https://www.graphcore.ai/gdansk-office", new Greenhouse("Graphcore", "graphcore", "Poland")),
             ("https://apply.workable.com/airhelp", new Workable("AirHelp")),
+            ("https://team.speednet.pl/praca", new PageList("Speednet", "//a[contains(@class,'tile-offer')]", ".//span[contains(@class,'tile-offer__title')]", department: "ancestor::div[contains(@class,'offer-group')]/h3")),
         };
 
         [HttpGet("sites")]
