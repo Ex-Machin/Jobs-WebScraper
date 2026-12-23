@@ -109,6 +109,7 @@ namespace JobsWebScraper.Controllers
             ("https://bluestonepim.bamboohr.com/careers", new BambooHr("Bluestone PIM", "Poland")),
             ("https://ecyq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", new OracleHcm("DNV", "PL")),
             ("https://jobs.bechtel.com/us/en/search-results", new Phenom("Bechtel")),
+            ("https://careers.dhl.com/eu/pl/search-results", new Phenom("DHL")),
         };
 
         [HttpGet("sites")]
