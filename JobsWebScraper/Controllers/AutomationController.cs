@@ -162,6 +162,7 @@ namespace JobsWebScraper.Controllers
             ("https://pracodawcy.pracuj.pl/company/18799189", new PracujPl("Louis Dreyfus Company Polska")),
             ("https://pracodawcy.pracuj.pl/profile/eis,09mudgd,pl", new PracujPl("EIS")),
             ("https://pracodawcy.pracuj.pl/company/20009397", new PracujPl("Invest in Pomerania")),
+            ("https://pracodawcy.pracuj.pl/company/20190575", new PracujPl("Navblue")),
         };
 
         [HttpGet("sites")]
