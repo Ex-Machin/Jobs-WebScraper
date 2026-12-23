@@ -123,6 +123,7 @@ namespace JobsWebScraper.Controllers
             ("https://natek.eu/jobs", new PageList("NATEK", "//table//tr[td/a[contains(@class,'extra-bold')]]", ".//td[1]/a", city: ".//td[3]", department: ".//td[2]", link: ".//td[1]/a", nextPages: "https://natek.eu/jobs?page={0}", rendered: true)),
             ("https://pbs.pl/kariera/", new PageList("PBS", "//div[contains(@class,'tabs__content-item')][a[contains(.,'ofert')]]", ".//h4")),
             ("https://sii.pl/oferty-pracy/", new PageList("Sii", "//a[contains(@href,'/oferty-pracy/id/')]", ".")),
+            ("https://grupa.energa.pl/kariera/oferty-pracy", new PageList("Energa", "//a[contains(@class,'job-list__item-container')]", ".//h5", city: ".//p[contains(.,'Miejsce pracy')]/strong", department: ".//p[contains(.,'Pracodawca')]/strong", nextPages: "https://grupa.energa.pl/kariera/oferty-pracy?offset={1}")),
         };
 
         [HttpGet("sites")]
