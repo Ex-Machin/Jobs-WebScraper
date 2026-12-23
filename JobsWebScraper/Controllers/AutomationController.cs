@@ -72,6 +72,7 @@ namespace JobsWebScraper.Controllers
             ("https://klinikabocian.pl/klinika/kariera", new KlinikaBocian()),
             ("https://recrewhr.pl/oferty-pracy", new ReCrewHR()),
             ("https://careers.marsh.com/eu/en/poland-warsaw-opportunities", new Marsh()),
+            ("https://www.pse.pl/kariera/oferty-pracy", new ERecruiter("PSE")),
         };
 
         [HttpGet("sites")]
