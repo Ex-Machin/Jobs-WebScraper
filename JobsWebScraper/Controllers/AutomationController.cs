@@ -24,57 +24,78 @@ namespace JobsWebScraper.Controllers
             _logger = logger;
         }
 
+        /// <summary>Every website the scrapers cover. Add a new one here.</summary>
+        private static List<(string Url, IScraper Scraper)> Sites() => new()
+        {
+            // ("https://careers.macgregor.com/search", new Macgregor()),
+            // ("https://www.aliorbank.pl/dodatkowe-informacje/kariera/aktualne-oferty-pracy.html", new Alior()),
+            // ("https://www.pl.issworld.com/kariera/oferty-pracy#skk-container", new ISS()),
+            // ("https://tfbank.teamtailor.com/jobs", new Tfbank()),
+            // ("https://klinikabocian.pl/klinika/kariera", new KlinikaBocian()),
+            // ("https://recrewhr.pl/oferty-pracy", new ReCrewHR()),
+            // ("https://careers.marsh.com/eu/en/poland-warsaw-opportunities", new Marsh()),
+            ("https://careers.hiab.com/go/Job-Listing/9554501/", new Hiab()),
+            ("https://nngroup.wd3.myworkdayjobs.com/WDExternal", new Workday("Nationale-Nederlanden")),
+            ("https://wilhelmsen.wd3.myworkdayjobs.com/Wilhelmsen", new Workday("Wilhelmsen")),
+            ("https://fujifilm.wd3.myworkdayjobs.com/Regional_External_Career", new Workday("Fujifilm")),
+            ("https://careers.smartrecruiters.com/WNSGlobalServices144", new SmartRecruiters("WNS")),
+            ("https://careers.smartrecruiters.com/Coface", new SmartRecruiters("Coface")),
+            ("https://apply.workable.com/getresponse", new Workable("GetResponse")),
+            ("https://apply.workable.com/acoustic-3", new Workable("Acoustic")),
+            ("https://careers.kemira.com/search/?q=&locationsearch=Poland", new SuccessFactors("Kemira")),
+            ("https://clickmeeting.traffit.com/career/", new Traffit("ClickMeeting")),
+            ("https://wakacjetomy.pl/", new Softgarden("Wakacje.pl")),
+            ("https://kariera.ergohestia.pl/job-offers/list/", new ErgoHestia()),
+            ("https://collabmgmt.pl/career-page/", new CollabManagement()),
+            ("https://www.credit-agricole.pl/kariera", new CreditAgricole()),
+            ("https://career.luxoft.com/jobs/poland-jobs", new Luxoft()),
+            ("https://qloc.elevato.net/", new Elevato("QLOC")),
+            ("https://www.lhsystems.pl/pl/career/offers", new LufthansaSystems()),
+            ("https://thomsonreuters.wd5.myworkdayjobs.com/External_Career_Site", new Workday("Thomson Reuters", "Location_Country")),
+            ("https://careers.ing.com/en/search-jobs/Poland/3121/2/798544/52/19/50/2", new Radancy("ING")),
+            ("https://www.sygnity.pl/kariera/oferty-pracy/", new Sygnity()),
+            ("https://www.vorwerk.com/pl/pl/c/strona-glowna/wspolpracuj-z-nami/vorwerk.html", new Vorwerk()),
+            ("https://ars-traffic.com/careers/", new WpJobOpenings("ARS T&TT")),
+            ("https://pracodawcy.pracuj.pl/company/20053996", new PracujPl("Funk International Polska")),
+            ("https://pracodawcy.pracuj.pl/company/20311616", new PracujPl("Odyssey Logistics")),
+            ("https://pracodawcy.pracuj.pl/profile/paula-fish-sp-k,bc0vmza,pl", new PracujPl("Paula Fish")),
+            ("https://pracodawcy.pracuj.pl/company/1074191572", new PracujPl("Into the Unknown")),
+            ("https://pracodawcy.pracuj.pl/company/20073322", new PracujPl("Torus")),
+        };
+
+        [HttpGet("sites")]
+        public ActionResult<List<SiteInfo>> GetSites()
+            => Sites().Select(site => new SiteInfo(site.Scraper.CompanyName, site.Url)).ToList();
+
         [HttpPost("all")]
         public async Task<ActionResult<List<ScrapeResult>>> Post()
+            => Ok(await ScrapeSites(Sites()));
+
+        /// <summary>Scrapes one website, named by its company, for example POST api/automation/site?company=Hiab</summary>
+        [HttpPost("site")]
+        public async Task<ActionResult<ScrapeResult>> PostOne([FromQuery] string company)
         {
-            using var scraperInstance = new SeleniumScraper(_configuration.GetValue<bool>("Scraper:Headless"));
+            var sites = Sites().Where(site => site.Scraper.CompanyName == company).ToList();
 
-            var scrapers = new List<(string Url, IScraper Scraper)>
+            if (sites.Count == 0)
             {
-                // ("https://careers.macgregor.com/search", new Macgregor()),
-                // ("https://www.aliorbank.pl/dodatkowe-informacje/kariera/aktualne-oferty-pracy.html", new Alior()),
-                // ("https://www.pl.issworld.com/kariera/oferty-pracy#skk-container", new ISS()),
-                // ("https://tfbank.teamtailor.com/jobs", new Tfbank()),
-                // ("https://klinikabocian.pl/klinika/kariera", new KlinikaBocian()),
-                // ("https://recrewhr.pl/oferty-pracy", new ReCrewHR()),
-                // ("https://careers.marsh.com/eu/en/poland-warsaw-opportunities", new Marsh()),
-                ("https://careers.hiab.com/go/Job-Listing/9554501/", new Hiab()),
-                ("https://nngroup.wd3.myworkdayjobs.com/WDExternal", new Workday("Nationale-Nederlanden")),
-                ("https://wilhelmsen.wd3.myworkdayjobs.com/Wilhelmsen", new Workday("Wilhelmsen")),
-                ("https://fujifilm.wd3.myworkdayjobs.com/Regional_External_Career", new Workday("Fujifilm")),
-                ("https://careers.smartrecruiters.com/WNSGlobalServices144", new SmartRecruiters("WNS")),
-                ("https://careers.smartrecruiters.com/Coface", new SmartRecruiters("Coface")),
-                ("https://apply.workable.com/getresponse", new Workable("GetResponse")),
-                ("https://apply.workable.com/acoustic-3", new Workable("Acoustic")),
-                ("https://careers.kemira.com/search/?q=&locationsearch=Poland", new SuccessFactors("Kemira")),
-                ("https://clickmeeting.traffit.com/career/", new Traffit("ClickMeeting")),
-                ("https://wakacjetomy.pl/", new Softgarden("Wakacje.pl")),
-                ("https://kariera.ergohestia.pl/job-offers/list/", new ErgoHestia()),
-                ("https://collabmgmt.pl/career-page/", new CollabManagement()),
-                ("https://www.credit-agricole.pl/kariera", new CreditAgricole()),
-                ("https://career.luxoft.com/jobs/poland-jobs", new Luxoft()),
-                ("https://qloc.elevato.net/", new Elevato("QLOC")),
-                ("https://www.lhsystems.pl/pl/career/offers", new LufthansaSystems()),
-                ("https://thomsonreuters.wd5.myworkdayjobs.com/External_Career_Site", new Workday("Thomson Reuters", "Location_Country")),
-                ("https://careers.ing.com/en/search-jobs/Poland/3121/2/798544/52/19/50/2", new Radancy("ING")),
-                ("https://www.sygnity.pl/kariera/oferty-pracy/", new Sygnity()),
-                ("https://www.vorwerk.com/pl/pl/c/strona-glowna/wspolpracuj-z-nami/vorwerk.html", new Vorwerk()),
-                ("https://ars-traffic.com/careers/", new WpJobOpenings("ARS T&TT")),
-                ("https://pracodawcy.pracuj.pl/company/20053996", new PracujPl("Funk International Polska")),
-                ("https://pracodawcy.pracuj.pl/company/20311616", new PracujPl("Odyssey Logistics")),
-                ("https://pracodawcy.pracuj.pl/profile/paula-fish-sp-k,bc0vmza,pl", new PracujPl("Paula Fish")),
-                ("https://pracodawcy.pracuj.pl/company/1074191572", new PracujPl("Into the Unknown")),
-                ("https://pracodawcy.pracuj.pl/company/20073322", new PracujPl("Torus")),
-            };
-
-            var results = new List<ScrapeResult>();
-
-            foreach (var (url, scraper) in scrapers)
-            {
-                results.Add(await ScrapeSite(url, scraper, scraperInstance));
+                return NotFound($"No website for \"{company}\"");
             }
 
-            return Ok(results);
+            return Ok((await ScrapeSites(sites)).Single());
+        }
+
+        private async Task<List<ScrapeResult>> ScrapeSites(List<(string Url, IScraper Scraper)> sites)
+        {
+            using var browser = new SeleniumScraper(_configuration.GetValue<bool>("Scraper:Headless"));
+            var results = new List<ScrapeResult>();
+
+            foreach (var (url, scraper) in sites)
+            {
+                results.Add(await ScrapeSite(url, scraper, browser));
+            }
+
+            return results;
         }
 
         /// <summary>Scrapes one website, saves its jobs and records how the run went.</summary>
