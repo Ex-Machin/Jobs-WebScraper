@@ -110,6 +110,7 @@ namespace JobsWebScraper.Controllers
             ("https://ecyq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", new OracleHcm("DNV", "PL")),
             ("https://jobs.bechtel.com/us/en/search-results", new Phenom("Bechtel")),
             ("https://careers.dhl.com/eu/pl/search-results", new Phenom("DHL")),
+            ("https://careersatricoh.com/gb/en/search-results", new Phenom("Ricoh")),
         };
 
         [HttpGet("sites")]
