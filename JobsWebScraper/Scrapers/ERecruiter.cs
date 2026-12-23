@@ -13,7 +13,8 @@ namespace JobsWebScraper.Scrapers
     /// skk.erecruiter.pl, or links to its offers there; this reads the whole list straight from
     /// eRecruiter, page by page.
     /// </summary>
-    class ERecruiter(string companyName) : IScraper
+    /// <remarks>Pass the list's id when the page only names it from a script, so it can't be found in the page.</remarks>
+    class ERecruiter(string companyName, string? list = null) : IScraper
     {
         private const string Site = "https://skk.erecruiter.pl";
 
@@ -32,6 +33,11 @@ namespace JobsWebScraper.Scrapers
                 .Select(m => m.Groups[1].Value)
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToList();
+
+            if (list is not null && !lists.Contains(list, StringComparer.OrdinalIgnoreCase))
+            {
+                lists.Add(list);
+            }
 
             // eRecruiter's career sites (such as schindler.pracujunas.pl) read every offer from one feed;
             // some pages write its slashes as "_~s~"
