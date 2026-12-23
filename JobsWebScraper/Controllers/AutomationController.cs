@@ -114,6 +114,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.sonypicturesjobs.com/location/gdynia-jobs/22978/798544-3337496-3099424/4", new Radancy("Sony Pictures")),
             ("https://develocraft.recruitify.ai/jobs", new PageList("Develocraft", "//a[contains(@href,'/job/')][h3]", ".//h3", rendered: true)),
             ("https://jobs.50skills.com/eimskip/en", new PageList("Eimskip", "//a[contains(@href,'/eimskip/en/')]", ".", only: "Pol(and|ska)|Gdańsk|Gdynia", rendered: true)),
+            ("https://www.sunzinet.com/en/vacancies", new PageList("SUNZINET", "//li[contains(@class,'vacancy')][not(@data-category='Initiative application')]", ".//span[contains(@class,'title')]", city: ".//span[contains(@class,'location')]")),
         };
 
         [HttpGet("sites")]
