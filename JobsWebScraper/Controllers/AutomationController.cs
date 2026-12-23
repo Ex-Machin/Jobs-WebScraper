@@ -85,6 +85,7 @@ namespace JobsWebScraper.Controllers
             ("https://damen.wd3.myworkdayjobs.com/Damen_Careers", new Workday("Damen")),
             ("https://wk.wd3.myworkdayjobs.com/External", new Workday("Wolters Kluwer")),
             ("https://ppg.wd5.myworkdayjobs.com/PPG_CAREERS", new Workday("PPG")),
+            ("https://citi.wd5.myworkdayjobs.com/2", new Workday("Citi Handlowy", "Country_and_Jurisdiction")),
         };
 
         [HttpGet("sites")]
