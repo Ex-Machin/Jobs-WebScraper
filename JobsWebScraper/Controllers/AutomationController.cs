@@ -103,6 +103,7 @@ namespace JobsWebScraper.Controllers
             ("https://jobs.bunge.com/search/?q=&locationsearch=Poland", new SuccessFactors("Bunge")),
             ("https://jobs.scania.com/search/?q=&locationsearch=Poland", new SuccessFactors("Scania")),
             ("https://careers.wartsila.com/search/?q=&locationsearch=Poland", new SuccessFactors("Wärtsilä")),
+            ("https://inbank.pl/kariera-w-inbank", new Greenhouse("Inbank", "inbank", "Poland")),
         };
 
         [HttpGet("sites")]
