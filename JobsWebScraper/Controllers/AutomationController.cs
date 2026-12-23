@@ -146,6 +146,7 @@ namespace JobsWebScraper.Controllers
             ("https://db.wd3.myworkdayjobs.com/DBWebsite", new Workday("Deutsche Bank", "Country")),
             ("https://careers.cbre.com/pl_PL/careers/SearchJobs/?9577=%5B17219%5D&9577_format=10224&listFilterMode=1&jobRecordsPerPage=25", new PageList("CBRE", "//article[contains(@class,'article--result')]", ".//h3/a", link: ".//h3/a", nextPages: "https://careers.cbre.com/pl_PL/careers/SearchJobs/?9577=%5B17219%5D&9577_format=10224&listFilterMode=1&jobRecordsPerPage=25&jobOffset={1}", rendered: true)),
             ("https://careers.nordea.com/search/?q=&locationsearch=Poland", new SuccessFactors("Nordea")),
+            ("https://www.nowystyl.com/pl/kariera/oferty-pracy/biuro/", new PageList("Nowy Styl", "//a[contains(@class,'m-JobOffers__item')][@href]", ".//p[contains(@class,'item-title')]", city: ".//p[contains(@class,'item-location')]", department: ".//p[contains(@class,'item-type')]", rendered: true)),
         };
 
         [HttpGet("sites")]
