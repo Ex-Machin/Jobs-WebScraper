@@ -165,6 +165,7 @@ namespace JobsWebScraper.Controllers
             ("https://pracodawcy.pracuj.pl/company/20190575", new PracujPl("Navblue")),
             ("https://pracodawcy.pracuj.pl/company/18797570", new PracujPl("Weco-Travel")),
             ("https://pracodawcy.pracuj.pl/profile/hays-poland,o2fxunb,pl", new PracujPl("Hays Poland")),
+            ("https://pracodawcy.pracuj.pl/profile/lyreco,zilzy0m,pl", new PracujPl("Lyreco")),
         };
 
         [HttpGet("sites")]
