@@ -144,6 +144,7 @@ namespace JobsWebScraper.Controllers
             ("https://complextsl.pl/kariera/", new PageList("Complex TSL", "//article[contains(@class,'category-kariera')]", ".//h3")),
             ("https://schibsted-vend.pl/career/", new PageList("Schibsted Vend Polska", "//a[contains(@class,'job-card')]", ".//h3", city: ".//address", rendered: true)),
             ("https://db.wd3.myworkdayjobs.com/DBWebsite", new Workday("Deutsche Bank", "Country")),
+            ("https://careers.cbre.com/pl_PL/careers/SearchJobs/?9577=%5B17219%5D&9577_format=10224&listFilterMode=1&jobRecordsPerPage=25", new PageList("CBRE", "//article[contains(@class,'article--result')]", ".//h3/a", link: ".//h3/a", nextPages: "https://careers.cbre.com/pl_PL/careers/SearchJobs/?9577=%5B17219%5D&9577_format=10224&listFilterMode=1&jobRecordsPerPage=25&jobOffset={1}", rendered: true)),
         };
 
         [HttpGet("sites")]
