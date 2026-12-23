@@ -112,6 +112,7 @@ namespace JobsWebScraper.Controllers
             ("https://careers.dhl.com/eu/pl/search-results", new Phenom("DHL")),
             ("https://careersatricoh.com/gb/en/search-results", new Phenom("Ricoh")),
             ("https://www.sonypicturesjobs.com/location/gdynia-jobs/22978/798544-3337496-3099424/4", new Radancy("Sony Pictures")),
+            ("https://develocraft.recruitify.ai/jobs", new PageList("Develocraft", "//a[contains(@href,'/job/')][h3]", ".//h3", rendered: true)),
         };
 
         [HttpGet("sites")]
