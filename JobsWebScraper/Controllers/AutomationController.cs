@@ -89,6 +89,7 @@ namespace JobsWebScraper.Controllers
             ("https://arrow.wd1.myworkdayjobs.com/AC", new Workday("Arrow", "Location_Country")),
             ("https://statestreet.wd1.myworkdayjobs.com/Global", new Workday("State Street", "Location_Country")),
             ("https://erstebp.wd502.myworkdayjobs.com/Kariera", new Workday("Erste", "")),
+            ("https://grupaprogres.traffit.com/career/", new Traffit("Grupa Progres")),
         };
 
         [HttpGet("sites")]
