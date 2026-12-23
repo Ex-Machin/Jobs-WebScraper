@@ -130,6 +130,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.ahk.pl/pl/doradztwo-rynkowe/hr/oferty-pracy", new PageList("AHK Polska", "//article[contains(@class,'teaser-card')][.//a[contains(@href,'/oferty-pracy/')]]", ".//h3", link: ".//a[contains(@href,'/oferty-pracy/')]")),
             ("https://www.hossa.gda.pl/kariera/", new PageList("Grupa Hossa", "//a[contains(@class,'career-offers__accordion-trigger')]", ".")),
             ("https://thinkingzone.pl/kariera/oferty-pracy/", new PageList("Thinking Zone", "//div[contains(@class,'linp-post-list')]//h3/a", ".")),
+            ("https://esoaudit.pl/news/praca/", new PageList("ESO Audit", "//article[contains(@class,'category-praca')]", ".//h2")),
         };
 
         [HttpGet("sites")]
