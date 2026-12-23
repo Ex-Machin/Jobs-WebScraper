@@ -4,10 +4,17 @@ name: Publish queued commits
 # Each commit has to build before it is pushed. When the queue is empty, the run does nothing.
 on:
   schedule:
-    # Times are UTC (Poland is UTC+1 in winter). 18-20 December only.
-    - cron: "17 8 18-20 12 *"
-    - cron: "43 12 18-20 12 *"
-    - cron: "26 17 18-20 12 *"
+    # Times are UTC (Poland is UTC+1 in winter): ten runs a day, from about 8:00 to 21:00 Polish time.
+    - cron: "13 7 * * *"
+    - cron: "41 8 * * *"
+    - cron: "7 10 * * *"
+    - cron: "29 11 * * *"
+    - cron: "53 12 * * *"
+    - cron: "17 14 * * *"
+    - cron: "38 15 * * *"
+    - cron: "2 17 * * *"
+    - cron: "26 18 * * *"
+    - cron: "47 19 * * *"
   workflow_dispatch:
 
 permissions:
