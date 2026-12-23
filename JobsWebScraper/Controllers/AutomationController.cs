@@ -127,6 +127,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.manpower.pl/pl/all-jobs", new PageList("Manpower", "//a[contains(@href,'/pl/job/')]", ".")),
             ("https://www.dsv.com/pl-pl/kariera/wyszukiwanie-ofert-pracy?query=&location=", new PageList("DSV", "//article[@class='result']", ".//h2", city: ".//p[contains(@class,'result__info')]", link: ".//a[contains(@class,'result__read-more-link')]", nextPages: "https://www.dsv.com/pl-pl/kariera/wyszukiwanie-ofert-pracy?query=&location=&page={0}")),
             ("https://careers.colliers.com/jobs?options=659&page=1", new PageList("Colliers", "//a[contains(@class,'attrax-vacancy-tile__title')]", ".", nextPages: "https://careers.colliers.com/jobs?options=659&page={0}")),
+            ("https://www.ahk.pl/pl/doradztwo-rynkowe/hr/oferty-pracy", new PageList("AHK Polska", "//article[contains(@class,'teaser-card')][.//a[contains(@href,'/oferty-pracy/')]]", ".//h3", link: ".//a[contains(@href,'/oferty-pracy/')]")),
         };
 
         [HttpGet("sites")]
