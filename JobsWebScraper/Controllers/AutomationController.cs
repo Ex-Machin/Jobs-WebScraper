@@ -85,6 +85,10 @@ namespace JobsWebScraper.Controllers
             var timer = Stopwatch.StartNew();
             ScrapeResult result;
 
+            var page = await PageCheck.RunAsync(url);
+            run.PageStatus = page.Status;
+            run.PageSignature = page.Signature;
+
             try
             {
                 List<Job> jobs = await scraper.Scrape(url, browser);
@@ -94,7 +98,7 @@ namespace JobsWebScraper.Controllers
                 {
                     // More likely a slow or changed page than a company with no openings.
                     _logger.LogWarning("{Company}: no jobs found, keeping the saved ones", company);
-                    run.Outcome = ScrapeOutcome.NothingFound;
+                    run.Outcome = page.LooksBlocked ? ScrapeOutcome.Blocked : ScrapeOutcome.NothingFound;
                     result = new ScrapeResult(company, 0, "No jobs found, kept the saved ones");
                 }
                 else
@@ -110,7 +114,7 @@ namespace JobsWebScraper.Controllers
                 _logger.LogError(ex, "{Company}: scraping failed", company);
                 _context.ChangeTracker.Clear();
 
-                run.Outcome = IsRefusal(ex) ? ScrapeOutcome.Blocked : ScrapeOutcome.Failed;
+                run.Outcome = IsRefusal(ex) || page.LooksBlocked ? ScrapeOutcome.Blocked : ScrapeOutcome.Failed;
                 run.Error = Shorten(ex.Message);
                 result = new ScrapeResult(company, 0, run.Outcome == ScrapeOutcome.Blocked
                     ? "The website blocked the scraper, kept the saved jobs"
