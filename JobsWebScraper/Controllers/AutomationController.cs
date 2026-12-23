@@ -117,6 +117,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.sunzinet.com/en/vacancies", new PageList("SUNZINET", "//li[contains(@class,'vacancy')][not(@data-category='Initiative application')]", ".//span[contains(@class,'title')]", city: ".//span[contains(@class,'location')]")),
             ("https://bwsglobal.career.emply.com/en/career", new PageList("Blue Water Shipping", "//div[contains(@class,'css_jobsCell')]", ".//h5", city: ".//h6[contains(.,'Location')]", link: ".//a[@class='boxlink']", only: "Poland", rendered: true)),
             ("https://kariera.comarch.pl/praca/", new Comarch()),
+            ("https://kariera.pkobp.pl/search/?q=", new SuccessFactors("PKO Bank Polski")),
         };
 
         [HttpGet("sites")]
