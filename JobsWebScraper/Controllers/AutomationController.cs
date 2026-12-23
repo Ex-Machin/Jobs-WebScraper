@@ -73,6 +73,7 @@ namespace JobsWebScraper.Controllers
             ("https://recrewhr.pl/oferty-pracy", new ReCrewHR()),
             ("https://careers.marsh.com/eu/en/poland-warsaw-opportunities", new Marsh()),
             ("https://www.pse.pl/kariera/oferty-pracy", new ERecruiter("PSE")),
+            ("https://wenet.pl/kariera/oferty-pracy", new ERecruiter("WeNet")),
         };
 
         [HttpGet("sites")]
