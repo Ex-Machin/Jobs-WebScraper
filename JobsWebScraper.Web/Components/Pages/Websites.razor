@@ -1,0 +1,492 @@
+@page "/websites"
+@inject IDbContextFactory<MyAPIContext> DbFactory
+@inject JobsApiClient JobsApi
+
+<PageTitle>Websites</PageTitle>
+
+<Toasts class="p-3" Messages="messages" Placement="ToastsPlacement.TopRight" />
+
+<div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <h1 class="h3 mb-0 me-auto">Websites</h1>
+    <button type="button" class="btn btn-outline-secondary" disabled="@(isLoading || running is not null)" @onclick="LoadAsync">
+        <i class="bi bi-arrow-clockwise me-1"></i>Refresh
+    </button>
+    <button type="button" class="btn btn-primary" disabled="@(running is not null || !apiAvailable)" @onclick="RunAllAsync">
+        @if (running == AllSites)
+        {
+            <Spinner Type="SpinnerType.Border" Size="SpinnerSize.Small" Class="me-2" />
+            <span>Scraping all websites&hellip;</span>
+        }
+        else
+        {
+            <span><i class="bi bi-play-fill me-1"></i>Run all websites</span>
+        }
+    </button>
+</div>
+
+@if (!apiAvailable && !isLoading)
+{
+    <div class="alert alert-warning">
+        The API is not running, so this page shows only the websites scraped before, and the Run buttons are off.
+        Start it with <code>dotnet run</code> in the <code>JobsWebScraper</code> folder, then press Refresh.
+    </div>
+}
+
+@if (loadError is not null)
+{
+    <div class="alert alert-danger">@loadError</div>
+}
+
+<div class="row g-2 mb-3">
+    @foreach (var tile in Tiles())
+    {
+        <div class="col-6 col-md-4 col-xl-2">
+            <button type="button" class="card w-100 h-100 text-start summary-tile @(filter == tile.Filter ? "border-primary border-2" : "")"
+                    @onclick="() => filter = tile.Filter" title="Show @tile.Label.ToLowerInvariant()">
+                <span class="card-body py-2 d-block">
+                    <span class="d-block fs-3 fw-semibold @tile.TextClass">@tile.Count</span>
+                    <span class="d-block small text-body-secondary">@tile.Label</span>
+                </span>
+            </button>
+        </div>
+    }
+</div>
+
+<input type="search" class="form-control mb-3" placeholder="Search by company or address"
+       @bind="search" @bind:event="oninput" />
+
+@if (isLoading && sites.Count == 0)
+{
+    <Spinner Type="SpinnerType.Border" />
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Status</th>
+                    <th class="text-end">Jobs</th>
+                    <th>Last run</th>
+                    <th>Last 10 runs</th>
+                    <th>Page layout</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var site in VisibleSites())
+                {
+                    <tr>
+                        <td>
+                            <div class="fw-semibold">@site.Company</div>
+                            <a href="@site.Url" target="_blank" rel="noopener" class="small text-body-secondary">@Host(site.Url)</a>
+                            @if (site.Note is not null)
+                            {
+                                <div class="small text-danger-emphasis site-note" title="@site.Note">@site.Note</div>
+                            }
+                        </td>
+                        <td>
+                            <span class="badge @StatusBadge(site.Status)">@StatusText(site.Status)</span>
+                            @if (site.LastRun?.PageStatus is int httpStatus && httpStatus != 200)
+                            {
+                                <div class="small text-body-secondary" title="What the career page answered to a plain request">HTTP @httpStatus</div>
+                            }
+                        </td>
+                        <td class="text-end">@site.Jobs</td>
+                        <td class="text-nowrap">
+                            @if (site.LastRun is { } last)
+                            {
+                                bool stale = DateTime.UtcNow - last.StartedAt > StaleAfter;
+                                <span class="@(stale ? "text-warning-emphasis" : "")" title="@($"{Local(last.StartedAt):dddd d MMMM yyyy, HH:mm}{(stale ? " - not run for a while" : "")}")">
+                                    @Ago(last.StartedAt)
+                                </span>
+                                <div class="small text-body-secondary">
+                                    @last.Seconds.ToString("0.0") s
+                                    @if (site.Status is SiteStatus.NothingFound or SiteStatus.Failed or SiteStatus.Blocked)
+                                    {
+                                        <span> &middot; worked @(site.LastWorked is { } worked ? Ago(worked) : "never")</span>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="text-body-secondary">never</span>
+                            }
+                        </td>
+                        <td class="text-nowrap">
+                            @foreach (var run in site.History)
+                            {
+                                <span class="run-dot @DotClass(run.Outcome)" title="@RunDescription(run)"></span>
+                            }
+                        </td>
+                        <td class="text-nowrap">
+                            @if (site.LayoutChangedAt is { } changed)
+                            {
+                                if (DateTime.UtcNow - changed < RecentChange)
+                                {
+                                    <span class="badge text-bg-warning" title="@Local(changed).ToString("d MMMM yyyy, HH:mm")">Changed @Ago(changed)</span>
+                                }
+                                else
+                                {
+                                    <span class="small text-body-secondary">Changed @Local(changed).ToString("d MMM yyyy")</span>
+                                }
+                            }
+                            else if (site.LayoutSeenSince is { } since)
+                            {
+                                <span class="small text-body-secondary">Same since @Local(since).ToString("d MMM")</span>
+                            }
+                            else
+                            {
+                                <span class="small text-body-secondary" title="The page could not be read with a plain request">Not checked</span>
+                            }
+                        </td>
+                        <td class="text-end">
+                            <button type="button" class="btn btn-sm btn-outline-secondary"
+                                    disabled="@(running is not null || !apiAvailable || !site.IsScraped)"
+                                    @onclick="() => RunOneAsync(site.Company)" title="Scrape this website now">
+                                @if (running == site.Company)
+                                {
+                                    <Spinner Type="SpinnerType.Border" Size="SpinnerSize.Small" />
+                                }
+                                else
+                                {
+                                    <span>Run</span>
+                                }
+                            </button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <p class="small text-body-secondary">
+        <span class="run-dot dot-success"></span>jobs found
+        <span class="run-dot dot-empty ms-3"></span>no openings
+        <span class="run-dot dot-nothing ms-3"></span>nothing found
+        <span class="run-dot dot-failed ms-3"></span>failed
+        <span class="run-dot dot-blocked ms-3"></span>blocked.
+        "Page layout" compares the page's structure between runs, leaving out its text, so a change there usually means
+        the site was redesigned and its scraper may need a look.
+    </p>
+}
+
+@code {
+    private const string AllSites = "\u0001all";
+    private static readonly TimeSpan StaleAfter = TimeSpan.FromDays(3);
+    private static readonly TimeSpan RecentChange = TimeSpan.FromDays(7);
+
+    private List<SiteRow> sites = [];
+    private List<ToastMessage> messages = [];
+    private Filter filter = Filter.All;
+    private string search = "";
+    private bool isLoading = true;
+    private bool apiAvailable = true;
+    private string? loadError;
+
+    /// <summary>The company being scraped, <see cref="AllSites"/> for all of them, or null.</summary>
+    private string? running;
+
+    private enum SiteStatus { Blocked, Failed, NothingFound, NeverRun, Working, NoOpenings, NotScraped }
+
+    private enum Filter { All, Working, NeedsLook, Blocked, LayoutChanged, NeverRun }
+
+    private record Tile(string Label, int Count, Filter Filter, string TextClass);
+
+    private sealed class SiteRow
+    {
+        public required string Company { get; init; }
+        public required string Url { get; init; }
+
+        /// <summary>False for a website that has runs but is no longer in the scraper list.</summary>
+        public bool IsScraped { get; init; }
+
+        public int Jobs { get; init; }
+        public List<ScrapeRun> History { get; init; } = [];
+        public ScrapeRun? LastRun => History.LastOrDefault();
+        public DateTime? LastWorked { get; init; }
+        public DateTime? LayoutChangedAt { get; init; }
+        public DateTime? LayoutSeenSince { get; init; }
+        public SiteStatus Status { get; init; }
+        public string? Note { get; init; }
+        public bool LayoutChangedRecently => DateTime.UtcNow - LayoutChangedAt < RecentChange;
+    }
+
+    protected override Task OnInitializedAsync() => LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        isLoading = true;
+        loadError = null;
+
+        List<SiteInfo>? scraped = null;
+
+        try
+        {
+            scraped = await JobsApi.GetSitesAsync();
+            apiAvailable = true;
+        }
+        catch (Exception)
+        {
+            apiAvailable = false;
+        }
+
+        try
+        {
+            await using var db = await DbFactory.CreateDbContextAsync();
+
+            var since = DateTime.UtcNow.AddDays(-180);
+            var runs = await db.ScrapeRuns.AsNoTracking()
+                .Where(r => r.StartedAt >= since)
+                .OrderBy(r => r.StartedAt)
+                .ToListAsync();
+            var jobs = await db.Job
+                .GroupBy(j => j.Company)
+                .Select(g => new { Company = g.Key, Count = g.Count() })
+                .ToDictionaryAsync(g => g.Company, g => g.Count);
+
+            sites = BuildRows(scraped, runs, jobs);
+        }
+        catch (Exception ex)
+        {
+            loadError = ex.Message.Contains("ScrapeRuns")
+                ? "The database has no run history yet. Start the API once (dotnet run in the JobsWebScraper folder): it adds the table it needs."
+                : $"Could not read the database: {ex.Message}";
+            sites = BuildRows(scraped, [], []);
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private static List<SiteRow> BuildRows(List<SiteInfo>? scraped, List<ScrapeRun> runs, Dictionary<string, int> jobs)
+    {
+        var runsByCompany = runs.GroupBy(r => r.Company).ToDictionary(g => g.Key, g => g.ToList());
+
+        // Without the API, the list falls back to every website that has been scraped before.
+        var companies = scraped?.Select(s => (s.Company, s.Url, IsScraped: true)).ToList()
+            ?? runsByCompany.Select(g => (g.Key, g.Value[^1].Url, IsScraped: true)).ToList();
+
+        if (scraped is not null)
+        {
+            var known = scraped.Select(s => s.Company).ToHashSet();
+            companies.AddRange(runsByCompany.Where(g => !known.Contains(g.Key)).Select(g => (g.Key, g.Value[^1].Url, IsScraped: false)));
+        }
+
+        return companies.Select(c =>
+        {
+            var history = runsByCompany.GetValueOrDefault(c.Company) ?? [];
+            var last = history.LastOrDefault();
+            var (changedAt, seenSince) = LayoutHistory(history);
+
+            return new SiteRow
+            {
+                Company = c.Company,
+                Url = c.Url,
+                IsScraped = c.IsScraped,
+                Jobs = jobs.GetValueOrDefault(c.Company),
+                History = history.TakeLast(10).ToList(),
+                LastWorked = history.LastOrDefault(r => r.Outcome is ScrapeOutcome.Success or ScrapeOutcome.NoOpenings)?.StartedAt,
+                LayoutChangedAt = changedAt,
+                LayoutSeenSince = seenSince,
+                Status = !c.IsScraped ? SiteStatus.NotScraped : StatusOf(last),
+                Note = NoteFor(last),
+            };
+        }).ToList();
+    }
+
+    private static SiteStatus StatusOf(ScrapeRun? run) => run?.Outcome switch
+    {
+        null => SiteStatus.NeverRun,
+        ScrapeOutcome.Success => SiteStatus.Working,
+        ScrapeOutcome.NoOpenings => SiteStatus.NoOpenings,
+        ScrapeOutcome.NothingFound => SiteStatus.NothingFound,
+        ScrapeOutcome.Blocked => SiteStatus.Blocked,
+        _ => SiteStatus.Failed,
+    };
+
+    private static string? NoteFor(ScrapeRun? run) => run?.Outcome switch
+    {
+        ScrapeOutcome.NothingFound => "No jobs found on the last run, so the saved ones were kept. The page may have changed.",
+        ScrapeOutcome.Blocked when run.Error is null => $"The page looks like a bot check{(run.PageStatus is int code ? $" (HTTP {code})" : "")}.",
+        ScrapeOutcome.Failed or ScrapeOutcome.Blocked => run.Error,
+        _ => null,
+    };
+
+    /// <summary>When the layout fingerprint last differed from the run before, and since when it has been the same.</summary>
+    private static (DateTime? ChangedAt, DateTime? SeenSince) LayoutHistory(List<ScrapeRun> history)
+    {
+        DateTime? changedAt = null;
+        DateTime? seenSince = null;
+        string? previous = null;
+
+        foreach (var run in history.Where(r => r.PageSignature is not null))
+        {
+            if (previous is not null && run.PageSignature != previous)
+            {
+                changedAt = run.StartedAt;
+                seenSince = run.StartedAt;
+            }
+
+            seenSince ??= run.StartedAt;
+            previous = run.PageSignature;
+        }
+
+        return (changedAt, seenSince);
+    }
+
+    private IEnumerable<Tile> Tiles()
+    {
+        var active = sites.Where(s => s.IsScraped).ToList();
+
+        yield return new Tile("All websites", active.Count, Filter.All, "");
+        yield return new Tile("Working", active.Count(s => s.Status is SiteStatus.Working or SiteStatus.NoOpenings), Filter.Working, "text-success");
+        yield return new Tile("Need a look", active.Count(s => s.Status is SiteStatus.NothingFound or SiteStatus.Failed), Filter.NeedsLook, "text-warning-emphasis");
+        yield return new Tile("Blocked", active.Count(s => s.Status == SiteStatus.Blocked), Filter.Blocked, "text-danger");
+        yield return new Tile("Layout changed this week", active.Count(s => s.LayoutChangedRecently), Filter.LayoutChanged, "text-warning-emphasis");
+        yield return new Tile("Never run", active.Count(s => s.Status == SiteStatus.NeverRun), Filter.NeverRun, "text-body-secondary");
+    }
+
+    private IEnumerable<SiteRow> VisibleSites()
+    {
+        var shown = sites.Where(s => filter switch
+        {
+            Filter.Working => s.Status is SiteStatus.Working or SiteStatus.NoOpenings,
+            Filter.NeedsLook => s.Status is SiteStatus.NothingFound or SiteStatus.Failed,
+            Filter.Blocked => s.Status == SiteStatus.Blocked,
+            Filter.LayoutChanged => s.LayoutChangedRecently,
+            Filter.NeverRun => s.Status == SiteStatus.NeverRun,
+            _ => true,
+        });
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            shown = shown.Where(s => s.Company.Contains(search, StringComparison.OrdinalIgnoreCase)
+                                     || s.Url.Contains(search, StringComparison.OrdinalIgnoreCase));
+        }
+
+        // Problems first, then recent redesigns, then the rest by name.
+        return shown.OrderBy(s => s.Status).ThenByDescending(s => s.LayoutChangedRecently).ThenBy(s => s.Company);
+    }
+
+    private async Task RunAllAsync()
+    {
+        running = AllSites;
+
+        try
+        {
+            var results = await JobsApi.TriggerScrapeAsync();
+            ShowMessage(ToastType.Success, "Scrape finished",
+                $"{results.Sum(r => r.JobsSaved)} jobs saved, {results.Count(r => r.Error is not null)} websites need a look.");
+        }
+        catch (Exception ex)
+        {
+            ShowMessage(ToastType.Danger, "Scrape failed", ex.Message);
+        }
+        finally
+        {
+            running = null;
+        }
+
+        await LoadAsync();
+    }
+
+    private async Task RunOneAsync(string company)
+    {
+        running = company;
+
+        try
+        {
+            var result = await JobsApi.TriggerSiteAsync(company);
+
+            if (result.Error is null)
+            {
+                ShowMessage(ToastType.Success, company, $"{result.JobsSaved} jobs saved.");
+            }
+            else
+            {
+                ShowMessage(ToastType.Warning, company, result.Error);
+            }
+        }
+        catch (Exception ex)
+        {
+            ShowMessage(ToastType.Danger, company, ex.Message);
+        }
+        finally
+        {
+            running = null;
+        }
+
+        await LoadAsync();
+    }
+
+    private static string StatusText(SiteStatus status) => status switch
+    {
+        SiteStatus.Working => "Working",
+        SiteStatus.NoOpenings => "No openings",
+        SiteStatus.NothingFound => "Nothing found",
+        SiteStatus.Failed => "Failed",
+        SiteStatus.Blocked => "Blocked",
+        SiteStatus.NeverRun => "Never run",
+        _ => "Not scraped any more",
+    };
+
+    private static string StatusBadge(SiteStatus status) => status switch
+    {
+        SiteStatus.Working => "text-bg-success",
+        SiteStatus.NoOpenings => "text-bg-info",
+        SiteStatus.NothingFound => "text-bg-warning",
+        SiteStatus.Failed => "text-bg-danger",
+        SiteStatus.Blocked => "badge-blocked",
+        _ => "text-bg-secondary",
+    };
+
+    private static string DotClass(ScrapeOutcome outcome) => outcome switch
+    {
+        ScrapeOutcome.Success => "dot-success",
+        ScrapeOutcome.NoOpenings => "dot-empty",
+        ScrapeOutcome.NothingFound => "dot-nothing",
+        ScrapeOutcome.Blocked => "dot-blocked",
+        _ => "dot-failed",
+    };
+
+    private static string RunDescription(ScrapeRun run)
+    {
+        string text = $"{Local(run.StartedAt):d MMM HH:mm}: {run.Outcome switch
+        {
+            ScrapeOutcome.Success => $"{run.JobsFound} jobs",
+            ScrapeOutcome.NoOpenings => "no openings",
+            ScrapeOutcome.NothingFound => "nothing found",
+            ScrapeOutcome.Blocked => "blocked",
+            _ => "failed",
+        }}, {run.Seconds:0.0} s";
+
+        return run.Error is null ? text : $"{text}\n{run.Error}";
+    }
+
+    private static DateTime Local(DateTime utc) => DateTime.SpecifyKind(utc, DateTimeKind.Utc).ToLocalTime();
+
+    private static string Ago(DateTime utc)
+    {
+        var age = DateTime.UtcNow - utc;
+
+        return age.TotalMinutes < 1 ? "just now"
+            : age.TotalHours < 1 ? $"{(int)age.TotalMinutes} min ago"
+            : age.TotalDays < 1 ? $"{(int)age.TotalHours} h ago"
+            : age.TotalDays < 2 ? "yesterday"
+            : $"{(int)age.TotalDays} days ago";
+    }
+
+    private static string Host(string url) => Uri.TryCreate(url, UriKind.Absolute, out var uri) ? uri.Host : url;
+
+    private void ShowMessage(ToastType type, string title, string message)
+        => messages.Add(new ToastMessage
+            {
+                Type = type,
+                Title = title,
+                HelpText = $"{DateTime.Now:HH:mm:ss}",
+                Message = message,
+            });
+}
