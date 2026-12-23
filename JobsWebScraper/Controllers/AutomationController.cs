@@ -139,6 +139,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.graphcore.ai/gdansk-office", new Greenhouse("Graphcore", "graphcore", "Poland")),
             ("https://apply.workable.com/airhelp", new Workable("AirHelp")),
             ("https://team.speednet.pl/praca", new PageList("Speednet", "//a[contains(@class,'tile-offer')]", ".//span[contains(@class,'tile-offer__title')]", department: "ancestor::div[contains(@class,'offer-group')]/h3")),
+            ("https://www.aitoncaldwell.pl/kariera/", new PageList("Aiton Caldwell", "//select[@name='Oferta_pracy']/option[@value!=''][not(contains(@value,'ogólna'))]", ".")),
         };
 
         [HttpGet("sites")]
