@@ -60,6 +60,7 @@ namespace JobsWebScraper.Controllers
                 ("https://www.vorwerk.com/pl/pl/c/strona-glowna/wspolpracuj-z-nami/vorwerk.html", new Vorwerk()),
                 ("https://ars-traffic.com/careers/", new WpJobOpenings("ARS T&TT")),
                 ("https://pracodawcy.pracuj.pl/company/20053996", new PracujPl("Funk International Polska")),
+                ("https://pracodawcy.pracuj.pl/company/20311616", new PracujPl("Odyssey Logistics")),
             };
 
             var results = new List<ScrapeResult>();
