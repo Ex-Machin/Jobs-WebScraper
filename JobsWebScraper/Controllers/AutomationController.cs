@@ -80,6 +80,7 @@ namespace JobsWebScraper.Controllers
             ("https://schindler.pracujunas.pl/", new ERecruiter("Schindler")),
             ("https://www.luxmed.pl/kariera/oferty-pracy", new ERecruiter("LUX MED")),
             ("https://www.bgk.pl/kariera-w-bgk/oferty-pracy-i-praktyk/", new ERecruiter("BGK")),
+            ("https://www.geminipolska.com.pl/kariera/oferty-pracy", new PageList("Apteka Gemini", "//div[@class='card-article']", ".//h3", city: ".//h5", link: ".//a[contains(@class,'card-button')]", nextPages: "https://www.geminipolska.com.pl/kariera/oferty-pracy?page={0}")),
         };
 
         [HttpGet("sites")]
