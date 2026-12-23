@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Net;
 using Microsoft.AspNetCore.Mvc;
 using JobsWebScraper.Services;
 using JobsWebScraper.Scrapers;
@@ -69,33 +71,89 @@ namespace JobsWebScraper.Controllers
 
             foreach (var (url, scraper) in scrapers)
             {
-                string company = scraper.CompanyName;
-
-                try
-                {
-                    List<Job> jobs = await scraper.Scrape(url, scraperInstance);
-
-                    if (jobs.Count == 0 && !scraper.CanBeEmpty)
-                    {
-                        // More likely a slow or changed page than a company with no openings.
-                        _logger.LogWarning("{Company}: no jobs found, keeping the saved ones", company);
-                        results.Add(new ScrapeResult(company, 0, "No jobs found, kept the saved ones"));
-                        continue;
-                    }
-
-                    await ReplaceJobs(company, jobs);
-                    results.Add(new ScrapeResult(company, jobs.Count, null));
-                }
-                catch (Exception ex)
-                {
-                    // One broken website must not stop the others.
-                    _logger.LogError(ex, "{Company}: scraping failed", company);
-                    _context.ChangeTracker.Clear();
-                    results.Add(new ScrapeResult(company, 0, "Scraping failed, see the API log"));
-                }
+                results.Add(await ScrapeSite(url, scraper, scraperInstance));
             }
 
             return Ok(results);
+        }
+
+        /// <summary>Scrapes one website, saves its jobs and records how the run went.</summary>
+        private async Task<ScrapeResult> ScrapeSite(string url, IScraper scraper, SeleniumScraper browser)
+        {
+            string company = scraper.CompanyName;
+            var run = new ScrapeRun { Company = company, Url = url, StartedAt = DateTime.UtcNow };
+            var timer = Stopwatch.StartNew();
+            ScrapeResult result;
+
+            try
+            {
+                List<Job> jobs = await scraper.Scrape(url, browser);
+                run.JobsFound = jobs.Count;
+
+                if (jobs.Count == 0 && !scraper.CanBeEmpty)
+                {
+                    // More likely a slow or changed page than a company with no openings.
+                    _logger.LogWarning("{Company}: no jobs found, keeping the saved ones", company);
+                    run.Outcome = ScrapeOutcome.NothingFound;
+                    result = new ScrapeResult(company, 0, "No jobs found, kept the saved ones");
+                }
+                else
+                {
+                    await ReplaceJobs(company, jobs);
+                    run.Outcome = jobs.Count == 0 ? ScrapeOutcome.NoOpenings : ScrapeOutcome.Success;
+                    result = new ScrapeResult(company, jobs.Count, null);
+                }
+            }
+            catch (Exception ex)
+            {
+                // One broken website must not stop the others.
+                _logger.LogError(ex, "{Company}: scraping failed", company);
+                _context.ChangeTracker.Clear();
+
+                run.Outcome = IsRefusal(ex) ? ScrapeOutcome.Blocked : ScrapeOutcome.Failed;
+                run.Error = Shorten(ex.Message);
+                result = new ScrapeResult(company, 0, run.Outcome == ScrapeOutcome.Blocked
+                    ? "The website blocked the scraper, kept the saved jobs"
+                    : "Scraping failed, see the API log");
+            }
+
+            run.Seconds = timer.Elapsed.TotalSeconds;
+            await SaveRun(run);
+
+            return result;
+        }
+
+        /// <summary>
+        /// True when the site turned the request away: "not allowed", "too many requests", or a redirect
+        /// it never stopped sending (HttpClient gives up and hands back the last redirect).
+        /// </summary>
+        private static bool IsRefusal(Exception ex)
+            => ex is HttpRequestException { StatusCode: { } status }
+               && (status is HttpStatusCode.Unauthorized or HttpStatusCode.Forbidden or HttpStatusCode.TooManyRequests
+                   || (int)status is >= 300 and < 400);
+
+        private static string Shorten(string message)
+        {
+            string firstLine = message.Split('\n', 2)[0].Trim();
+            return firstLine.Length <= 1000 ? firstLine : firstLine[..997] + "...";
+        }
+
+        /// <summary>Keeps the run for the dashboard; a failure here must not stop the scraping.</summary>
+        private async Task SaveRun(ScrapeRun run)
+        {
+            try
+            {
+                _context.ScrapeRuns.Add(run);
+                await _context.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "{Company}: could not save the run", run.Company);
+            }
+            finally
+            {
+                _context.ChangeTracker.Clear();
+            }
         }
 
         /// <summary>Replaces the company's jobs in one transaction, so a failed insert keeps the old ones.</summary>

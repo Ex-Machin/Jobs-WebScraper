@@ -22,6 +22,12 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+// Bring the database up to date, so pulling new code never needs a separate "dotnet ef database update".
+using (var scope = app.Services.CreateScope())
+{
+    scope.ServiceProvider.GetRequiredService<MyAPIContext>().Database.Migrate();
+}
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
