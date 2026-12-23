@@ -27,7 +27,6 @@ namespace JobsWebScraper.Controllers
         /// <summary>Every website the scrapers cover. Add a new one here.</summary>
         private static List<(string Url, IScraper Scraper)> Sites() => new()
         {
-            // ("https://recrewhr.pl/oferty-pracy", new ReCrewHR()),
             // ("https://careers.marsh.com/eu/en/poland-warsaw-opportunities", new Marsh()),
             ("https://careers.hiab.com/go/Job-Listing/9554501/", new Hiab()),
             ("https://nngroup.wd3.myworkdayjobs.com/WDExternal", new Workday("Nationale-Nederlanden")),
@@ -71,6 +70,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.pl.issworld.com/kariera/oferty-pracy", new ERecruiter("ISS")),
             ("https://tfbank.teamtailor.com/jobs", new Tfbank()),
             ("https://klinikabocian.pl/klinika/kariera", new KlinikaBocian()),
+            ("https://recrewhr.pl/oferty-pracy", new ReCrewHR()),
         };
 
         [HttpGet("sites")]
