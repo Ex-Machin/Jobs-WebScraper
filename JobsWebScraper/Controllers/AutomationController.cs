@@ -136,6 +136,7 @@ namespace JobsWebScraper.Controllers
             ("https://careers.rina.org/search/?q=&locationsearch=Poland", new SuccessFactors("RINA")),
             ("https://www.dynatrace.com/careers/jobs/?office_locations=Gdańsk", new PageList("Dynatrace", "//div[@data-slot='job-list']//a[@data-slot='card']", ".//h2", city: ".//div[@data-slot='card-footer']/div[@data-slot='flex']", department: ".//p[@data-slot='card-eyebrow']", rendered: true)),
             ("https://www.imaginationtech.com/careers/vacancies/", new PageList("Imagination Technologies", "//li[contains(@class,'jobs-item')]", ".//h3/a", city: ".//span[contains(@class,'job-list-meta')]", link: ".//h3/a", only: "Poland", rendered: true)),
+            ("https://www.graphcore.ai/gdansk-office", new Greenhouse("Graphcore", "graphcore", "Poland")),
         };
 
         [HttpGet("sites")]
