@@ -65,6 +65,7 @@ namespace JobsWebScraper.Controllers
             ("https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site", new Workday("Bayer", "country")),
             ("https://www.orlen.pl/pl/kariera/oferty-pracy", new ERecruiter("ORLEN")),
             ("https://one-house.pl/kariera-w-oh/", new OneHouse()),
+            ("https://polishagro.pl/kariera/oferty-pracy", new HrManager("Polish Agro", "danishagro_tr", 18998)),
         };
 
         [HttpGet("sites")]
