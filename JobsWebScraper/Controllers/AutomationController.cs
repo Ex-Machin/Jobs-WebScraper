@@ -107,6 +107,7 @@ namespace JobsWebScraper.Controllers
             ("https://emploi.armatis.com/pl/", new Recruitee("Armatis", "PL")),
             ("https://jobs.ashbyhq.com/telus-digital", new Ashby("TELUS Digital", "Poland")),
             ("https://bluestonepim.bamboohr.com/careers", new BambooHr("Bluestone PIM", "Poland")),
+            ("https://ecyq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1", new OracleHcm("DNV", "PL")),
         };
 
         [HttpGet("sites")]
