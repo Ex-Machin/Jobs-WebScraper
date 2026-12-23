@@ -126,6 +126,7 @@ namespace JobsWebScraper.Controllers
             ("https://grupa.energa.pl/kariera/oferty-pracy", new PageList("Energa", "//a[contains(@class,'job-list__item-container')]", ".//h5", city: ".//p[contains(.,'Miejsce pracy')]/strong", department: ".//p[contains(.,'Pracodawca')]/strong", nextPages: "https://grupa.energa.pl/kariera/oferty-pracy?offset={1}")),
             ("https://www.manpower.pl/pl/all-jobs", new PageList("Manpower", "//a[contains(@href,'/pl/job/')]", ".")),
             ("https://www.dsv.com/pl-pl/kariera/wyszukiwanie-ofert-pracy?query=&location=", new PageList("DSV", "//article[@class='result']", ".//h2", city: ".//p[contains(@class,'result__info')]", link: ".//a[contains(@class,'result__read-more-link')]", nextPages: "https://www.dsv.com/pl-pl/kariera/wyszukiwanie-ofert-pracy?query=&location=&page={0}")),
+            ("https://careers.colliers.com/jobs?options=659&page=1", new PageList("Colliers", "//a[contains(@class,'attrax-vacancy-tile__title')]", ".", nextPages: "https://careers.colliers.com/jobs?options=659&page={0}")),
         };
 
         [HttpGet("sites")]
