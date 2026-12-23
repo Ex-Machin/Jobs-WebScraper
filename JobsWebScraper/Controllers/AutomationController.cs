@@ -63,6 +63,7 @@ namespace JobsWebScraper.Controllers
                 ("https://pracodawcy.pracuj.pl/company/20311616", new PracujPl("Odyssey Logistics")),
                 ("https://pracodawcy.pracuj.pl/profile/paula-fish-sp-k,bc0vmza,pl", new PracujPl("Paula Fish")),
                 ("https://pracodawcy.pracuj.pl/company/1074191572", new PracujPl("Into the Unknown")),
+                ("https://pracodawcy.pracuj.pl/company/20073322", new PracujPl("Torus")),
             };
 
             var results = new List<ScrapeResult>();
