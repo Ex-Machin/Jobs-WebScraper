@@ -52,6 +52,7 @@ namespace JobsWebScraper.Controllers
                 ("https://www.credit-agricole.pl/kariera", new CreditAgricole()),
                 ("https://career.luxoft.com/jobs/poland-jobs", new Luxoft()),
                 ("https://qloc.elevato.net/", new Elevato("QLOC")),
+                ("https://www.globallogic.com/pl/career-search-page/", new GlobalLogic()),
             };
 
             var results = new List<ScrapeResult>();
