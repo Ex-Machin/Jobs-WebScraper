@@ -84,6 +84,7 @@ namespace JobsWebScraper.Controllers
             ("https://adar.pl/kariera/oferty-pracy/", new PageList("Adar", "//article[contains(@class,'career-post')]", ".//h2", city: ".//p[contains(@class,'pro-job-location')]")),
             ("https://damen.wd3.myworkdayjobs.com/Damen_Careers", new Workday("Damen")),
             ("https://wk.wd3.myworkdayjobs.com/External", new Workday("Wolters Kluwer")),
+            ("https://ppg.wd5.myworkdayjobs.com/PPG_CAREERS", new Workday("PPG")),
         };
 
         [HttpGet("sites")]
