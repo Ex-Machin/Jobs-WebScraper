@@ -85,8 +85,15 @@ Sign-in uses one shared password. After five wrong passwords from one address, t
 
 ## Adding a company
 
-Add a class that implements `IScraper` in `JobsWebScraper/Scrapers`, then add it to `Sites()` in `AutomationController`. Many sites run on a shared job board, so check the existing scrapers first: `Workday`, `SmartRecruiters`, `Workable`, `Lever`, `SuccessFactors`, `Traffit`, `Softgarden`, `Radancy`, `ERecruiter`, `HrManager`, `WpJobOpenings` and `PracujPl` each take the company name and work for any company on that platform, for example:
+Add a class that implements `IScraper` in `JobsWebScraper/Scrapers`, then add it to `Sites()` in `AutomationController`. Many sites run on a shared job board, so check the existing scrapers first: `Workday`, `SmartRecruiters`, `Workable`, `Lever`, `Greenhouse`, `Ashby`, `Recruitee`, `Teamtailor`, `BambooHr`, `SuccessFactors`, `OracleHcm`, `Phenom`, `Traffit`, `Elevato`, `Softgarden`, `Radancy`, `ERecruiter`, `HrManager`, `WpJobOpenings` and `PracujPl` each take the company name and work for any company on that platform, for example:
 
 ```csharp
 ("https://pracodawcy.pracuj.pl/company/20311616", new PracujPl("Odyssey Logistics")),
+```
+
+When a company lists its offers on its own page, `PageList` reads them with XPath, without a new class: one expression finds each offer, and the others, relative to it, find the title, city, department and link. It can follow numbered pages, keep only offers that mention a place, and load the page in Chrome first when JavaScript builds the list:
+
+```csharp
+("https://www.griddynamics.com/careers/discover-openings", new PageList("Grid Dynamics", "//a[contains(@class,'job-row')]", ".//div[@class='job-title']",
+    city: ".//div[@class='job-location']", only: "Poland")),
 ```
