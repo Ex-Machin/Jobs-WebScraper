@@ -48,6 +48,7 @@ namespace JobsWebScraper.Controllers
                 ("https://clickmeeting.traffit.com/career/", new Traffit("ClickMeeting")),
                 ("https://wakacjetomy.pl/", new Softgarden("Wakacje.pl")),
                 ("https://kariera.ergohestia.pl/job-offers/list/", new ErgoHestia()),
+                ("https://collabmgmt.pl/career-page/", new CollabManagement()),
             };
 
             var results = new List<ScrapeResult>();
