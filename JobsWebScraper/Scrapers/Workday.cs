@@ -23,7 +23,7 @@ namespace JobsWebScraper.Scrapers
             var site = new Uri(url);
             string tenant = site.Host.Split('.')[0];
             string api = $"https://{site.Host}/wday/cxs/{tenant}{site.AbsolutePath}/jobs";
-            int total;
+            int total = 0;
 
             do
             {
@@ -38,7 +38,11 @@ namespace JobsWebScraper.Scrapers
 
                 var page = await response.Content.ReadFromJsonAsync<Page>()
                     ?? throw new InvalidOperationException("Workday returned an empty response");
-                total = page.Total;
+                // Workday gives the total on the first page only; later pages say 0
+                if (page.Total > 0)
+                {
+                    total = page.Total;
+                }
 
                 if (page.JobPostings.Count == 0 && jobsLink.Count < total)
                 {
