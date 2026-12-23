@@ -7,8 +7,9 @@ namespace JobsWebScraper.Scrapers
     /// <summary>
     /// Jobs in Poland from any company that recruits through Workday.
     /// The url looks like https://{tenant}.wd3.myworkdayjobs.com/{site}.
+    /// Most sites call the country filter "locationCountry"; pass the name if a site uses another one.
     /// </summary>
-    class Workday(string companyName) : IScraper
+    class Workday(string companyName, string countryFilter = "locationCountry") : IScraper
     {
         private const string PolandId = "131d5ac7e3ee4d7b962bdc96e498e412"; // the same for every company
         private const int PageSize = 20; // the most Workday allows
@@ -28,7 +29,7 @@ namespace JobsWebScraper.Scrapers
             {
                 var response = await JobsHttp.Client.PostAsJsonAsync(api, new
                 {
-                    appliedFacets = new { locationCountry = new[] { PolandId } },
+                    appliedFacets = new Dictionary<string, string[]> { [countryFilter] = [PolandId] },
                     limit = PageSize,
                     offset = jobsLink.Count,
                     searchText = ""
@@ -48,7 +49,8 @@ namespace JobsWebScraper.Scrapers
                 {
                     Title = posting.Title,
                     Department = "",
-                    City = posting.LocationsText ?? "",
+                    // some sites leave the location out of the list; the job's address starts with it, e.g. "/job/Poland-Gdansk/..."
+                    City = posting.LocationsText ?? posting.ExternalPath.Split('/', StringSplitOptions.RemoveEmptyEntries)[1].Replace('-', ' '),
                     Company = CompanyName,
                     Link = url + posting.ExternalPath,
                     DatePublished = ParsePostedOn(posting.PostedOn),

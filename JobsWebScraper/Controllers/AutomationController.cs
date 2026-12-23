@@ -54,6 +54,7 @@ namespace JobsWebScraper.Controllers
                 ("https://qloc.elevato.net/", new Elevato("QLOC")),
                 ("https://www.globallogic.com/pl/career-search-page/", new GlobalLogic()),
                 ("https://www.lhsystems.pl/pl/career/offers", new LufthansaSystems()),
+                ("https://thomsonreuters.wd5.myworkdayjobs.com/External_Career_Site", new Workday("Thomson Reuters", "Location_Country")),
             };
 
             var results = new List<ScrapeResult>();
