@@ -53,6 +53,9 @@ namespace JobsWebScraper.Services
             return _driver.PageSource;
         }
 
+        /// <summary>The page as it is now, after its scripts have run.</summary>
+        public string PageSource => _driver.PageSource;
+
         public void Dispose()
         {
             if (_lazyDriver.IsValueCreated)

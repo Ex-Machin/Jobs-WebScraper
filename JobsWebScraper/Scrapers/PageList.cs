@@ -1,6 +1,8 @@
+using System.Text.RegularExpressions;
 using HtmlAgilityPack;
 using JobsWebScraper.Models;
 using JobsWebScraper.Services;
+using OpenQA.Selenium;
 
 namespace JobsWebScraper.Scrapers
 {
@@ -11,7 +13,9 @@ namespace JobsWebScraper.Scrapers
     /// <item><c>offer</c> finds every offer on the page;</item>
     /// <item><c>title</c>, <c>city</c> and <c>department</c> are read inside an offer;</item>
     /// <item><c>link</c> finds the offer's link inside it; without it, the first link in the offer, or the offer itself when it is a link;</item>
-    /// <item><c>nextPages</c>, when offers are split into pages, is the address of page {0}; pages 2, 3, … are read until one adds nothing new.</item>
+    /// <item><c>nextPages</c>, when offers are split into pages, is the address of page {0}; pages 2, 3, … are read until one adds nothing new;</item>
+    /// <item><c>only</c>, for pages that list jobs in several countries, is a regular expression an offer's text has to match;</item>
+    /// <item><c>rendered</c> loads the page in Chrome first, for pages that build the list with JavaScript.</item>
     /// </list>
     /// </summary>
     class PageList(
@@ -22,9 +26,12 @@ namespace JobsWebScraper.Scrapers
         string? department = null,
         string? link = null,
         string? nextPages = null,
+        string? only = null,
+        bool rendered = false,
         bool canBeEmpty = true) : IScraper
     {
         private const int MaxPages = 50;
+        private readonly Regex? _only = only is null ? null : new Regex(only, RegexOptions.IgnoreCase);
 
         public string CompanyName => companyName;
         public bool CanBeEmpty => canBeEmpty;
@@ -33,19 +40,35 @@ namespace JobsWebScraper.Scrapers
         public async Task<List<Job>> Scrape(string url, SeleniumScraper scraper)
         {
             var seen = new HashSet<string>();
-            AddOffers(await JobsHttp.GetHtmlAsync(url), new Uri(url), seen);
+            AddOffers(await LoadAsync(url, scraper), new Uri(url), seen);
 
             for (int pageNumber = 2; nextPages is not null && pageNumber <= MaxPages; pageNumber++)
             {
                 string pageUrl = string.Format(nextPages, pageNumber);
 
-                if (AddOffers(await JobsHttp.GetHtmlAsync(pageUrl), new Uri(pageUrl), seen) == 0)
+                if (AddOffers(await LoadAsync(pageUrl, scraper), new Uri(pageUrl), seen) == 0)
                 {
                     break;
                 }
             }
 
             return jobsLink;
+        }
+
+        private async Task<HtmlDocument> LoadAsync(string url, SeleniumScraper scraper)
+        {
+            if (!rendered)
+            {
+                return await JobsHttp.GetHtmlAsync(url);
+            }
+
+            await scraper.Navigate(url);
+            // wait for the script to show the offers; a page without offers simply times out
+            await scraper.WaitForElementsAsync(By.XPath(offer), timeoutSeconds: 15);
+
+            var document = new HtmlDocument();
+            document.LoadHtml(scraper.PageSource);
+            return document;
         }
 
         /// <returns>How many offers were new.</returns>
@@ -61,7 +84,7 @@ namespace JobsWebScraper.Scrapers
                 string href = HtmlEntity.DeEntitize(anchor?.GetAttributeValue("href", "") ?? "").Trim();
                 string offerTitle = JobsHttp.CleanText(node.SelectSingleNode(title));
 
-                if (offerTitle.Length == 0)
+                if (offerTitle.Length == 0 || (_only is not null && !_only.IsMatch(JobsHttp.CleanText(node))))
                 {
                     continue;
                 }
@@ -78,7 +101,8 @@ namespace JobsWebScraper.Scrapers
                 {
                     Title = offerTitle,
                     Department = department is null ? "" : JobsHttp.CleanText(node.SelectSingleNode(department)),
-                    City = city is null ? "" : JobsHttp.CleanText(node.SelectSingleNode(city)),
+                    // pages often label the place, as in "Location: Gdańsk"
+                    City = city is null ? "" : Regex.Replace(JobsHttp.CleanText(node.SelectSingleNode(city)), @"^(Location|Lokalizacja|Miejsce pracy)\s*:\s*", "", RegexOptions.IgnoreCase),
                     Company = CompanyName,
                     Link = absolute,
                     DatePublished = null,
