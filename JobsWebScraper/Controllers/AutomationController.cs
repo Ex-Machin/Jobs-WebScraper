@@ -99,6 +99,7 @@ namespace JobsWebScraper.Controllers
             ("https://mowi.com/pl/kariera/oferty-pracy/", new HrManager("Mowi", "marineharvest", 21715)),
             ("https://logisteed.elevato.net/", new Elevato("LOGISTEED")),
             ("https://jobs.leo-pharma.com/search/?q=&locationsearch=Poland", new SuccessFactors("LEO Pharma")),
+            ("https://karieranabank.pl/search/?q=", new SuccessFactors("Bank Pekao")),
         };
 
         [HttpGet("sites")]
