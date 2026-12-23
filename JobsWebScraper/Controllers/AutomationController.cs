@@ -157,6 +157,7 @@ namespace JobsWebScraper.Controllers
             ("https://pracodawcy.pracuj.pl/profile/omida-vls,nc4rbu0,pl", new PracujPl("Omida VLS")),
             ("https://pracodawcy.pracuj.pl/company/1074030713", new PracujPl("Solveo")),
             ("https://pracodawcy.pracuj.pl/company/18798844", new PracujPl("Grupa RMF")),
+            ("https://pracodawcy.pracuj.pl/company/18803533", new PracujPl("Aspire Systems Poland")),
         };
 
         [HttpGet("sites")]
