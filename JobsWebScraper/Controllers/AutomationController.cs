@@ -140,6 +140,7 @@ namespace JobsWebScraper.Controllers
             ("https://apply.workable.com/airhelp", new Workable("AirHelp")),
             ("https://team.speednet.pl/praca", new PageList("Speednet", "//a[contains(@class,'tile-offer')]", ".//span[contains(@class,'tile-offer__title')]", department: "ancestor::div[contains(@class,'offer-group')]/h3")),
             ("https://www.aitoncaldwell.pl/kariera/", new PageList("Aiton Caldwell", "//select[@name='Oferta_pracy']/option[@value!=''][not(contains(@value,'ogólna'))]", ".")),
+            ("https://dge.com.pl/kariera/", new PageList("DGE", "//li[contains(@class,'kb-query-item')][contains(@class,'category-oferty-pracy')]", ".//a[contains(@class,'kb-advanced-heading-link')]", link: ".//a[contains(@class,'kb-advanced-heading-link')]")),
         };
 
         [HttpGet("sites")]
