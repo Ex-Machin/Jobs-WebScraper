@@ -52,7 +52,6 @@ namespace JobsWebScraper.Controllers
                 ("https://www.credit-agricole.pl/kariera", new CreditAgricole()),
                 ("https://career.luxoft.com/jobs/poland-jobs", new Luxoft()),
                 ("https://qloc.elevato.net/", new Elevato("QLOC")),
-                ("https://www.globallogic.com/pl/career-search-page/", new GlobalLogic()),
                 ("https://www.lhsystems.pl/pl/career/offers", new LufthansaSystems()),
                 ("https://thomsonreuters.wd5.myworkdayjobs.com/External_Career_Site", new Workday("Thomson Reuters", "Location_Country")),
                 ("https://careers.ing.com/en/search-jobs/Poland/3121/2/798544/52/19/50/2", new Radancy("ING")),
