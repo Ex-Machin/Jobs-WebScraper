@@ -70,6 +70,7 @@ namespace JobsWebScraper.Controllers
             ("https://pracodawcy.pracuj.pl/profile/grupa-energa,ycqd0h7,pl", new PracujPl("Grupa Energa")),
             ("https://pracodawcy.pracuj.pl/company/20019100", new PracujPl("MIK Food")),
             ("https://pracodawcy.pracuj.pl/company/18800306", new PracujPl("Masterlease")),
+            ("https://pracodawcy.pracuj.pl/profile/acxiom-gsc-polska,2zoaojp,pl", new PracujPl("Acxiom")),
         };
 
         [HttpGet("sites")]
