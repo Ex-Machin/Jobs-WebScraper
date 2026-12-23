@@ -1,21 +1,18 @@
 name: Publish queued commits
 
-# Moves one commit per run from the "queue" branch to master, oldest first.
-# Each commit has to build before it is pushed. When the queue is empty, the run does nothing.
+# Moves commits from the "queue" branch to master, oldest first, two or three a day at random times.
+# Every commit has to build before it is pushed. When the queue is empty, nothing happens.
 on:
   schedule:
-    # Times are UTC (Poland is UTC+1 in winter): ten runs a day, from about 8:00 to 21:00 Polish time.
-    - cron: "13 7 * * *"
-    - cron: "41 8 * * *"
-    - cron: "7 10 * * *"
-    - cron: "29 11 * * *"
-    - cron: "53 12 * * *"
-    - cron: "17 14 * * *"
-    - cron: "38 15 * * *"
-    - cron: "2 17 * * *"
-    - cron: "26 18 * * *"
-    - cron: "47 19 * * *"
+    # A chance to publish every hour from 8:23 to 21:23 Polish winter time (times here are UTC).
+    # Each run decides at random whether to publish, so the day's commits land at different hours.
+    - cron: "23 7-20 * * *"
   workflow_dispatch:
+    inputs:
+      now:
+        description: "Publish the next commit right away, without a random wait"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -23,6 +20,9 @@ permissions:
 concurrency:
   group: publish-queue
   cancel-in-progress: false
+
+env:
+  LAST_RUN_HOUR: 20 # UTC hour of the last scheduled run of the day
 
 jobs:
   publish:
@@ -33,8 +33,10 @@ jobs:
           ref: master
           fetch-depth: 0
 
-      - name: Apply the next queued commit
-        id: next
+      - name: Decide whether to publish now
+        id: decide
+        env:
+          RIGHT_AWAY: ${{ github.event_name == 'workflow_dispatch' && inputs.now }}
         run: |
           # "+" marks commits whose changes are not on master yet.
           sha=$(git cherry HEAD origin/queue | awk '$1 == "+" { print $2; exit }')
@@ -43,21 +45,55 @@ jobs:
             exit 0
           fi
 
-          git config user.name "$(git show -s --format=%an "$sha")"
-          git config user.email "$(git show -s --format=%ae "$sha")"
-          git cherry-pick "$sha"
-          git commit --amend --no-edit --reset-author
+          if [ "$RIGHT_AWAY" = "true" ]; then
+            echo "Started by hand: publishing now."
+            echo "sha=$sha" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Today's target is 2 or 3, picked from the date so every run of the day agrees on it.
+          today=$(date -u +%F)
+          target=$(( 2 + $(echo "$today" | cksum | cut -d' ' -f1) % 2 ))
+          published=$(git rev-list --count --since="$today 00:00:00 +0000" HEAD)
+          needed=$(( target - published ))
+
+          # Spread what is still needed over the runs that are left today; the last run takes whatever remains.
+          hour=$((10#$(date -u +%H)))
+          runs_left=$(( LAST_RUN_HOUR - hour + 1 ))
+          [ "$runs_left" -lt 1 ] && runs_left=1
+
+          echo "Target today: $target, already on master today: $published, runs left: $runs_left."
+          if [ "$needed" -le 0 ] || [ $(( RANDOM % runs_left )) -ge "$needed" ]; then
+            echo "Not publishing this time."
+            exit 0
+          fi
+
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "wait=$(( RANDOM % 1800 ))" >> "$GITHUB_OUTPUT"
+
+      - name: Wait a random number of minutes
+        if: steps.decide.outputs.wait
+        run: sleep ${{ steps.decide.outputs.wait }}
+
+      - name: Apply the queued commit
+        if: steps.decide.outputs.sha
+        env:
+          SHA: ${{ steps.decide.outputs.sha }}
+        run: |
+          git config user.name "$(git show -s --format=%an "$SHA")"
+          git config user.email "$(git show -s --format=%ae "$SHA")"
+          git cherry-pick "$SHA"
+          git commit --amend --no-edit --reset-author
 
       - uses: actions/setup-dotnet@v5
-        if: steps.next.outputs.sha
+        if: steps.decide.outputs.sha
         with:
           dotnet-version: 10.0.x
 
       - name: Build
-        if: steps.next.outputs.sha
+        if: steps.decide.outputs.sha
         run: dotnet build JobsWebScraper.slnx --configuration Release
 
       - name: Push to master
-        if: steps.next.outputs.sha
+        if: steps.decide.outputs.sha
         run: git push origin HEAD:master
