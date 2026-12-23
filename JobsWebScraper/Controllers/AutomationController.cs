@@ -94,6 +94,7 @@ namespace JobsWebScraper.Controllers
             ("https://roedl.elevato.net/", new Elevato("Rödl & Partner")),
             ("https://careers.abax.com/", new Teamtailor("ABAX", "Poland")),
             ("https://career.greencarrier.com/", new Teamtailor("Greencarrier", "Poland")),
+            ("https://jobs.lever.co/cargo-partner", new Lever("cargo-partner")),
         };
 
         [HttpGet("sites")]
