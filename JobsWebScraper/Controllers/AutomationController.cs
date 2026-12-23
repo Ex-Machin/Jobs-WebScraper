@@ -131,6 +131,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.hossa.gda.pl/kariera/", new PageList("Grupa Hossa", "//a[contains(@class,'career-offers__accordion-trigger')]", ".")),
             ("https://thinkingzone.pl/kariera/oferty-pracy/", new PageList("Thinking Zone", "//div[contains(@class,'linp-post-list')]//h3/a", ".")),
             ("https://esoaudit.pl/news/praca/", new PageList("ESO Audit", "//article[contains(@class,'category-praca')]", ".//h2")),
+            ("https://www.mbank.pl/kariera/wyszukiwarka-ofert/", new ERecruiter("mBank", "0B23D21DC7B54DFAA0900C44FD8CA54D")),
         };
 
         [HttpGet("sites")]
