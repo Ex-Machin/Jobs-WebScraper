@@ -111,6 +111,7 @@ namespace JobsWebScraper.Controllers
             ("https://jobs.bechtel.com/us/en/search-results", new Phenom("Bechtel")),
             ("https://careers.dhl.com/eu/pl/search-results", new Phenom("DHL")),
             ("https://careersatricoh.com/gb/en/search-results", new Phenom("Ricoh")),
+            ("https://www.sonypicturesjobs.com/location/gdynia-jobs/22978/798544-3337496-3099424/4", new Radancy("Sony Pictures")),
         };
 
         [HttpGet("sites")]
