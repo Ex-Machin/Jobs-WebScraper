@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using JobsWebScraper.Services;
 using Microsoft.EntityFrameworkCore;
 using JobsWebScraper.Data;
 using JobsWebScraper.Models;
@@ -45,6 +46,7 @@ namespace JobsWebScraper.Controllers
         }
 
         [HttpPost]
+        [ApiKey]
         public async Task<ActionResult<List<Job>>> Post(List<Job> jobs)
         {
             if (jobs == null)
@@ -61,6 +63,7 @@ namespace JobsWebScraper.Controllers
         }
 
         [HttpPut("{id}")]
+        [ApiKey]
         public async Task<IActionResult> Put(int id, Job newJob)
         {
             var job = await _context.Job.FindAsync(id);
@@ -84,6 +87,7 @@ namespace JobsWebScraper.Controllers
         }
 
         [HttpDelete("{id}")]
+        [ApiKey]
         public async Task<IActionResult> Delete(int id)
         {
             var job = await _context.Job.FindAsync(id);
@@ -100,6 +104,7 @@ namespace JobsWebScraper.Controllers
         }
 
         [HttpDelete("bulk/{companyName}")]
+        [ApiKey]
         public async Task<IActionResult> Delete(string companyName)
         {
             await _context.Job.Where(j => j.Company == companyName).ExecuteDeleteAsync();

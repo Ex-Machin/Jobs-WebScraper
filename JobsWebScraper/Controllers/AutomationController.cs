@@ -10,6 +10,7 @@ using Microsoft.EntityFrameworkCore;
 namespace JobsWebScraper.Controllers
 {
     [ApiController]
+    [ApiKey]
     [Route("api/[controller]")]
     public class AutomationController : ControllerBase
     {

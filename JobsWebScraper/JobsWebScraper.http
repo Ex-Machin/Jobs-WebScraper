@@ -1,4 +1,7 @@
 @JobsWebScraper_HostAddress = http://localhost:5235
+# Scraping and changing jobs need the API key from your user-secrets ("Api:Key").
+# Paste it here to try those requests, but don't commit it.
+@ApiKey = paste-your-api-key-here
 
 ###
 GET {{JobsWebScraper_HostAddress}}/api/jobs?page=1&pageSize=20
@@ -14,6 +17,7 @@ Accept: application/json
 
 ###
 POST {{JobsWebScraper_HostAddress}}/api/jobs
+X-Api-Key: {{ApiKey}}
 Content-Type: application/json
 
 [
@@ -29,6 +33,7 @@ Content-Type: application/json
 
 ###
 PUT {{JobsWebScraper_HostAddress}}/api/jobs/5
+X-Api-Key: {{ApiKey}}
 Content-Type: application/json
 
 {
@@ -42,9 +47,16 @@ Content-Type: application/json
 
 ###
 DELETE {{JobsWebScraper_HostAddress}}/api/jobs/1
+X-Api-Key: {{ApiKey}}
 
 ### Runs every scraper, so it can take minutes
 POST {{JobsWebScraper_HostAddress}}/api/automation/all
+X-Api-Key: {{ApiKey}}
 
 ###
 DELETE {{JobsWebScraper_HostAddress}}/api/jobs/bulk/ISS
+X-Api-Key: {{ApiKey}}
+
+### Every website the scrapers cover
+GET {{JobsWebScraper_HostAddress}}/api/automation/sites
+X-Api-Key: {{ApiKey}}

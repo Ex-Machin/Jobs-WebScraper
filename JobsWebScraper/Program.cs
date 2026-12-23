@@ -22,6 +22,12 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+if (string.IsNullOrEmpty(app.Configuration[JobsWebScraper.Services.ApiKeyAttribute.Setting]))
+{
+    app.Logger.LogWarning("\"{Setting}\" is not set, so scraping and changing jobs are refused. See the README.",
+        JobsWebScraper.Services.ApiKeyAttribute.Setting);
+}
+
 // Bring the database up to date, so pulling new code never needs a separate "dotnet ef database update".
 using (var scope = app.Services.CreateScope())
 {
