@@ -103,8 +103,8 @@ namespace JobsWebScraper.Scrapers
                 {
                     Title = offerTitle,
                     Department = department is null ? "" : JobsHttp.CleanText(node.SelectSingleNode(department)),
-                    // pages often label the place, as in "Location: Gdańsk"
-                    City = city is null ? "" : Regex.Replace(JobsHttp.CleanText(node.SelectSingleNode(city)), @"^(Location|Lokalizacja|Miejsce pracy)\s*:\s*", "", RegexOptions.IgnoreCase),
+                    // pages often label the place, as in "Location: Gdańsk", sometimes after other details
+                    City = city is null ? "" : Regex.Replace(JobsHttp.CleanText(node.SelectSingleNode(city)), @"^.*?\b(Location|Lokalizacja|Miejsce pracy)\s*:\s*", "", RegexOptions.IgnoreCase),
                     Company = CompanyName,
                     Link = absolute,
                     DatePublished = null,
