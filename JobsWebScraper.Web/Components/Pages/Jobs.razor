@@ -7,6 +7,7 @@
 
 <Toasts class="p-3" Messages="messages" Placement="ToastsPlacement.TopRight" />
 
+<AuthorizeView Roles="@DeveloperLogin.Role">
 <div class="mb-3">
     <Button Color="ButtonColor.Primary" Disabled="isScraping" @onclick="RunScrapers">
         @if (isScraping)
@@ -20,6 +21,7 @@
         }
     </Button>
 </div>
+</AuthorizeView>
 
 <Grid @ref="grid" TItem="Job" AllowFiltering="true" AllowPaging="true" AllowSorting="true" AllowSelection="true"
       Class="table table-hover table-bordered table-striped" DataProvider="JobsDataProvider" PageSize="20"
