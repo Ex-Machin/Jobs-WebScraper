@@ -153,6 +153,7 @@ namespace JobsWebScraper.Controllers
             ("https://pracodawcy.pracuj.pl/company/20004698", new PracujPl("VTS")),
             ("https://pracodawcy.pracuj.pl/profile/ipg-mediabrands,yzwmxdz,pl", new PracujPl("IPG Mediabrands")),
             ("https://pracodawcy.pracuj.pl/company/20060880", new PracujPl("Air BP Aramco Poland")),
+            ("https://pracodawcy.pracuj.pl/company/20204315", new PracujPl("Broadridge Poland")),
         };
 
         [HttpGet("sites")]
