@@ -120,6 +120,7 @@ namespace JobsWebScraper.Controllers
             ("https://kariera.pkobp.pl/search/?q=", new SuccessFactors("PKO Bank Polski")),
             ("https://www.akersolutions.com/careers/job-search/?country=Poland", new PageList("Aker Solutions", "//a[contains(@class,'job-item')]", ".//div[contains(@class,'job-item__title')]", city: ".//div[contains(@class,'job-item__location')]")),
             ("https://www.adampolsa.com.pl/en/jobs/", new PageList("Adampol", "//a[contains(@class,'uk-tile-muted')]", ".//h3", city: ".//div[contains(@class,'el-content')]")),
+            ("https://natek.eu/jobs", new PageList("NATEK", "//table//tr[td/a[contains(@class,'extra-bold')]]", ".//td[1]/a", city: ".//td[3]", department: ".//td[2]", link: ".//td[1]/a", nextPages: "https://natek.eu/jobs?page={0}", rendered: true)),
         };
 
         [HttpGet("sites")]
