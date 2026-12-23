@@ -27,7 +27,6 @@ namespace JobsWebScraper.Controllers
         /// <summary>Every website the scrapers cover. Add a new one here.</summary>
         private static List<(string Url, IScraper Scraper)> Sites() => new()
         {
-            // ("https://www.aliorbank.pl/dodatkowe-informacje/kariera/aktualne-oferty-pracy.html", new Alior()),
             // ("https://www.pl.issworld.com/kariera/oferty-pracy#skk-container", new ISS()),
             // ("https://tfbank.teamtailor.com/jobs", new Tfbank()),
             // ("https://klinikabocian.pl/klinika/kariera", new KlinikaBocian()),
@@ -71,6 +70,7 @@ namespace JobsWebScraper.Controllers
             ("https://pracodawcy.pracuj.pl/company/18800306", new PracujPl("Masterlease")),
             ("https://pracodawcy.pracuj.pl/profile/acxiom-gsc-polska,2zoaojp,pl", new PracujPl("Acxiom")),
             ("https://careers.macgregor.com/search", new Macgregor()),
+            ("https://www.aliorbank.pl/dodatkowe-informacje/kariera/aktualne-oferty-pracy.html", new Alior()),
         };
 
         [HttpGet("sites")]

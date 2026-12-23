@@ -1,86 +1,63 @@
-using JobsWebScraper.Services;
-using OpenQA.Selenium;
-using System.Collections.ObjectModel;
+using System.Globalization;
+using System.Text.RegularExpressions;
+using HtmlAgilityPack;
 using JobsWebScraper.Models;
+using JobsWebScraper.Services;
 
 namespace JobsWebScraper.Scrapers
 {
+    /// <summary>
+    /// Reads every page of https://www.aliorbank.pl/dodatkowe-informacje/kariera/aktualne-oferty-pracy.html
+    /// The list is plain HTML, ten offers a page, at ?page=N. The site's order is not stable between pages
+    /// (many offers share a date), so an offer can show up twice and another can be missed in one run.
+    /// </summary>
     class Alior : IScraper
     {
         public List<Job> jobsLink { get; } = new List<Job>();
 
         public async Task<List<Job>> Scrape(string url, SeleniumScraper scraper)
         {
-            await scraper.GetHtmlAsync(url);
+            var site = new Uri(url);
+            var seen = new HashSet<string>();
+            int pages = 1;
 
-            var lastPageContainer = await scraper.WaitForElementAsync(By.XPath(".//ul[@class='pagination']//li[@class='item'][last()]//a"));
-            string lastPage = lastPageContainer.GetAttribute("innerHTML").Split(" ")[3];
-
-            ReadOnlyCollection<IWebElement> jobsList = await scraper.WaitForElementsAsync(By.XPath(".//tbody//tr"));
-
-            foreach (var job in jobsList)
+            for (int pageNumber = 1; pageNumber <= pages; pageNumber++)
             {
-                var titleLink = job.FindElement(By.ClassName("job-link"));
-                var title = titleLink.GetAttribute("innerHTML");
-                string link = titleLink.GetAttribute("href") ?? "";
-                string department = scraper.findElementWithPossibleNull(By.XPath(".//td[@class='job-category']//span"), job);
-                string city = job.FindElement(By.XPath(".//td[@class='job-location']//span")).Text;
-                DateTime datePublished = DateTime.ParseExact(
-                    job.FindElement(By.XPath(".//td[@class='job-date']//span")).Text,
-                    "dd.MM.yyyy",
-                    System.Globalization.CultureInfo.InvariantCulture
-                );
-                string workingType = "";
+                var page = await JobsHttp.GetHtmlAsync($"{url}?page={pageNumber}");
 
-                Job newJob = new Job
+                // the pager says "strona 2 z 23" (page 2 of 23)
+                pages = Regex.Matches(page.DocumentNode.InnerHtml, @"z (\d+)</span>")
+                    .Select(m => int.Parse(m.Groups[1].Value))
+                    .DefaultIfEmpty(1)
+                    .Max();
+
+                foreach (var row in page.DocumentNode.SelectNodes("//tbody/tr[.//a[contains(@class, 'job-link')]]") ?? Enumerable.Empty<HtmlNode>())
                 {
-                    Title = title,
-                    Department = department,
-                    City = city,
-                    Company = this.GetType().Name,
-                    Link = link,
-                    DatePublished = datePublished,
-                    WorkingType = workingType
-                };
+                    var link = row.SelectSingleNode(".//a[contains(@class, 'job-link')]")!;
+                    string href = new Uri(site, link.GetAttributeValue("href", "")).ToString();
 
-                jobsLink.Add(newJob);
-            }
-
-
-            for (int i = 1; i <= Int32.Parse(lastPage) - 1; i++)
-            {
-                await scraper.ClickElementAsync(await scraper.WaitForElementAsync(By.XPath(".//ul[@class='pagination']//li[@class='item next']//a")));
-                jobsList = await scraper.WaitForElementsAsync(By.XPath(".//tbody//tr"));
-                foreach (var job in jobsList)
-                {
-                    var titleLink = job.FindElement(By.ClassName("job-link"));
-                    var title = titleLink.GetAttribute("innerHTML");
-                    string link = titleLink.GetAttribute("href") ?? "";
-                    string department = scraper.findElementWithPossibleNull(By.XPath(".//td[@class='job-category']//span"), job);
-                    string city = job.FindElement(By.XPath(".//td[@class='job-location']//span")).Text;
-                    DateTime datePublished = DateTime.ParseExact(
-                        job.FindElement(By.XPath(".//td[@class='job-date']//span")).Text,
-                        "dd.MM.yyyy",
-                        System.Globalization.CultureInfo.InvariantCulture
-                    );
-                    string workingType = "";
-
-                    Job newJob = new Job
+                    if (!seen.Add(href))
                     {
-                        Title = title,
-                        Department = department,
-                        City = city,
-                        Company = this.GetType().Name,
-                        Link = link,
-                        DatePublished = datePublished,
-                        WorkingType = workingType
-                    };
+                        continue;
+                    }
 
-                    jobsLink.Add(newJob);
+                    jobsLink.Add(new Job
+                    {
+                        Title = JobsHttp.CleanText(link),
+                        Department = JobsHttp.CleanText(row.SelectSingleNode(".//td[contains(@class, 'job-category')]")),
+                        City = JobsHttp.CleanText(row.SelectSingleNode(".//td[contains(@class, 'job-location')]")),
+                        Company = CompanyName,
+                        Link = href,
+                        DatePublished = DateTime.TryParseExact(JobsHttp.CleanText(row.SelectSingleNode(".//td[contains(@class, 'job-date')]")),
+                            "dd.MM.yyyy", CultureInfo.InvariantCulture, DateTimeStyles.None, out var date) ? date : null,
+                        WorkingType = "",
+                    });
                 }
             }
 
             return jobsLink;
         }
+
+        public string CompanyName => "Alior";
     }
 }
