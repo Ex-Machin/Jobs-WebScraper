@@ -150,6 +150,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.griddynamics.com/careers/discover-openings", new PageList("Grid Dynamics", "//a[contains(@class,'job-row')]", ".//div[@class='job-title']", city: ".//div[@class='job-location']", only: "Poland")),
             ("https://www.amazon.jobs/pl/location/gdansk-poland", new Amazon()),
             ("https://ag.wd3.myworkdayjobs.com/Airbus", new Workday("Airbus")),
+            ("https://pracodawcy.pracuj.pl/company/20004698", new PracujPl("VTS")),
         };
 
         [HttpGet("sites")]
