@@ -97,6 +97,7 @@ namespace JobsWebScraper.Controllers
             ("https://jobs.lever.co/cargo-partner", new Lever("cargo-partner")),
             ("https://famobra.com/career", new HrManager("Famobra", "fleggaard", 18969)),
             ("https://mowi.com/pl/kariera/oferty-pracy/", new HrManager("Mowi", "marineharvest", 21715)),
+            ("https://logisteed.elevato.net/", new Elevato("LOGISTEED")),
         };
 
         [HttpGet("sites")]
