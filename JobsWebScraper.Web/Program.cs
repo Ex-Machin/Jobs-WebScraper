@@ -22,6 +22,12 @@ builder.Services.AddBlazorBootstrap();
 builder.Services.AddHttpClient<JobsApiClient>(client =>
 {
     client.BaseAddress = new Uri(builder.Configuration["JobsApi:BaseUrl"]!);
+
+    // Scraping needs the API key; both apps read it from the same user-secrets.
+    if (builder.Configuration["Api:Key"] is { Length: > 0 } apiKey)
+    {
+        client.DefaultRequestHeaders.Add("X-Api-Key", apiKey);
+    }
     // Scraping drives Selenium across four sites, so it runs for minutes.
     client.Timeout = TimeSpan.FromMinutes(10);
 });
