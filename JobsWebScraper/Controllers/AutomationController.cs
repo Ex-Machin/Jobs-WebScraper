@@ -115,6 +115,7 @@ namespace JobsWebScraper.Controllers
             ("https://develocraft.recruitify.ai/jobs", new PageList("Develocraft", "//a[contains(@href,'/job/')][h3]", ".//h3", rendered: true)),
             ("https://jobs.50skills.com/eimskip/en", new PageList("Eimskip", "//a[contains(@href,'/eimskip/en/')]", ".", only: "Pol(and|ska)|Gdańsk|Gdynia", rendered: true)),
             ("https://www.sunzinet.com/en/vacancies", new PageList("SUNZINET", "//li[contains(@class,'vacancy')][not(@data-category='Initiative application')]", ".//span[contains(@class,'title')]", city: ".//span[contains(@class,'location')]")),
+            ("https://bwsglobal.career.emply.com/en/career", new PageList("Blue Water Shipping", "//div[contains(@class,'css_jobsCell')]", ".//h5", city: ".//h6[contains(.,'Location')]", link: ".//a[@class='boxlink']", only: "Poland", rendered: true)),
         };
 
         [HttpGet("sites")]
