@@ -133,6 +133,7 @@ namespace JobsWebScraper.Controllers
             ("https://esoaudit.pl/news/praca/", new PageList("ESO Audit", "//article[contains(@class,'category-praca')]", ".//h2")),
             ("https://www.mbank.pl/kariera/wyszukiwarka-ofert/", new ERecruiter("mBank", "0B23D21DC7B54DFAA0900C44FD8CA54D")),
             ("https://careers.smartrecruiters.com/TurnerTownsend", new SmartRecruiters("Turner & Townsend")),
+            ("https://careers.rina.org/search/?q=&locationsearch=Poland", new SuccessFactors("RINA")),
         };
 
         [HttpGet("sites")]
