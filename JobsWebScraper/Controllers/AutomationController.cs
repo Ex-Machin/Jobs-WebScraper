@@ -151,6 +151,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.amazon.jobs/pl/location/gdansk-poland", new Amazon()),
             ("https://ag.wd3.myworkdayjobs.com/Airbus", new Workday("Airbus")),
             ("https://pracodawcy.pracuj.pl/company/20004698", new PracujPl("VTS")),
+            ("https://pracodawcy.pracuj.pl/profile/ipg-mediabrands,yzwmxdz,pl", new PracujPl("IPG Mediabrands")),
         };
 
         [HttpGet("sites")]
