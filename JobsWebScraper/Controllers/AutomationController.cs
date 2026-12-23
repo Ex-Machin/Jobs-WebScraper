@@ -58,6 +58,7 @@ namespace JobsWebScraper.Controllers
                 ("https://careers.ing.com/en/search-jobs/Poland/3121/2/798544/52/19/50/2", new Radancy("ING")),
                 ("https://www.sygnity.pl/kariera/oferty-pracy/", new Sygnity()),
                 ("https://www.vorwerk.com/pl/pl/c/strona-glowna/wspolpracuj-z-nami/vorwerk.html", new Vorwerk()),
+                ("https://ars-traffic.com/careers/", new WpJobOpenings("ARS T&TT")),
             };
 
             var results = new List<ScrapeResult>();
