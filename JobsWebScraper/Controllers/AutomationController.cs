@@ -68,6 +68,7 @@ namespace JobsWebScraper.Controllers
             ("https://polishagro.pl/kariera/oferty-pracy", new HrManager("Polish Agro", "danishagro_tr", 18998)),
             ("https://pracodawcy.pracuj.pl/company/1074110530", new PracujPl("HORPOL-TECH")),
             ("https://pracodawcy.pracuj.pl/profile/grupa-energa,ycqd0h7,pl", new PracujPl("Grupa Energa")),
+            ("https://pracodawcy.pracuj.pl/company/20019100", new PracujPl("MIK Food")),
         };
 
         [HttpGet("sites")]
