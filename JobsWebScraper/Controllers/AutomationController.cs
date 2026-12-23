@@ -134,6 +134,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.mbank.pl/kariera/wyszukiwarka-ofert/", new ERecruiter("mBank", "0B23D21DC7B54DFAA0900C44FD8CA54D")),
             ("https://careers.smartrecruiters.com/TurnerTownsend", new SmartRecruiters("Turner & Townsend")),
             ("https://careers.rina.org/search/?q=&locationsearch=Poland", new SuccessFactors("RINA")),
+            ("https://www.dynatrace.com/careers/jobs/?office_locations=Gdańsk", new PageList("Dynatrace", "//div[@data-slot='job-list']//a[@data-slot='card']", ".//h2", city: ".//div[@data-slot='card-footer']/div[@data-slot='flex']", department: ".//p[@data-slot='card-eyebrow']", rendered: true)),
         };
 
         [HttpGet("sites")]
