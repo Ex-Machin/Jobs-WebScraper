@@ -172,6 +172,7 @@ namespace JobsWebScraper.Controllers
             ("https://pracodawcy.pracuj.pl/company/1074147712", new PracujPl("Investika")),
             ("https://pracodawcy.pracuj.pl/company/1074107351", new PracujPl("Salt Ship Design")),
             ("https://pracodawcy.pracuj.pl/company/1074197187", new PracujPl("Sanipor")),
+            ("https://pracodawcy.pracuj.pl/company/20180649", new PracujPl("Lamilux")),
         };
 
         [HttpGet("sites")]
