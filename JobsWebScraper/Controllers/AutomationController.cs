@@ -83,6 +83,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.geminipolska.com.pl/kariera/oferty-pracy", new PageList("Apteka Gemini", "//div[@class='card-article']", ".//h3", city: ".//h5", link: ".//a[contains(@class,'card-button')]", nextPages: "https://www.geminipolska.com.pl/kariera/oferty-pracy?page={0}")),
             ("https://adar.pl/kariera/oferty-pracy/", new PageList("Adar", "//article[contains(@class,'career-post')]", ".//h2", city: ".//p[contains(@class,'pro-job-location')]")),
             ("https://damen.wd3.myworkdayjobs.com/Damen_Careers", new Workday("Damen")),
+            ("https://wk.wd3.myworkdayjobs.com/External", new Workday("Wolters Kluwer")),
         };
 
         [HttpGet("sites")]
