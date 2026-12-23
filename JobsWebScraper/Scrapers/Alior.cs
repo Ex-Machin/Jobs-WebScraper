@@ -13,6 +13,9 @@ namespace JobsWebScraper.Scrapers
     /// </summary>
     class Alior : IScraper
     {
+        // the site stops answering for a while when asked for many pages too quickly
+        private static readonly TimeSpan Pause = TimeSpan.FromSeconds(1);
+
         public List<Job> jobsLink { get; } = new List<Job>();
 
         public async Task<List<Job>> Scrape(string url, SeleniumScraper scraper)
@@ -23,6 +26,11 @@ namespace JobsWebScraper.Scrapers
 
             for (int pageNumber = 1; pageNumber <= pages; pageNumber++)
             {
+                if (pageNumber > 1)
+                {
+                    await Task.Delay(Pause);
+                }
+
                 var page = await JobsHttp.GetHtmlAsync($"{url}?page={pageNumber}");
 
                 // the pager says "strona 2 z 23" (page 2 of 23)
