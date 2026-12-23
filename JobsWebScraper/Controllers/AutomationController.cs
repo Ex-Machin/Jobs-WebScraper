@@ -142,6 +142,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.aitoncaldwell.pl/kariera/", new PageList("Aiton Caldwell", "//select[@name='Oferta_pracy']/option[@value!=''][not(contains(@value,'ogólna'))]", ".")),
             ("https://dge.com.pl/kariera/", new PageList("DGE", "//li[contains(@class,'kb-query-item')][contains(@class,'category-oferty-pracy')]", ".//a[contains(@class,'kb-advanced-heading-link')]", link: ".//a[contains(@class,'kb-advanced-heading-link')]")),
             ("https://complextsl.pl/kariera/", new PageList("Complex TSL", "//article[contains(@class,'category-kariera')]", ".//h3")),
+            ("https://schibsted-vend.pl/career/", new PageList("Schibsted Vend Polska", "//a[contains(@class,'job-card')]", ".//h3", city: ".//address", rendered: true)),
         };
 
         [HttpGet("sites")]
