@@ -79,6 +79,7 @@ namespace JobsWebScraper.Controllers
             ("https://lgensol.pl/en/career/job-offers/", new ERecruiter("LG Energy Solution")),
             ("https://schindler.pracujunas.pl/", new ERecruiter("Schindler")),
             ("https://www.luxmed.pl/kariera/oferty-pracy", new ERecruiter("LUX MED")),
+            ("https://www.bgk.pl/kariera-w-bgk/oferty-pracy-i-praktyk/", new ERecruiter("BGK")),
         };
 
         [HttpGet("sites")]
