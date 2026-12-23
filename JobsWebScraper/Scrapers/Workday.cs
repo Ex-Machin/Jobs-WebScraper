@@ -1,3 +1,4 @@
+using System.Net;
 using System.Text.RegularExpressions;
 using JobsWebScraper.Models;
 using JobsWebScraper.Services;
@@ -7,12 +8,14 @@ namespace JobsWebScraper.Scrapers
     /// <summary>
     /// Jobs in Poland from any company that recruits through Workday.
     /// The url looks like https://{tenant}.wd3.myworkdayjobs.com/{site}.
-    /// Most sites call the country filter "locationCountry"; pass the name if a site uses another one.
+    /// Most sites call the country filter "locationCountry"; pass the name if a site uses another one,
+    /// or "" for a site that only has jobs in Poland and so no country filter.
     /// </summary>
     class Workday(string companyName, string countryFilter = "locationCountry") : IScraper
     {
         private const string PolandId = "131d5ac7e3ee4d7b962bdc96e498e412"; // the same for every company
         private const int PageSize = 20; // the most Workday allows
+        private const int Retries = 3;
 
         public string CompanyName => companyName;
         public bool CanBeEmpty => true;
@@ -27,14 +30,15 @@ namespace JobsWebScraper.Scrapers
 
             do
             {
-                var response = await JobsHttp.Client.PostAsJsonAsync(api, new
+                var response = await PostAsync(api, new
                 {
-                    appliedFacets = new Dictionary<string, string[]> { [countryFilter] = [PolandId] },
+                    appliedFacets = countryFilter.Length > 0
+                        ? new Dictionary<string, string[]> { [countryFilter] = [PolandId] }
+                        : new Dictionary<string, string[]>(),
                     limit = PageSize,
                     offset = jobsLink.Count,
                     searchText = ""
                 });
-                response.EnsureSuccessStatusCode();
 
                 var page = await response.Content.ReadFromJsonAsync<Page>()
                     ?? throw new InvalidOperationException("Workday returned an empty response");
@@ -64,6 +68,23 @@ namespace JobsWebScraper.Scrapers
             while (jobsLink.Count < total);
 
             return jobsLink;
+        }
+
+        /// <summary>Workday answers "429 Too Many Requests" when asked often; waiting a few seconds is enough.</summary>
+        private static async Task<HttpResponseMessage> PostAsync(string api, object request)
+        {
+            for (int attempt = 1; ; attempt++)
+            {
+                var response = await JobsHttp.Client.PostAsJsonAsync(api, request);
+
+                if (response.StatusCode != HttpStatusCode.TooManyRequests || attempt > Retries)
+                {
+                    response.EnsureSuccessStatusCode();
+                    return response;
+                }
+
+                await Task.Delay(TimeSpan.FromSeconds(5 * attempt));
+            }
         }
 
         /// <summary>Reads "Posted Today", "Posted Yesterday" and "Posted 5 Days Ago". "30+ Days" has no exact date.</summary>
