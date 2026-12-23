@@ -152,6 +152,7 @@ namespace JobsWebScraper.Controllers
             ("https://ag.wd3.myworkdayjobs.com/Airbus", new Workday("Airbus")),
             ("https://pracodawcy.pracuj.pl/company/20004698", new PracujPl("VTS")),
             ("https://pracodawcy.pracuj.pl/profile/ipg-mediabrands,yzwmxdz,pl", new PracujPl("IPG Mediabrands")),
+            ("https://pracodawcy.pracuj.pl/company/20060880", new PracujPl("Air BP Aramco Poland")),
         };
 
         [HttpGet("sites")]
