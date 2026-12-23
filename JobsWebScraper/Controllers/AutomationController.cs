@@ -124,6 +124,7 @@ namespace JobsWebScraper.Controllers
             ("https://pbs.pl/kariera/", new PageList("PBS", "//div[contains(@class,'tabs__content-item')][a[contains(.,'ofert')]]", ".//h4")),
             ("https://sii.pl/oferty-pracy/", new PageList("Sii", "//a[contains(@href,'/oferty-pracy/id/')]", ".")),
             ("https://grupa.energa.pl/kariera/oferty-pracy", new PageList("Energa", "//a[contains(@class,'job-list__item-container')]", ".//h5", city: ".//p[contains(.,'Miejsce pracy')]/strong", department: ".//p[contains(.,'Pracodawca')]/strong", nextPages: "https://grupa.energa.pl/kariera/oferty-pracy?offset={1}")),
+            ("https://www.manpower.pl/pl/all-jobs", new PageList("Manpower", "//a[contains(@href,'/pl/job/')]", ".")),
         };
 
         [HttpGet("sites")]
