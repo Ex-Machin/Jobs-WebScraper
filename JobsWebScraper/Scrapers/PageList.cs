@@ -13,7 +13,7 @@ namespace JobsWebScraper.Scrapers
     /// <item><c>offer</c> finds every offer on the page;</item>
     /// <item><c>title</c>, <c>city</c> and <c>department</c> are read inside an offer;</item>
     /// <item><c>link</c> finds the offer's link inside it; without it, the first link in the offer, or the offer itself when it is a link;</item>
-    /// <item><c>nextPages</c>, when offers are split into pages, is the address of page {0}; pages 2, 3, … are read until one adds nothing new;</item>
+    /// <item><c>nextPages</c>, when offers are split into pages, is the address of page {0}, or of the page starting after {1} offers; pages 2, 3, … are read until one adds nothing new;</item>
     /// <item><c>only</c>, for pages that list jobs in several countries, is a regular expression an offer's text has to match;</item>
     /// <item><c>rendered</c> loads the page in Chrome first, for pages that build the list with JavaScript.</item>
     /// </list>
@@ -32,6 +32,7 @@ namespace JobsWebScraper.Scrapers
     {
         private const int MaxPages = 50;
         private readonly Regex? _only = only is null ? null : new Regex(only, RegexOptions.IgnoreCase);
+        private int _offersRead;
 
         public string CompanyName => companyName;
         public bool CanBeEmpty => canBeEmpty;
@@ -44,7 +45,7 @@ namespace JobsWebScraper.Scrapers
 
             for (int pageNumber = 2; nextPages is not null && pageNumber <= MaxPages; pageNumber++)
             {
-                string pageUrl = string.Format(nextPages, pageNumber);
+                string pageUrl = string.Format(nextPages, pageNumber, _offersRead);
 
                 if (AddOffers(await LoadAsync(pageUrl, scraper), new Uri(pageUrl), seen) == 0)
                 {
@@ -78,6 +79,7 @@ namespace JobsWebScraper.Scrapers
 
             foreach (var node in page.DocumentNode.SelectNodes(offer) ?? Enumerable.Empty<HtmlNode>())
             {
+                _offersRead++;
                 var anchor = link is not null
                     ? node.SelectSingleNode(link)
                     : node.Name == "a" ? node : node.SelectSingleNode(".//a[@href]");
