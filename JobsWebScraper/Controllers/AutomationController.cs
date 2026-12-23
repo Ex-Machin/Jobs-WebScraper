@@ -78,6 +78,7 @@ namespace JobsWebScraper.Controllers
             ("https://impuls-leasing.pl/dolacz-do-impuls-leasing-polska/", new ERecruiter("Impuls Leasing")),
             ("https://lgensol.pl/en/career/job-offers/", new ERecruiter("LG Energy Solution")),
             ("https://schindler.pracujunas.pl/", new ERecruiter("Schindler")),
+            ("https://www.luxmed.pl/kariera/oferty-pracy", new ERecruiter("LUX MED")),
         };
 
         [HttpGet("sites")]
