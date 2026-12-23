@@ -71,7 +71,7 @@ namespace JobsWebScraper.Controllers
             ("https://tfbank.teamtailor.com/", new Teamtailor("Tfbank")),
             ("https://klinikabocian.pl/klinika/kariera", new KlinikaBocian()),
             ("https://recrewhr.pl/oferty-pracy", new ReCrewHR()),
-            ("https://careers.marsh.com/eu/en/poland-warsaw-opportunities", new Marsh()),
+            ("https://careers.marsh.com/eu/en/poland-warsaw-opportunities", new Phenom("Marsh")),
             ("https://www.pse.pl/kariera/oferty-pracy", new ERecruiter("PSE")),
             ("https://wenet.pl/kariera/oferty-pracy", new ERecruiter("WeNet")),
             ("https://spojrznapraceinaczej.pl/oferty-pracy/", new ERecruiter("BEST")),
