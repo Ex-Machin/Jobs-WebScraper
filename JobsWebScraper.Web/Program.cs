@@ -1,6 +1,9 @@
 using JobsWebScraper.Data;
 using JobsWebScraper.Web.Components;
 using JobsWebScraper.Web.Services;
+using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,6 +21,23 @@ builder.Services.AddDbContextFactory<MyAPIContext>(options =>
     options.UseSqlServer(connectionString));
 
 builder.Services.AddBlazorBootstrap();
+
+// Developers sign in with one shared password; the cookie keeps them signed in for 12 hours.
+builder.Services.AddSingleton<DeveloperLogin>();
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/login";
+        options.AccessDeniedPath = "/login";
+        options.Cookie.Name = "JobsWebScraper.Developer";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Strict;
+        options.Cookie.SecurePolicy = CookieSecurePolicy.SameAsRequest;
+        options.ExpireTimeSpan = TimeSpan.FromHours(12);
+        options.SlidingExpiration = true;
+    });
+builder.Services.AddAuthorization();
+builder.Services.AddCascadingAuthenticationState();
 
 builder.Services.AddHttpClient<JobsApiClient>(client =>
 {
@@ -44,9 +64,18 @@ if (!app.Environment.IsDevelopment())
 app.UseStatusCodePagesWithReExecute("/not-found", createScopeForStatusCodePages: true);
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
+app.UseAuthorization();
 app.UseAntiforgery();
 
 app.MapStaticAssets();
+
+// The form in the top bar posts here; reading a form field makes ASP.NET Core check its antiforgery token.
+app.MapPost("/account/logout", async (HttpContext context, [FromForm] string? returnUrl) =>
+{
+    await context.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+    return Results.LocalRedirect("~/");
+});
 app.MapRazorComponents<App>()
     .AddInteractiveServerRenderMode();
 

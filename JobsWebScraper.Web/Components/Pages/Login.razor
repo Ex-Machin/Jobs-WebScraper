@@ -1,0 +1,90 @@
+@page "/login"
+@attribute [ExcludeFromInteractiveRouting]
+@using System.ComponentModel.DataAnnotations
+@using System.Security.Claims
+@using Microsoft.AspNetCore.Authentication
+@using Microsoft.AspNetCore.Authentication.Cookies
+@inject DeveloperLogin DeveloperLogin
+@inject NavigationManager Navigation
+
+<PageTitle>Developer sign-in</PageTitle>
+
+<div class="row justify-content-center mt-4">
+    <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+        <h1 class="h4 mb-3">Developer sign-in</h1>
+
+        @if (!DeveloperLogin.IsSetUp)
+        {
+            <div class="alert alert-warning">
+                Sign-in is off because no developer password is set. Set <code>@DeveloperLogin.Setting</code> as described in the README.
+            </div>
+        }
+        else
+        {
+            <EditForm Model="Input" method="post" OnValidSubmit="SignInAsync" FormName="login" Enhance="false">
+                <DataAnnotationsValidator />
+
+                @if (error is not null)
+                {
+                    <div class="alert alert-danger">@error</div>
+                }
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Password</label>
+                    <InputText id="password" type="password" class="form-control" autocomplete="current-password"
+                               autofocus @bind-Value="Input.Password" />
+                    <ValidationMessage For="() => Input.Password" />
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">Sign in</button>
+            </EditForm>
+        }
+    </div>
+</div>
+
+@code {
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    [SupplyParameterFromForm]
+    private LoginInput Input { get; set; } = new();
+
+    [SupplyParameterFromQuery]
+    private string? ReturnUrl { get; set; }
+
+    private string? error;
+
+    private async Task SignInAsync()
+    {
+        string client = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
+
+        if (DeveloperLogin.IsLockedOut(client))
+        {
+            error = "Too many wrong passwords. Try again in 15 minutes.";
+            return;
+        }
+
+        if (!DeveloperLogin.Check(client, Input.Password))
+        {
+            error = "Wrong password.";
+            return;
+        }
+
+        var identity = new ClaimsIdentity(
+            [new Claim(ClaimTypes.Name, "Developer"), new Claim(ClaimTypes.Role, DeveloperLogin.Role)],
+            CookieAuthenticationDefaults.AuthenticationScheme);
+        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, new ClaimsPrincipal(identity));
+
+        Navigation.NavigateTo(SafeReturnUrl, forceLoad: true);
+    }
+
+    /// <summary>Only addresses on this site, so a crafted link cannot send a developer elsewhere after signing in.</summary>
+    private string SafeReturnUrl
+        => ReturnUrl is { } url && url.StartsWith('/') && !url.StartsWith("//") && !url.StartsWith("/\\") ? url : "/websites";
+
+    private sealed class LoginInput
+    {
+        [Required(ErrorMessage = "Enter the password.")]
+        public string Password { get; set; } = "";
+    }
+}

@@ -8,6 +8,18 @@
 
         <div class="d-flex align-items-center gap-2">
             <ThemeSwitcher Position="DropdownMenuPosition.End" />
+
+            <AuthorizeView>
+                <Authorized>
+                    <form action="account/logout" method="post" class="m-0">
+                        <AntiforgeryToken />
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">Sign out</button>
+                    </form>
+                </Authorized>
+                <NotAuthorized>
+                    <a class="btn btn-sm btn-outline-secondary" href="login" data-enhance-nav="false">Sign in</a>
+                </NotAuthorized>
+            </AuthorizeView>
         </div>
     </div>
 </header>
