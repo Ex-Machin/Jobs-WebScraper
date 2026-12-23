@@ -163,6 +163,7 @@ namespace JobsWebScraper.Controllers
             ("https://pracodawcy.pracuj.pl/profile/eis,09mudgd,pl", new PracujPl("EIS")),
             ("https://pracodawcy.pracuj.pl/company/20009397", new PracujPl("Invest in Pomerania")),
             ("https://pracodawcy.pracuj.pl/company/20190575", new PracujPl("Navblue")),
+            ("https://pracodawcy.pracuj.pl/company/18797570", new PracujPl("Weco-Travel")),
         };
 
         [HttpGet("sites")]
