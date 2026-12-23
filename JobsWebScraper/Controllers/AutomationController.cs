@@ -75,6 +75,7 @@ namespace JobsWebScraper.Controllers
             ("https://www.pse.pl/kariera/oferty-pracy", new ERecruiter("PSE")),
             ("https://wenet.pl/kariera/oferty-pracy", new ERecruiter("WeNet")),
             ("https://spojrznapraceinaczej.pl/oferty-pracy/", new ERecruiter("BEST")),
+            ("https://impuls-leasing.pl/dolacz-do-impuls-leasing-polska/", new ERecruiter("Impuls Leasing")),
         };
 
         [HttpGet("sites")]
