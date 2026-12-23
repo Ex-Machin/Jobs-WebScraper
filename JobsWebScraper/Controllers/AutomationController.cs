@@ -62,6 +62,7 @@ namespace JobsWebScraper.Controllers
             ("https://pracodawcy.pracuj.pl/company/1074191572", new PracujPl("Into the Unknown")),
             ("https://pracodawcy.pracuj.pl/company/20073322", new PracujPl("Torus")),
             ("https://jobs.lever.co/pibenchmark", new Lever("Predictx")),
+            ("https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site", new Workday("Bayer", "country")),
         };
 
         [HttpGet("sites")]
