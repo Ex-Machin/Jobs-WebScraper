@@ -147,6 +147,7 @@ namespace JobsWebScraper.Controllers
             ("https://careers.cbre.com/pl_PL/careers/SearchJobs/?9577=%5B17219%5D&9577_format=10224&listFilterMode=1&jobRecordsPerPage=25", new PageList("CBRE", "//article[contains(@class,'article--result')]", ".//h3/a", link: ".//h3/a", nextPages: "https://careers.cbre.com/pl_PL/careers/SearchJobs/?9577=%5B17219%5D&9577_format=10224&listFilterMode=1&jobRecordsPerPage=25&jobOffset={1}", rendered: true)),
             ("https://careers.nordea.com/search/?q=&locationsearch=Poland", new SuccessFactors("Nordea")),
             ("https://www.nowystyl.com/pl/kariera/oferty-pracy/biuro/", new PageList("Nowy Styl", "//a[contains(@class,'m-JobOffers__item')][@href]", ".//p[contains(@class,'item-title')]", city: ".//p[contains(@class,'item-location')]", department: ".//p[contains(@class,'item-type')]", rendered: true)),
+            ("https://www.griddynamics.com/careers/discover-openings", new PageList("Grid Dynamics", "//a[contains(@class,'job-row')]", ".//div[@class='job-title']", city: ".//div[@class='job-location']", only: "Poland")),
         };
 
         [HttpGet("sites")]
