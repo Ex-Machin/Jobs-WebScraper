@@ -64,6 +64,7 @@ namespace JobsWebScraper.Controllers
             ("https://jobs.lever.co/pibenchmark", new Lever("Predictx")),
             ("https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site", new Workday("Bayer", "country")),
             ("https://www.orlen.pl/pl/kariera/oferty-pracy", new ERecruiter("ORLEN")),
+            ("https://one-house.pl/kariera-w-oh/", new OneHouse()),
         };
 
         [HttpGet("sites")]
