@@ -15,7 +15,9 @@ namespace JobsWebScraper.Scrapers
     /// <item><c>link</c> finds the offer's link inside it; without it, the first link in the offer, or the offer itself when it is a link;</item>
     /// <item><c>nextPages</c>, when offers are split into pages, is the address of page {0}, or of the page starting after {1} offers; pages 2, 3, … are read until one adds nothing new;</item>
     /// <item><c>only</c>, for pages that list jobs in several countries, is a regular expression an offer's text has to match;</item>
-    /// <item><c>rendered</c> loads the page in Chrome first, for pages that build the list with JavaScript.</item>
+    /// <item><c>rendered</c> loads the page in Chrome first, for pages that build the list with JavaScript;</item>
+    /// <item><c>canBeEmpty</c>, off by default, lets a page with no offers clear the company's saved jobs. Off, an empty
+    /// page keeps them, since a redesign or a slow script empties a page as well, and stale offers beat lost ones.</item>
     /// </list>
     /// </summary>
     class PageList(
@@ -28,7 +30,7 @@ namespace JobsWebScraper.Scrapers
         string? nextPages = null,
         string? only = null,
         bool rendered = false,
-        bool canBeEmpty = true) : IScraper
+        bool canBeEmpty = false) : IScraper
     {
         private const int MaxPages = 50;
         private readonly Regex? _only = only is null ? null : new Regex(only, RegexOptions.IgnoreCase);

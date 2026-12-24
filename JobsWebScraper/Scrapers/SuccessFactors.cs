@@ -14,7 +14,6 @@ namespace JobsWebScraper.Scrapers
     class SuccessFactors(string companyName) : IScraper
     {
         public string CompanyName => companyName;
-        public bool CanBeEmpty => true;
         public List<Job> jobsLink { get; } = new List<Job>();
 
         public async Task<List<Job>> Scrape(string url, SeleniumScraper scraper)
