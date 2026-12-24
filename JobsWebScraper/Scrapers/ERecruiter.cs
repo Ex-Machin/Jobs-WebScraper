@@ -75,25 +75,29 @@ namespace JobsWebScraper.Scrapers
                 ?? throw new InvalidOperationException("The eRecruiter list has no totals");
             int pages = totals.GetAttributeValue("tp", 1);
             int offers = totals.GetAttributeValue("tr", 0);
-            int before = jobsLink.Count;
 
-            AddRows(firstPage, columns, list, seen);
+            // rows are counted even when their offer was already read, from the feed or another list
+            int rows = AddRows(firstPage, columns, list, seen);
 
             for (int pageNumber = 2; pageNumber <= pages; pageNumber++)
             {
-                AddRows(await GetPageAsync(list, $"grid=rows&pn={pageNumber}"), columns, list, seen);
+                rows += AddRows(await GetPageAsync(list, $"grid=rows&pn={pageNumber}"), columns, list, seen);
             }
 
-            if (jobsLink.Count - before < offers)
+            if (rows < offers)
             {
-                throw new InvalidOperationException($"Found only {jobsLink.Count - before} of {offers} offers");
+                throw new InvalidOperationException($"Found only {rows} of {offers} offers");
             }
         }
 
-        private void AddRows(HtmlDocument page, List<string> columns, string list, HashSet<string> seen)
+        /// <returns>How many offer rows the page had, including offers already read.</returns>
+        private int AddRows(HtmlDocument page, List<string> columns, string list, HashSet<string> seen)
         {
+            int rows = 0;
+
             foreach (var row in page.DocumentNode.SelectNodes("//tr[@skkresult='offer']") ?? Enumerable.Empty<HtmlNode>())
             {
+                rows++;
                 string offerId = row.GetAttributeValue("offerid", "");
                 if (!seen.Add(offerId))
                 {
@@ -122,6 +126,8 @@ namespace JobsWebScraper.Scrapers
                     WorkingType = "",
                 });
             }
+
+            return rows;
         }
 
         private async Task ReadFeedAsync(string feedUrl, HashSet<string> seen)
