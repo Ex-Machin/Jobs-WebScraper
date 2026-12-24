@@ -183,6 +183,7 @@ namespace JobsWebScraper.Controllers
             ("https://careers.epam.com/en/jobs/poland", new Epam()),
             ("https://jobs.siemens.com/en_US/externaljobs/SearchJobs/?42386=%5B812023%5D&listFilterMode=1&folderRecordsPerPage=6&folderOffset=0", new PageList("Siemens", "//article[contains(@class,'article--result')]", ".//h3/a", city: ".//span[@class='list-item-location']", department: ".//span[@class='list-item-family']", link: ".//h3/a", nextPages: "https://jobs.siemens.com/en_US/externaljobs/SearchJobs/?42386=%5B812023%5D&listFilterMode=1&folderRecordsPerPage=6&folderOffset={1}")),
             ("https://www.hitachienergy.com/pl/pl/careers/open-jobs", new HitachiEnergy()),
+            ("https://dac.digital/open-positions/", new PageList("DAC.digital", "//a[contains(@class,'block-jobs__item')]", ".//h4", city: ".//div[contains(@class,'fz-tag--filled')]", rendered: true)),
         };
 
         [HttpGet("sites")]
