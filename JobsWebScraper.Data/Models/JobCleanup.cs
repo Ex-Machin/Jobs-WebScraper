@@ -37,13 +37,14 @@ namespace JobsWebScraper.Models
 
         /// <summary>Parts of a place that say nothing a filter needs: the country, a region or a postal code.</summary>
         private static readonly Regex NoisePart = new(
-            @"^(Poland|Polska|PL|POL|\d{2}-\d{3}|(\p{L}+ )?(Voivodeship|Province)|(województwo )?("
+            @"^(Poland|Polska|PL|POL|\d{2}-\d{3}|(Lesser|Greater) Poland|(\p{L}+ )*(Voivodeship|Province)|(województwo )?("
             + "dolnośląskie|dolnoslaskie|kujawsko-pomorskie|lubelskie|lubuskie|łódzkie|lodzkie|małopolskie|malopolskie|"
             + "mazowieckie|opolskie|podkarpackie|podlaskie|pomorskie|śląskie|slaskie|świętokrzyskie|swietokrzyskie|"
             + "warmińsko-mazurskie|warminsko-mazurskie|wielkopolskie|zachodniopomorskie))$",
             RegexOptions.IgnoreCase);
 
-        private static readonly Regex TrailingCountry = new(@"\s+(Poland|Polska)$", RegexOptions.IgnoreCase);
+        // "Gdansk Poland" -> "Gdansk", but "Lesser Poland" and "Greater Poland" are regions, dropped whole below
+        private static readonly Regex TrailingCountry = new(@"(?<!\b(Lesser|Greater))\s+(Poland|Polska)$", RegexOptions.IgnoreCase);
         private static readonly Regex PostalCode = new(@"\b\d{2}-\d{3}\b");
 
         public static void Tidy(Job job)
