@@ -45,6 +45,7 @@ namespace JobsWebScraper.Controllers
                 ("https://apply.workable.com/getresponse", new Workable("GetResponse")),
                 ("https://apply.workable.com/acoustic-3", new Workable("Acoustic")),
                 ("https://careers.kemira.com/search/?q=&locationsearch=Poland", new SuccessFactors("Kemira")),
+                ("https://clickmeeting.traffit.com/career/", new Traffit("ClickMeeting")),
             };
 
             var results = new List<ScrapeResult>();
