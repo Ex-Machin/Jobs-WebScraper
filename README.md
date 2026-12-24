@@ -111,7 +111,6 @@ The app is for finding jobs in Gdańsk, Sopot and Gdynia, at companies that most
 
 - Filter jobs by remote, hybrid or on-site. Many scrapers leave the work type empty, so it also has to be worked out from the title and place ("Remote", "Zdalnie", "Hybrid", "Virtual").
 - Write city names the same way everywhere ("Gdansk" and "Gdańsk", "Trójmiasto"), so filtering by city works.
-- Optionally, mark offers as interesting, applied or hidden, keyed by their link so the marks survive each run.
 
 ### Phase 2: more companies
 
@@ -120,21 +119,30 @@ The app is for finding jobs in Gdańsk, Sopot and Gdynia, at companies that most
 - Find more companies that don't post on the big job boards: Invest in Pomerania's investors, the Pomeranian special economic zone, tenants of office complexes such as Olivia, Alchemia and Garnizon, and suppliers of the shipyards and the port.
 - Move the website list out of the code into a file or the database, so adding a company needs no rebuild.
 
-### Phase 3: deployment
+### Phase 3: accounts
+
+Signing in stays optional: anyone can browse and filter the jobs. An account adds features.
+
+- **Users** mark offers as interesting, applied or hidden, and hidden offers drop out of their list. Marks are keyed by the offer's link, because every run saves the jobs anew, and a mark comes back if its offer reappears.
+- **Admins** see the websites dashboard and run the scrapers. This replaces the shared developer password.
+- Accounts use ASP.NET Core Identity in the web app, in the same database: hashed passwords, and a lockout per account rather than per address. The first admin is created from user-secrets.
+- Users can delete their account, which deletes their marks too. A short privacy note says what is stored.
+
+### Phase 4: deployment
 
 - Deploy the `queue` branch behind a reverse proxy, over HTTPS.
-- Make the app read each visitor's real address from the proxy. The developer sign-in locks out by address, and without this, every visitor would share the proxy's address.
+- Make the app read each visitor's real address from the proxy, so logs and any limits by address see real visitors rather than the proxy.
 - Give the database login only the rights it needs, and set up backups.
 - Reach the websites that block the scraper. Try the company's job platform first, which is often unprotected, then a slower real browser. Leave alone sites that clearly refuse scraping.
 
-### Phase 4: running on its own
+### Phase 5: running on its own
 
 - Scrape every website on a schedule, for example nightly. The API already runs one scrape at a time.
 - Run the scrapers that make plain web requests in parallel, at most one or two requests per website at once. Keep the Chrome ones one at a time.
 - Report websites that need a look, for example "Nothing found" several runs in a row, or a changed layout.
 - Optionally, send a daily summary of jobs matching chosen keywords, by email or Telegram.
 
-### Phase 5: tests
+### Phase 6: tests
 
 - Test each shared scraper against saved copies of real pages, and test the tricky logic: the eRecruiter and pracuj.pl completeness checks, and PageList's paging.
 - Build and run the tests on GitHub for every push to `queue`.
@@ -144,6 +152,6 @@ The app is for finding jobs in Gdańsk, Sopot and Gdynia, at companies that most
 A cloud code review (`/code-review ultra` in Claude Code) checks the changes between a branch and its base. Two are planned:
 
 1. After phases 1–2, the whole project. Run it through a pull request whose base is a branch at the first commit, so the review covers all the code.
-2. After phase 3, only the work since the first review. Run it through a pull request whose base is a branch at the last reviewed commit.
+2. After phases 3–4 (accounts and deployment), only the work since the first review. Run it through a pull request whose base is a branch at the last reviewed commit.
 
 These pull requests are never merged. In between, `/code-review high` reviews each batch of work.
