@@ -231,9 +231,10 @@ namespace JobsWebScraper.Controllers
                 List<Job> jobs = await scraper.Scrape(url, browser);
                 run.JobsFound = jobs.Count;
 
-                if (jobs.Count == 0 && !scraper.CanBeEmpty)
+                // A bot check or a slow or changed page is more likely than a company with no openings,
+                // so the saved jobs stay. Scrapers that can be empty are trusted unless the page says otherwise.
+                if (jobs.Count == 0 && (!scraper.CanBeEmpty || page.LooksBlocked))
                 {
-                    // More likely a slow or changed page than a company with no openings.
                     _logger.LogWarning("{Company}: no jobs found, keeping the saved ones", company);
                     run.Outcome = page.LooksBlocked ? ScrapeOutcome.Blocked : ScrapeOutcome.NothingFound;
                     result = new ScrapeResult(company, 0, "No jobs found, kept the saved ones");
