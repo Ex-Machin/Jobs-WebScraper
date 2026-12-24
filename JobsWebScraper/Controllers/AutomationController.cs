@@ -232,8 +232,9 @@ namespace JobsWebScraper.Controllers
                 run.JobsFound = jobs.Count;
 
                 // A bot check or a slow or changed page is more likely than a company with no openings,
-                // so the saved jobs stay. Scrapers that can be empty are trusted unless the page says otherwise.
-                if (jobs.Count == 0 && (!scraper.CanBeEmpty || page.LooksBlocked))
+                // so the saved jobs stay. Scrapers that can be empty are trusted unless the page says otherwise:
+                // a bot check, or a layout unlike last time, which is how a redesign that hides the offers shows.
+                if (jobs.Count == 0 && (!scraper.CanBeEmpty || page.LooksBlocked || await LayoutChanged(company, page)))
                 {
                     _logger.LogWarning("{Company}: no jobs found, keeping the saved ones", company);
                     run.Outcome = page.LooksBlocked ? ScrapeOutcome.Blocked : ScrapeOutcome.NothingFound;
@@ -263,6 +264,23 @@ namespace JobsWebScraper.Controllers
             await SaveRun(run);
 
             return result;
+        }
+
+        /// <summary>True when the page's layout differs from the one recorded on the company's last run that had one.</summary>
+        private async Task<bool> LayoutChanged(string company, PageCheck page)
+        {
+            if (page.Signature is null)
+            {
+                return false;
+            }
+
+            string? previous = await _context.ScrapeRuns
+                .Where(r => r.Company == company && r.PageSignature != null)
+                .OrderByDescending(r => r.StartedAt)
+                .Select(r => r.PageSignature)
+                .FirstOrDefaultAsync();
+
+            return previous is not null && previous != page.Signature;
         }
 
         /// <summary>
