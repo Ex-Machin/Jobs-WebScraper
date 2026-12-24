@@ -46,9 +46,10 @@ namespace JobsWebScraper.Services
 
                 return new PageCheck(status, blocked, response.IsSuccessStatusCode && isHtml && !blocked ? Fingerprint(body) : null);
             }
-            catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException)
+            catch (Exception)
             {
-                // unreachable or too slow; the scraper's own error will say more
+                // unreachable, too slow or unreadable (an unknown charset, for example);
+                // this check only adds detail, so it must never stop the scrape, and the scraper's own error will say more
                 return new PageCheck(null, false, null);
             }
         }
