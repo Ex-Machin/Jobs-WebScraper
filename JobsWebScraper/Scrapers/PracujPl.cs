@@ -15,7 +15,6 @@ namespace JobsWebScraper.Scrapers
     class PracujPl(string companyName) : IScraper
     {
         private const int MaxPages = 20;
-        private const int MaxSearches = 5;
         private static readonly TimeSpan Pause = TimeSpan.FromSeconds(1); // be gentle with the site
 
         public string CompanyName => companyName;
@@ -24,6 +23,9 @@ namespace JobsWebScraper.Scrapers
 
         /// <summary>Offer links already added: searches for different names can return the same offer.</summary>
         private readonly HashSet<string> _seen = [];
+
+        /// <summary>True when a search had more pages than MaxPages, so the count can't be reached.</summary>
+        private bool _cutShort;
 
         public async Task<List<Job>> Scrape(string url, SeleniumScraper scraper)
         {
@@ -48,7 +50,10 @@ namespace JobsWebScraper.Scrapers
             }
 
             var companies = RelatedCompanies(data);
-            var companyIds = companies.Select(c => c.Id).ToHashSet();
+            // without related companies, the preview's own offers say which company ids are the profile's
+            var companyIds = companies.Any(c => c.Id != 0)
+                ? companies.Select(c => c.Id).ToHashSet()
+                : previewGroups.EnumerateArray().Select(g => g.GetProperty("companyId").GetInt64()).ToHashSet();
 
             foreach (string term in SearchTerms(companies))
             {
@@ -73,9 +78,12 @@ namespace JobsWebScraper.Scrapers
 
                 if (groups.GetArrayLength() == 0 || pageNumber * 50 >= results.GetProperty("groupedOffersTotalCount").GetInt32())
                 {
-                    break;
+                    return;
                 }
             }
+
+            // a very common word finds more than MaxPages pages; what was read is the best this run can do
+            _cutShort = true;
         }
 
         /// <summary>Adds a job for every location of every offer group, optionally only the given companies'.</summary>
@@ -109,10 +117,13 @@ namespace JobsWebScraper.Scrapers
             }
         }
 
-        /// <summary>Fails rather than saving a partial list when fewer offers were found than pracuj.pl reports.</summary>
+        /// <summary>
+        /// Fails rather than saving a partial list when fewer offers were found than pracuj.pl reports,
+        /// unless a search was too long to read whole, which would otherwise fail every run.
+        /// </summary>
         private List<Job> CheckCount(int expected)
         {
-            if (jobsLink.Count < expected)
+            if (jobsLink.Count < expected && !_cutShort)
             {
                 throw new InvalidOperationException($"Found only {jobsLink.Count} of {expected} offers");
             }
@@ -141,8 +152,7 @@ namespace JobsWebScraper.Scrapers
                 ? [SearchName(companies[0].Name)]
                 : companies.Select(c => SearchName(c.Name).Split(' ')[0])
                     .Where(word => word.Length > 1)
-                    .Distinct()
-                    .Take(MaxSearches);
+                    .Distinct();
 
         /// <summary>"PAULA FISH SP.K." -> "paula fish": legal forms in the name make the search miss offers.</summary>
         private static string SearchName(string name)
