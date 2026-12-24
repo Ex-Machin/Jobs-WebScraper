@@ -109,8 +109,8 @@ The app is for finding jobs in Gdańsk, Sopot and Gdynia, at companies that most
 
 ### Phase 1: browsing the jobs
 
-- Filter jobs by remote, hybrid or on-site. Many scrapers leave the work type empty, so it also has to be worked out from the title and place ("Remote", "Zdalnie", "Hybrid", "Virtual").
-- Write city names the same way everywhere ("Gdansk" and "Gdańsk", "Trójmiasto"), so filtering by city works.
+- Done: filter jobs by remote, hybrid or on-site. Many scrapers leave the work type empty, so it is also worked out from the title and place ("Remote", "Zdalnie", "Hybrid", "Virtual"). Jobs that still don't say show under "Not stated".
+- Done: write city names the same way everywhere ("Gdansk" becomes "Gdańsk", "Tricity" becomes "Trójmiasto", and the country, region and postal code are left out), so filtering by city works.
 
 ### Phase 2: more companies
 
