@@ -125,7 +125,8 @@ Signing in stays optional: anyone can browse and filter the jobs. An account add
 
 - **Users** mark offers as interesting, applied or hidden, and hidden offers drop out of their list. Marks are keyed by the offer's link, because every run saves the jobs anew, and a mark comes back if its offer reappears.
 - **Admins** see the websites dashboard and run the scrapers. This replaces the shared developer password.
-- Accounts use ASP.NET Core Identity in the web app, in the same database: hashed passwords, and a lockout per account rather than per address. The first admin is created from user-secrets.
+- People sign up with an email and password, or sign in with Google or GitHub. Email sign-up confirms the address, and a forgotten password is reset by email.
+- Accounts use ASP.NET Core Identity in the web app, in the same database: hashed passwords, and a lockout per account rather than per address. The first admin is created from user-secrets, and so are the Google and GitHub app secrets.
 - Users can delete their account, which deletes their marks too. A short privacy note says what is stored.
 
 ### Phase 4: deployment
