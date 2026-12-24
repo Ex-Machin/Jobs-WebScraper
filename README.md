@@ -97,3 +97,53 @@ When a company lists its offers on its own page, `PageList` reads them with XPat
 ("https://www.griddynamics.com/careers/discover-openings", new PageList("Grid Dynamics", "//a[contains(@class,'job-row')]", ".//div[@class='job-title']",
     city: ".//div[@class='job-location']", only: "Poland")),
 ```
+
+## Roadmap
+
+The app is for finding jobs in Gdańsk, Sopot and Gdynia, at companies that mostly don't post on the big job boards. Some decisions are settled:
+
+- Every run replaces a company's saved jobs with what its website shows now, so the list is always current. Old offers aren't kept as history.
+- Jobs elsewhere in Poland stay in the list. A company with an office here may hire someone local for a remote role.
+- A scraper that reads a page's HTML keeps the saved jobs when it finds nothing, because a redesign or a slow page also comes back empty. Seeing stale offers is better than losing real ones.
+- The deployed app runs the `queue` branch. `master` is filled from the queue a few commits a day, to keep the GitHub profile active.
+
+### Phase 1: browsing the jobs
+
+- Filter jobs by remote, hybrid or on-site. Many scrapers leave the work type empty, so it also has to be worked out from the title and place ("Remote", "Zdalnie", "Hybrid", "Virtual").
+- Write city names the same way everywhere ("Gdansk" and "Gdańsk", "Trójmiasto"), so filtering by city works.
+- Optionally, mark offers as interesting, applied or hidden, keyed by their link so the marks survive each run.
+
+### Phase 2: more companies
+
+- Finish the companies left over in the spreadsheet: EPAM, which needs its own scraper, then Siemens, Hitachi Energy, Yamaha, AMS and SoftServe. Retry Capgemini, Nethansa and DAC.digital, whose sites were down.
+- Run the pracuj.pl companies from the dashboard once, and fix any that fail.
+- Find more companies that don't post on the big job boards: Invest in Pomerania's investors, the Pomeranian special economic zone, tenants of office complexes such as Olivia, Alchemia and Garnizon, and suppliers of the shipyards and the port.
+- Move the website list out of the code into a file or the database, so adding a company needs no rebuild.
+
+### Phase 3: deployment
+
+- Deploy the `queue` branch behind a reverse proxy, over HTTPS.
+- Make the app read each visitor's real address from the proxy. The developer sign-in locks out by address, and without this, every visitor would share the proxy's address.
+- Give the database login only the rights it needs, and set up backups.
+- Reach the websites that block the scraper. Try the company's job platform first, which is often unprotected, then a slower real browser. Leave alone sites that clearly refuse scraping.
+
+### Phase 4: running on its own
+
+- Scrape every website on a schedule, for example nightly. The API already runs one scrape at a time.
+- Run the scrapers that make plain web requests in parallel, at most one or two requests per website at once. Keep the Chrome ones one at a time.
+- Report websites that need a look, for example "Nothing found" several runs in a row, or a changed layout.
+- Optionally, send a daily summary of jobs matching chosen keywords, by email or Telegram.
+
+### Phase 5: tests
+
+- Test each shared scraper against saved copies of real pages, and test the tricky logic: the eRecruiter and pracuj.pl completeness checks, and PageList's paging.
+- Build and run the tests on GitHub for every push to `queue`.
+
+### Code reviews
+
+A cloud code review (`/code-review ultra` in Claude Code) checks the changes between a branch and its base. Two are planned:
+
+1. After phases 1–2, the whole project. Run it through a pull request whose base is a branch at the first commit, so the review covers all the code.
+2. After phase 3, only the work since the first review. Run it through a pull request whose base is a branch at the last reviewed commit.
+
+These pull requests are never merged. In between, `/code-review high` reviews each batch of work.
