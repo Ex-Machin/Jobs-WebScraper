@@ -16,7 +16,7 @@ namespace JobsWebScraper.Models
 
         // in a title or a place, only plain words count: "Remote Sensing Engineer" is rare, "office manager" is not
         private static readonly Regex HybridWord = new(@"\bhybr(id|ydow|ydow[aey])\w*", RegexOptions.IgnoreCase);
-        private static readonly Regex RemoteWord = new(@"\b(remote|zdaln\w*|home office|virtual)\b", RegexOptions.IgnoreCase);
+        private static readonly Regex RemoteWord = new(@"\b(remote(ly)?|zdaln\w*|home office|virtual)\b", RegexOptions.IgnoreCase);
         private static readonly Regex OnSiteWord = new(@"\b(on-?site|stacjonarn\w*)\b", RegexOptions.IgnoreCase);
 
         /// <summary>English and unaccented spellings of Polish cities, and the names for the Tricity.</summary>
