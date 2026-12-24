@@ -14,6 +14,9 @@ namespace JobsWebScraper.Controllers
     [Route("api/[controller]")]
     public class AutomationController : ControllerBase
     {
+        /// <summary>One scrape at a time: two would share the tables, double the requests and start a second Chrome.</summary>
+        private static readonly SemaphoreSlim RunLock = new(1, 1);
+
         private readonly MyAPIContext _context;
         private readonly ILogger<AutomationController> _logger;
         private readonly IConfiguration _configuration;
@@ -185,7 +188,21 @@ namespace JobsWebScraper.Controllers
 
         [HttpPost("all")]
         public async Task<ActionResult<List<ScrapeResult>>> Post()
-            => Ok(await ScrapeSites(Sites()));
+        {
+            if (!RunLock.Wait(0))
+            {
+                return Conflict("A scrape is already running");
+            }
+
+            try
+            {
+                return Ok(await ScrapeSites(Sites()));
+            }
+            finally
+            {
+                RunLock.Release();
+            }
+        }
 
         /// <summary>Scrapes one website, named by its company, for example POST api/automation/site?company=Hiab</summary>
         [HttpPost("site")]
@@ -198,7 +215,19 @@ namespace JobsWebScraper.Controllers
                 return NotFound($"No website for \"{company}\"");
             }
 
-            return Ok((await ScrapeSites(sites)).Single());
+            if (!RunLock.Wait(0))
+            {
+                return Conflict("A scrape is already running");
+            }
+
+            try
+            {
+                return Ok((await ScrapeSites(sites)).Single());
+            }
+            finally
+            {
+                RunLock.Release();
+            }
         }
 
         private async Task<List<ScrapeResult>> ScrapeSites(List<(string Url, IScraper Scraper)> sites)

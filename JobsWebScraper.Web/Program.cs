@@ -48,8 +48,8 @@ builder.Services.AddHttpClient<JobsApiClient>(client =>
     {
         client.DefaultRequestHeaders.Add("X-Api-Key", apiKey);
     }
-    // Scraping drives Selenium across four sites, so it runs for minutes.
-    client.Timeout = TimeSpan.FromMinutes(10);
+    // Scraping every website, one after another and some in Chrome, takes well over an hour.
+    client.Timeout = TimeSpan.FromHours(3);
 });
 
 var app = builder.Build();
