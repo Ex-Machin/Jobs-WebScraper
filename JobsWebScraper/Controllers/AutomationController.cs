@@ -258,6 +258,7 @@ namespace JobsWebScraper.Controllers
             try
             {
                 List<Job> jobs = await scraper.Scrape(url, browser);
+                jobs.ForEach(JobCleanup.Tidy);
                 run.JobsFound = jobs.Count;
 
                 // A bot check or a slow or changed page is more likely than a company with no openings,
