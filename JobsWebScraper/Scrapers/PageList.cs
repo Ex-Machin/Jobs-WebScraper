@@ -46,8 +46,19 @@ namespace JobsWebScraper.Scrapers
             for (int pageNumber = 2; nextPages is not null && pageNumber <= MaxPages; pageNumber++)
             {
                 string pageUrl = string.Format(nextPages, pageNumber, _offersRead);
+                HtmlDocument page;
 
-                if (AddOffers(await LoadAsync(pageUrl, scraper), new Uri(pageUrl), seen) == 0)
+                try
+                {
+                    page = await LoadAsync(pageUrl, scraper);
+                }
+                catch (HttpRequestException ex) when (ex.StatusCode is not null)
+                {
+                    // many sites answer the page after the last one with an error, such as 404
+                    break;
+                }
+
+                if (AddOffers(page, new Uri(pageUrl), seen) == 0)
                 {
                     break;
                 }
