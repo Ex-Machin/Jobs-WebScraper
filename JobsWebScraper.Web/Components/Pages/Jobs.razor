@@ -6,6 +6,20 @@
 
 <Toasts class="p-3" Messages="messages" Placement="ToastsPlacement.TopRight" />
 
+<div class="btn-group mb-3" role="group" aria-label="Work type">
+    @foreach (var choice in WorkTypeChoices)
+    {
+        <button type="button" class="btn @(workType == choice.Value ? "btn-primary" : "btn-outline-primary")"
+                aria-pressed="@(workType == choice.Value)" @onclick="() => ShowWorkTypeAsync(choice.Value)">
+            @choice.Label
+            @if (jobs is not null)
+            {
+                <span class="badge text-bg-light ms-1">@Count(choice.Value)</span>
+            }
+        </button>
+    }
+</div>
+
 <Grid @ref="grid" TItem="Job" AllowFiltering="true" AllowPaging="true" AllowSorting="true" AllowSelection="true"
       Class="table table-hover table-bordered table-striped" DataProvider="JobsDataProvider" PageSize="20"
       Responsive="true" RowKeySelector="(emp) => emp.Id"
@@ -34,14 +48,29 @@
         <GridColumn TItem="Job" HeaderText="City" PropertyName="City" SortKeySelector="item => item.City">
             @context.City
         </GridColumn>
+        <GridColumn TItem="Job" HeaderText="Work type" PropertyName="WorkingType" Filterable="false"
+                    SortKeySelector="item => item.WorkingType">
+            @context.WorkingType
+        </GridColumn>
 
     </GridColumns>
 
 </Grid>
 
 @code {
+    /// <summary>The work type choices above the list; null shows every job, "" the ones that don't say.</summary>
+    private static readonly (string Label, string? Value)[] WorkTypeChoices =
+    [
+        ("All", null),
+        ("Remote", WorkTypes.Remote),
+        ("Hybrid", WorkTypes.Hybrid),
+        ("On-site", WorkTypes.OnSite),
+        ("Not stated", ""),
+    ];
+
     private Grid<Job> grid = default!;
-    private IEnumerable<Job>? jobs;
+    private List<Job>? jobs;
+    private string? workType;
 
     private List<ToastMessage> messages = new List<ToastMessage>();
 
@@ -53,6 +82,10 @@
             {
                 await using var db = await DbFactory.CreateDbContextAsync();
                 jobs = await db.Job.AsNoTracking().ToListAsync();
+                // jobs saved before the cleanup existed get the same names as new ones
+                jobs.ForEach(JobCleanup.Tidy);
+                // the counts on the work type buttons need the jobs
+                await InvokeAsync(StateHasChanged);
             }
             catch (Exception ex)
             {
@@ -63,7 +96,15 @@
             }
         }
 
-        return request.ApplyTo(jobs);
+        return request.ApplyTo(workType is null ? jobs : jobs.Where(job => job.WorkingType == workType));
+    }
+
+    private int Count(string? value) => value is null ? jobs!.Count : jobs!.Count(job => job.WorkingType == value);
+
+    private async Task ShowWorkTypeAsync(string? value)
+    {
+        workType = value;
+        await grid.RefreshDataAsync();
     }
 
     private async Task OnRowClick(GridRowEventArgs<Job> args)
