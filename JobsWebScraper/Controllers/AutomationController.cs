@@ -44,6 +44,7 @@ namespace JobsWebScraper.Controllers
                 ("https://careers.smartrecruiters.com/Coface", new SmartRecruiters("Coface")),
                 ("https://apply.workable.com/getresponse", new Workable("GetResponse")),
                 ("https://apply.workable.com/acoustic-3", new Workable("Acoustic")),
+                ("https://careers.kemira.com/search/?q=&locationsearch=Poland", new SuccessFactors("Kemira")),
             };
 
             var results = new List<ScrapeResult>();
