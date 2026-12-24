@@ -6,7 +6,11 @@ namespace JobsWebScraper.Services
     /// <summary>HTTP client shared by scrapers that read a page or a public API instead of driving Chrome.</summary>
     static class JobsHttp
     {
-        public static readonly HttpClient Client = CreateClient();
+        /// <summary>
+        /// Keeps the cookies sites set, as a browser does: some set one and redirect to the same page,
+        /// and without it would redirect forever. Cookies are kept per site, so sites don't see each other's.
+        /// </summary>
+        public static readonly HttpClient Client = CreateClient(new CookieContainer());
 
         /// <summary>A client with its own cookies, for sites that keep state between pages.</summary>
         public static HttpClient CreateClient(CookieContainer? cookies = null)
