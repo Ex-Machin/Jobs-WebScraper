@@ -59,6 +59,23 @@ dotnet run --project JobsWebScraper.Web
 
 Open http://localhost:5094 to see the jobs; everyone can read them. To scrape, click **Sign in** in the top-right corner, enter the developer password, and use **Run all websites** or a website's **Run** on the websites dashboard. Set `Scraper:Headless` to `true` in `JobsWebScraper/appsettings.json` to run Chrome without a window.
 
+## Run in containers
+
+`compose.yaml` runs the database, the API and the web app with Podman (or Docker), so nothing but Podman needs to be installed. `podman compose` needs a provider: install `podman-compose` from your distribution's packages, or with `pipx install podman-compose`.
+
+1. Copy `.env.example` to `.env` and fill in the database password, the API key and the developer password. Git ignores `.env`.
+2. Build and start everything:
+
+   ```bash
+   podman compose up -d --build
+   ```
+
+3. Open http://localhost:5094. The API is on http://localhost:5235 and the database on `localhost,1433` (user `sa`), so you can add a website with SQL. All three answer only on this computer. If a port is taken, for example by the database from the setup above, set `DB_PORT`, `API_PORT` or `WEB_PORT` in `.env`.
+
+The first start takes a while: it downloads the images, builds the apps and lets SQL Server set itself up. The API then creates the tables and fills in the websites. The jobs live in the `db-data` volume and stay when the containers are rebuilt. The containers start again with the computer only if Podman's restart service is on: `systemctl --user enable podman-restart.service`.
+
+Chrome runs inside the API container without a window. After pulling new code, run `podman compose up -d --build` again. `podman compose logs -f api` shows the API's log, and `podman compose down` stops everything; add `-v` to delete the jobs as well.
+
 ## Websites dashboard
 
 Developers open http://localhost:5094/websites (after signing in; the page isn't linked from the menu) to see every website the scrapers cover:
