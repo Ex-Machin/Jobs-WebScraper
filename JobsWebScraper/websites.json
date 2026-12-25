@@ -1,0 +1,1118 @@
+[
+  {
+    "company": "Hiab",
+    "url": "https://careers.hiab.com/go/Job-Listing/9554501/",
+    "scraper": "Hiab",
+    "settings": {}
+  },
+  {
+    "company": "Nationale-Nederlanden",
+    "url": "https://nngroup.wd3.myworkdayjobs.com/WDExternal",
+    "scraper": "Workday",
+    "settings": {}
+  },
+  {
+    "company": "Wilhelmsen",
+    "url": "https://wilhelmsen.wd3.myworkdayjobs.com/Wilhelmsen",
+    "scraper": "Workday",
+    "settings": {}
+  },
+  {
+    "company": "Fujifilm",
+    "url": "https://fujifilm.wd3.myworkdayjobs.com/Regional_External_Career",
+    "scraper": "Workday",
+    "settings": {}
+  },
+  {
+    "company": "WNS",
+    "url": "https://careers.smartrecruiters.com/WNSGlobalServices144",
+    "scraper": "SmartRecruiters",
+    "settings": {}
+  },
+  {
+    "company": "Coface",
+    "url": "https://careers.smartrecruiters.com/Coface",
+    "scraper": "SmartRecruiters",
+    "settings": {}
+  },
+  {
+    "company": "GetResponse",
+    "url": "https://apply.workable.com/getresponse",
+    "scraper": "Workable",
+    "settings": {}
+  },
+  {
+    "company": "Acoustic",
+    "url": "https://apply.workable.com/acoustic-3",
+    "scraper": "Workable",
+    "settings": {}
+  },
+  {
+    "company": "Kemira",
+    "url": "https://careers.kemira.com/search/?q=&locationsearch=Poland",
+    "scraper": "SuccessFactors",
+    "settings": {}
+  },
+  {
+    "company": "ClickMeeting",
+    "url": "https://clickmeeting.traffit.com/career/",
+    "scraper": "Traffit",
+    "settings": {}
+  },
+  {
+    "company": "Wakacje.pl",
+    "url": "https://wakacjetomy.pl/",
+    "scraper": "Softgarden",
+    "settings": {}
+  },
+  {
+    "company": "ERGO Hestia",
+    "url": "https://kariera.ergohestia.pl/job-offers/list/",
+    "scraper": "ErgoHestia",
+    "settings": {}
+  },
+  {
+    "company": "Collab Management",
+    "url": "https://collabmgmt.pl/career-page/",
+    "scraper": "CollabManagement",
+    "settings": {}
+  },
+  {
+    "company": "Credit Agricole",
+    "url": "https://www.credit-agricole.pl/kariera",
+    "scraper": "CreditAgricole",
+    "settings": {}
+  },
+  {
+    "company": "Luxoft",
+    "url": "https://career.luxoft.com/jobs/poland-jobs",
+    "scraper": "Luxoft",
+    "settings": {}
+  },
+  {
+    "company": "QLOC",
+    "url": "https://qloc.elevato.net/",
+    "scraper": "Elevato",
+    "settings": {}
+  },
+  {
+    "company": "Lufthansa Systems",
+    "url": "https://www.lhsystems.pl/pl/career/offers",
+    "scraper": "LufthansaSystems",
+    "settings": {}
+  },
+  {
+    "company": "Thomson Reuters",
+    "url": "https://thomsonreuters.wd5.myworkdayjobs.com/External_Career_Site",
+    "scraper": "Workday",
+    "settings": {
+      "countryFilter": "Location_Country"
+    }
+  },
+  {
+    "company": "ING",
+    "url": "https://careers.ing.com/en/search-jobs/Poland/3121/2/798544/52/19/50/2",
+    "scraper": "Radancy",
+    "settings": {}
+  },
+  {
+    "company": "Sygnity",
+    "url": "https://www.sygnity.pl/kariera/oferty-pracy/",
+    "scraper": "Sygnity",
+    "settings": {}
+  },
+  {
+    "company": "Vorwerk",
+    "url": "https://www.vorwerk.com/pl/pl/c/strona-glowna/wspolpracuj-z-nami/vorwerk.html",
+    "scraper": "Vorwerk",
+    "settings": {}
+  },
+  {
+    "company": "ARS T&TT",
+    "url": "https://ars-traffic.com/careers/",
+    "scraper": "WpJobOpenings",
+    "settings": {}
+  },
+  {
+    "company": "Funk International Polska",
+    "url": "https://pracodawcy.pracuj.pl/company/20053996",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Odyssey Logistics",
+    "url": "https://pracodawcy.pracuj.pl/company/20311616",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Paula Fish",
+    "url": "https://pracodawcy.pracuj.pl/profile/paula-fish-sp-k,bc0vmza,pl",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Into the Unknown",
+    "url": "https://pracodawcy.pracuj.pl/company/1074191572",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Torus",
+    "url": "https://pracodawcy.pracuj.pl/company/20073322",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Predictx",
+    "url": "https://jobs.lever.co/pibenchmark",
+    "scraper": "Lever",
+    "settings": {}
+  },
+  {
+    "company": "Bayer",
+    "url": "https://bayer.wd103.myworkdayjobs.com/Bayer_External_Career_Site",
+    "scraper": "Workday",
+    "settings": {
+      "countryFilter": "country"
+    }
+  },
+  {
+    "company": "ORLEN",
+    "url": "https://www.orlen.pl/pl/kariera/oferty-pracy",
+    "scraper": "ERecruiter",
+    "settings": {}
+  },
+  {
+    "company": "One House",
+    "url": "https://one-house.pl/kariera-w-oh/",
+    "scraper": "OneHouse",
+    "settings": {}
+  },
+  {
+    "company": "Polish Agro",
+    "url": "https://polishagro.pl/kariera/oferty-pracy",
+    "scraper": "HrManager",
+    "settings": {
+      "customer": "danishagro_tr",
+      "departmentId": 18998
+    }
+  },
+  {
+    "company": "HORPOL-TECH",
+    "url": "https://pracodawcy.pracuj.pl/company/1074110530",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Grupa Energa",
+    "url": "https://pracodawcy.pracuj.pl/profile/grupa-energa,ycqd0h7,pl",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "MIK Food",
+    "url": "https://pracodawcy.pracuj.pl/company/20019100",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Masterlease",
+    "url": "https://pracodawcy.pracuj.pl/company/18800306",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Acxiom",
+    "url": "https://pracodawcy.pracuj.pl/profile/acxiom-gsc-polska,2zoaojp,pl",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Macgregor",
+    "url": "https://careers.macgregor.com/search",
+    "scraper": "Macgregor",
+    "settings": {}
+  },
+  {
+    "company": "Alior",
+    "url": "https://www.aliorbank.pl/dodatkowe-informacje/kariera/aktualne-oferty-pracy.html",
+    "scraper": "Alior",
+    "settings": {}
+  },
+  {
+    "company": "ISS",
+    "url": "https://www.pl.issworld.com/kariera/oferty-pracy",
+    "scraper": "ERecruiter",
+    "settings": {}
+  },
+  {
+    "company": "Tfbank",
+    "url": "https://tfbank.teamtailor.com/",
+    "scraper": "Teamtailor",
+    "settings": {}
+  },
+  {
+    "company": "KlinikaBocian",
+    "url": "https://klinikabocian.pl/klinika/kariera",
+    "scraper": "KlinikaBocian",
+    "settings": {}
+  },
+  {
+    "company": "ReCrewHR",
+    "url": "https://recrewhr.pl/oferty-pracy",
+    "scraper": "ReCrewHR",
+    "settings": {}
+  },
+  {
+    "company": "Marsh",
+    "url": "https://careers.marsh.com/eu/en/poland-warsaw-opportunities",
+    "scraper": "Phenom",
+    "settings": {}
+  },
+  {
+    "company": "PSE",
+    "url": "https://www.pse.pl/kariera/oferty-pracy",
+    "scraper": "ERecruiter",
+    "settings": {}
+  },
+  {
+    "company": "WeNet",
+    "url": "https://wenet.pl/kariera/oferty-pracy",
+    "scraper": "ERecruiter",
+    "settings": {}
+  },
+  {
+    "company": "BEST",
+    "url": "https://spojrznapraceinaczej.pl/oferty-pracy/",
+    "scraper": "ERecruiter",
+    "settings": {}
+  },
+  {
+    "company": "Impuls Leasing",
+    "url": "https://impuls-leasing.pl/dolacz-do-impuls-leasing-polska/",
+    "scraper": "ERecruiter",
+    "settings": {}
+  },
+  {
+    "company": "LG Energy Solution",
+    "url": "https://lgensol.pl/en/career/job-offers/",
+    "scraper": "ERecruiter",
+    "settings": {}
+  },
+  {
+    "company": "Schindler",
+    "url": "https://schindler.pracujunas.pl/",
+    "scraper": "ERecruiter",
+    "settings": {}
+  },
+  {
+    "company": "LUX MED",
+    "url": "https://www.luxmed.pl/kariera/oferty-pracy",
+    "scraper": "ERecruiter",
+    "settings": {}
+  },
+  {
+    "company": "BGK",
+    "url": "https://www.bgk.pl/kariera-w-bgk/oferty-pracy-i-praktyk/",
+    "scraper": "ERecruiter",
+    "settings": {}
+  },
+  {
+    "company": "Apteka Gemini",
+    "url": "https://www.geminipolska.com.pl/kariera/oferty-pracy",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//div[@class='card-article']",
+      "title": ".//h3",
+      "city": ".//h5",
+      "link": ".//a[contains(@class,'card-button')]",
+      "nextPages": "https://www.geminipolska.com.pl/kariera/oferty-pracy?page={0}"
+    }
+  },
+  {
+    "company": "Adar",
+    "url": "https://adar.pl/kariera/oferty-pracy/",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//article[contains(@class,'career-post')]",
+      "title": ".//h2",
+      "city": ".//p[contains(@class,'pro-job-location')]"
+    }
+  },
+  {
+    "company": "Damen",
+    "url": "https://damen.wd3.myworkdayjobs.com/Damen_Careers",
+    "scraper": "Workday",
+    "settings": {}
+  },
+  {
+    "company": "Wolters Kluwer",
+    "url": "https://wk.wd3.myworkdayjobs.com/External",
+    "scraper": "Workday",
+    "settings": {}
+  },
+  {
+    "company": "PPG",
+    "url": "https://ppg.wd5.myworkdayjobs.com/PPG_CAREERS",
+    "scraper": "Workday",
+    "settings": {}
+  },
+  {
+    "company": "Citi Handlowy",
+    "url": "https://citi.wd5.myworkdayjobs.com/2",
+    "scraper": "Workday",
+    "settings": {
+      "countryFilter": "Country_and_Jurisdiction"
+    }
+  },
+  {
+    "company": "Arrow",
+    "url": "https://arrow.wd1.myworkdayjobs.com/AC",
+    "scraper": "Workday",
+    "settings": {
+      "countryFilter": "Location_Country"
+    }
+  },
+  {
+    "company": "State Street",
+    "url": "https://statestreet.wd1.myworkdayjobs.com/Global",
+    "scraper": "Workday",
+    "settings": {
+      "countryFilter": "Location_Country"
+    }
+  },
+  {
+    "company": "Erste",
+    "url": "https://erstebp.wd502.myworkdayjobs.com/Kariera",
+    "scraper": "Workday",
+    "settings": {
+      "countryFilter": ""
+    }
+  },
+  {
+    "company": "Grupa Progres",
+    "url": "https://grupaprogres.traffit.com/career/",
+    "scraper": "Traffit",
+    "settings": {}
+  },
+  {
+    "company": "Just In Time",
+    "url": "https://jit.traffit.com/career/",
+    "scraper": "Traffit",
+    "settings": {}
+  },
+  {
+    "company": "Rödl & Partner",
+    "url": "https://roedl.elevato.net/",
+    "scraper": "Elevato",
+    "settings": {}
+  },
+  {
+    "company": "ABAX",
+    "url": "https://careers.abax.com/",
+    "scraper": "Teamtailor",
+    "settings": {
+      "country": "Poland"
+    }
+  },
+  {
+    "company": "Greencarrier",
+    "url": "https://career.greencarrier.com/",
+    "scraper": "Teamtailor",
+    "settings": {
+      "country": "Poland"
+    }
+  },
+  {
+    "company": "cargo-partner",
+    "url": "https://jobs.lever.co/cargo-partner",
+    "scraper": "Lever",
+    "settings": {}
+  },
+  {
+    "company": "Famobra",
+    "url": "https://famobra.com/career",
+    "scraper": "HrManager",
+    "settings": {
+      "customer": "fleggaard",
+      "departmentId": 18969
+    }
+  },
+  {
+    "company": "Mowi",
+    "url": "https://mowi.com/pl/kariera/oferty-pracy/",
+    "scraper": "HrManager",
+    "settings": {
+      "customer": "marineharvest",
+      "departmentId": 21715
+    }
+  },
+  {
+    "company": "LOGISTEED",
+    "url": "https://logisteed.elevato.net/",
+    "scraper": "Elevato",
+    "settings": {}
+  },
+  {
+    "company": "LEO Pharma",
+    "url": "https://jobs.leo-pharma.com/search/?q=&locationsearch=Poland",
+    "scraper": "SuccessFactors",
+    "settings": {}
+  },
+  {
+    "company": "Bank Pekao",
+    "url": "https://karieranabank.pl/search/?q=",
+    "scraper": "SuccessFactors",
+    "settings": {}
+  },
+  {
+    "company": "Bunge",
+    "url": "https://jobs.bunge.com/search/?q=&locationsearch=Poland",
+    "scraper": "SuccessFactors",
+    "settings": {}
+  },
+  {
+    "company": "Scania",
+    "url": "https://jobs.scania.com/search/?q=&locationsearch=Poland",
+    "scraper": "SuccessFactors",
+    "settings": {}
+  },
+  {
+    "company": "Wärtsilä",
+    "url": "https://careers.wartsila.com/search/?q=&locationsearch=Poland",
+    "scraper": "SuccessFactors",
+    "settings": {}
+  },
+  {
+    "company": "Inbank",
+    "url": "https://inbank.pl/kariera-w-inbank",
+    "scraper": "Greenhouse",
+    "settings": {
+      "board": "inbank",
+      "country": "Poland"
+    }
+  },
+  {
+    "company": "Armatis",
+    "url": "https://emploi.armatis.com/pl/",
+    "scraper": "Recruitee",
+    "settings": {
+      "countryCode": "PL"
+    }
+  },
+  {
+    "company": "TELUS Digital",
+    "url": "https://jobs.ashbyhq.com/telus-digital",
+    "scraper": "Ashby",
+    "settings": {
+      "country": "Poland"
+    }
+  },
+  {
+    "company": "Bluestone PIM",
+    "url": "https://bluestonepim.bamboohr.com/careers",
+    "scraper": "BambooHr",
+    "settings": {
+      "country": "Poland"
+    }
+  },
+  {
+    "company": "DNV",
+    "url": "https://ecyq.fa.em2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1",
+    "scraper": "OracleHcm",
+    "settings": {
+      "countryCode": "PL"
+    }
+  },
+  {
+    "company": "Bechtel",
+    "url": "https://jobs.bechtel.com/us/en/search-results",
+    "scraper": "Phenom",
+    "settings": {}
+  },
+  {
+    "company": "DHL",
+    "url": "https://careers.dhl.com/eu/pl/search-results",
+    "scraper": "Phenom",
+    "settings": {}
+  },
+  {
+    "company": "Ricoh",
+    "url": "https://careersatricoh.com/gb/en/search-results",
+    "scraper": "Phenom",
+    "settings": {}
+  },
+  {
+    "company": "Sony Pictures",
+    "url": "https://www.sonypicturesjobs.com/location/gdynia-jobs/22978/798544-3337496-3099424/4",
+    "scraper": "Radancy",
+    "settings": {}
+  },
+  {
+    "company": "Develocraft",
+    "url": "https://develocraft.recruitify.ai/jobs",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//a[contains(@href,'/job/')][h3]",
+      "title": ".//h3",
+      "rendered": true
+    }
+  },
+  {
+    "company": "Eimskip",
+    "url": "https://jobs.50skills.com/eimskip/en",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//a[contains(@href,'/eimskip/en/')]",
+      "title": ".",
+      "only": "Pol(and|ska)|Gdańsk|Gdynia",
+      "rendered": true
+    }
+  },
+  {
+    "company": "SUNZINET",
+    "url": "https://www.sunzinet.com/en/vacancies",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//li[contains(@class,'vacancy')][not(@data-category='Initiative application')]",
+      "title": ".//span[contains(@class,'title')]",
+      "city": ".//span[contains(@class,'location')]"
+    }
+  },
+  {
+    "company": "Blue Water Shipping",
+    "url": "https://bwsglobal.career.emply.com/en/career",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//div[contains(@class,'css_jobsCell')]",
+      "title": ".//h5",
+      "city": ".//h6[contains(.,'Location')]",
+      "link": ".//a[@class='boxlink']",
+      "only": "Poland",
+      "rendered": true
+    }
+  },
+  {
+    "company": "Comarch",
+    "url": "https://kariera.comarch.pl/praca/",
+    "scraper": "Comarch",
+    "settings": {}
+  },
+  {
+    "company": "PKO Bank Polski",
+    "url": "https://kariera.pkobp.pl/search/?q=",
+    "scraper": "SuccessFactors",
+    "settings": {}
+  },
+  {
+    "company": "Aker Solutions",
+    "url": "https://www.akersolutions.com/careers/job-search/?country=Poland",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//a[contains(@class,'job-item')]",
+      "title": ".//div[contains(@class,'job-item__title')]",
+      "city": ".//div[contains(@class,'job-item__location')]"
+    }
+  },
+  {
+    "company": "Adampol",
+    "url": "https://www.adampolsa.com.pl/en/jobs/",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//a[contains(@class,'uk-tile-muted')]",
+      "title": ".//h3",
+      "city": ".//div[contains(@class,'el-content')]"
+    }
+  },
+  {
+    "company": "NATEK",
+    "url": "https://natek.eu/jobs",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//table//tr[td/a[contains(@class,'extra-bold')]]",
+      "title": ".//td[1]/a",
+      "city": ".//td[3]",
+      "department": ".//td[2]",
+      "link": ".//td[1]/a",
+      "nextPages": "https://natek.eu/jobs?page={0}",
+      "rendered": true
+    }
+  },
+  {
+    "company": "PBS",
+    "url": "https://pbs.pl/kariera/",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//div[contains(@class,'tabs__content-item')][a[contains(.,'ofert')]]",
+      "title": ".//h4"
+    }
+  },
+  {
+    "company": "Sii",
+    "url": "https://sii.pl/oferty-pracy/",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//a[contains(@href,'/oferty-pracy/id/')]",
+      "title": "."
+    }
+  },
+  {
+    "company": "Energa",
+    "url": "https://grupa.energa.pl/kariera/oferty-pracy",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//a[contains(@class,'job-list__item-container')]",
+      "title": ".//h5",
+      "city": ".//p[contains(.,'Miejsce pracy')]/strong",
+      "department": ".//p[contains(.,'Pracodawca')]/strong",
+      "nextPages": "https://grupa.energa.pl/kariera/oferty-pracy?offset={1}"
+    }
+  },
+  {
+    "company": "Manpower",
+    "url": "https://www.manpower.pl/pl/all-jobs",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//a[contains(@href,'/pl/job/')]",
+      "title": "."
+    }
+  },
+  {
+    "company": "DSV",
+    "url": "https://www.dsv.com/pl-pl/kariera/wyszukiwanie-ofert-pracy?query=&location=",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//article[@class='result']",
+      "title": ".//h2",
+      "city": ".//p[contains(@class,'result__info')]",
+      "link": ".//a[contains(@class,'result__read-more-link')]",
+      "nextPages": "https://www.dsv.com/pl-pl/kariera/wyszukiwanie-ofert-pracy?query=&location=&page={0}"
+    }
+  },
+  {
+    "company": "Colliers",
+    "url": "https://careers.colliers.com/jobs?options=659&page=1",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//a[contains(@class,'attrax-vacancy-tile__title')]",
+      "title": ".",
+      "nextPages": "https://careers.colliers.com/jobs?options=659&page={0}"
+    }
+  },
+  {
+    "company": "AHK Polska",
+    "url": "https://www.ahk.pl/pl/doradztwo-rynkowe/hr/oferty-pracy",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//article[contains(@class,'teaser-card')][.//a[contains(@href,'/oferty-pracy/')]]",
+      "title": ".//h3",
+      "link": ".//a[contains(@href,'/oferty-pracy/')]"
+    }
+  },
+  {
+    "company": "Grupa Hossa",
+    "url": "https://www.hossa.gda.pl/kariera/",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//a[contains(@class,'career-offers__accordion-trigger')]",
+      "title": "."
+    }
+  },
+  {
+    "company": "Thinking Zone",
+    "url": "https://thinkingzone.pl/kariera/oferty-pracy/",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//div[contains(@class,'linp-post-list')]//h3/a",
+      "title": "."
+    }
+  },
+  {
+    "company": "ESO Audit",
+    "url": "https://esoaudit.pl/news/praca/",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//article[contains(@class,'category-praca')]",
+      "title": ".//h2"
+    }
+  },
+  {
+    "company": "mBank",
+    "url": "https://www.mbank.pl/kariera/wyszukiwarka-ofert/",
+    "scraper": "ERecruiter",
+    "settings": {
+      "list": "0B23D21DC7B54DFAA0900C44FD8CA54D"
+    }
+  },
+  {
+    "company": "Turner & Townsend",
+    "url": "https://careers.smartrecruiters.com/TurnerTownsend",
+    "scraper": "SmartRecruiters",
+    "settings": {}
+  },
+  {
+    "company": "RINA",
+    "url": "https://careers.rina.org/search/?q=&locationsearch=Poland",
+    "scraper": "SuccessFactors",
+    "settings": {}
+  },
+  {
+    "company": "Dynatrace",
+    "url": "https://www.dynatrace.com/careers/jobs/?office_locations=Gdańsk",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//div[@data-slot='job-list']//a[@data-slot='card']",
+      "title": ".//h2",
+      "city": ".//div[@data-slot='card-footer']/div[@data-slot='flex']",
+      "department": ".//p[@data-slot='card-eyebrow']",
+      "rendered": true
+    }
+  },
+  {
+    "company": "Imagination Technologies",
+    "url": "https://www.imaginationtech.com/careers/vacancies/",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//li[contains(@class,'jobs-item')]",
+      "title": ".//h3/a",
+      "city": ".//span[contains(@class,'job-list-meta')]",
+      "link": ".//h3/a",
+      "only": "Poland",
+      "rendered": true
+    }
+  },
+  {
+    "company": "Graphcore",
+    "url": "https://www.graphcore.ai/gdansk-office",
+    "scraper": "Greenhouse",
+    "settings": {
+      "board": "graphcore",
+      "country": "Poland"
+    }
+  },
+  {
+    "company": "AirHelp",
+    "url": "https://apply.workable.com/airhelp",
+    "scraper": "Workable",
+    "settings": {}
+  },
+  {
+    "company": "Speednet",
+    "url": "https://team.speednet.pl/praca",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//a[contains(@class,'tile-offer')]",
+      "title": ".//span[contains(@class,'tile-offer__title')]",
+      "department": "ancestor::div[contains(@class,'offer-group')]/h3"
+    }
+  },
+  {
+    "company": "Aiton Caldwell",
+    "url": "https://www.aitoncaldwell.pl/kariera/",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//select[@name='Oferta_pracy']/option[@value!=''][not(contains(@value,'ogólna'))]",
+      "title": "."
+    }
+  },
+  {
+    "company": "DGE",
+    "url": "https://dge.com.pl/kariera/",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//li[contains(@class,'kb-query-item')][contains(@class,'category-oferty-pracy')]",
+      "title": ".//a[contains(@class,'kb-advanced-heading-link')]",
+      "link": ".//a[contains(@class,'kb-advanced-heading-link')]"
+    }
+  },
+  {
+    "company": "Complex TSL",
+    "url": "https://complextsl.pl/kariera/",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//article[contains(@class,'category-kariera')]",
+      "title": ".//h3"
+    }
+  },
+  {
+    "company": "Schibsted Vend Polska",
+    "url": "https://schibsted-vend.pl/career/",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//a[contains(@class,'job-card')]",
+      "title": ".//h3",
+      "city": ".//address",
+      "rendered": true
+    }
+  },
+  {
+    "company": "Deutsche Bank",
+    "url": "https://db.wd3.myworkdayjobs.com/DBWebsite",
+    "scraper": "Workday",
+    "settings": {
+      "countryFilter": "Country"
+    }
+  },
+  {
+    "company": "CBRE",
+    "url": "https://careers.cbre.com/pl_PL/careers/SearchJobs/?9577=%5B17219%5D&9577_format=10224&listFilterMode=1&jobRecordsPerPage=25",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//article[contains(@class,'article--result')]",
+      "title": ".//h3/a",
+      "link": ".//h3/a",
+      "nextPages": "https://careers.cbre.com/pl_PL/careers/SearchJobs/?9577=%5B17219%5D&9577_format=10224&listFilterMode=1&jobRecordsPerPage=25&jobOffset={1}",
+      "rendered": true
+    }
+  },
+  {
+    "company": "Nordea",
+    "url": "https://careers.nordea.com/search/?q=&locationsearch=Poland",
+    "scraper": "SuccessFactors",
+    "settings": {}
+  },
+  {
+    "company": "Nowy Styl",
+    "url": "https://www.nowystyl.com/pl/kariera/oferty-pracy/biuro/",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//a[contains(@class,'m-JobOffers__item')][@href]",
+      "title": ".//p[contains(@class,'item-title')]",
+      "city": ".//p[contains(@class,'item-location')]",
+      "department": ".//p[contains(@class,'item-type')]",
+      "rendered": true
+    }
+  },
+  {
+    "company": "Grid Dynamics",
+    "url": "https://www.griddynamics.com/careers/discover-openings",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//a[contains(@class,'job-row')]",
+      "title": ".//div[@class='job-title']",
+      "city": ".//div[@class='job-location']",
+      "only": "Poland"
+    }
+  },
+  {
+    "company": "Amazon",
+    "url": "https://www.amazon.jobs/pl/location/gdansk-poland",
+    "scraper": "Amazon",
+    "settings": {}
+  },
+  {
+    "company": "Airbus",
+    "url": "https://ag.wd3.myworkdayjobs.com/Airbus",
+    "scraper": "Workday",
+    "settings": {}
+  },
+  {
+    "company": "VTS",
+    "url": "https://pracodawcy.pracuj.pl/company/20004698",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "IPG Mediabrands",
+    "url": "https://pracodawcy.pracuj.pl/profile/ipg-mediabrands,yzwmxdz,pl",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Air BP Aramco Poland",
+    "url": "https://pracodawcy.pracuj.pl/company/20060880",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Broadridge Poland",
+    "url": "https://pracodawcy.pracuj.pl/company/20204315",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Omida VLS",
+    "url": "https://pracodawcy.pracuj.pl/profile/omida-vls,nc4rbu0,pl",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Solveo",
+    "url": "https://pracodawcy.pracuj.pl/company/1074030713",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Grupa RMF",
+    "url": "https://pracodawcy.pracuj.pl/company/18798844",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Aspire Systems Poland",
+    "url": "https://pracodawcy.pracuj.pl/company/18803533",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Skills Group",
+    "url": "https://pracodawcy.pracuj.pl/company/1074126356",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Louis Dreyfus Company Polska",
+    "url": "https://pracodawcy.pracuj.pl/company/18799189",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "EIS",
+    "url": "https://pracodawcy.pracuj.pl/profile/eis,09mudgd,pl",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Invest in Pomerania",
+    "url": "https://pracodawcy.pracuj.pl/company/20009397",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Navblue",
+    "url": "https://pracodawcy.pracuj.pl/company/20190575",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Weco-Travel",
+    "url": "https://pracodawcy.pracuj.pl/company/18797570",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Hays Poland",
+    "url": "https://pracodawcy.pracuj.pl/profile/hays-poland,o2fxunb,pl",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Lyreco",
+    "url": "https://pracodawcy.pracuj.pl/profile/lyreco,zilzy0m,pl",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "iTechArt",
+    "url": "https://pracodawcy.pracuj.pl/company/1074067005",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Electrum",
+    "url": "https://pracodawcy.pracuj.pl/profile/electrum-holding-sp-z-o-o,fg9pawb,pl",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "SeaLand",
+    "url": "https://pracodawcy.pracuj.pl/company/20396982",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Investika",
+    "url": "https://pracodawcy.pracuj.pl/company/1074147712",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Salt Ship Design",
+    "url": "https://pracodawcy.pracuj.pl/company/1074107351",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Sanipor",
+    "url": "https://pracodawcy.pracuj.pl/company/1074197187",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Lamilux",
+    "url": "https://pracodawcy.pracuj.pl/company/20180649",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "Savage Marketing",
+    "url": "https://pracodawcy.pracuj.pl/company/1074241027",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "EFL",
+    "url": "https://efl.pl/pl/kariera/oferty-pracy",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//div[contains(@class,'jobs-offer-list__item')]",
+      "title": ".//a[contains(@class,'single-job-link')]",
+      "city": "./div[2]",
+      "link": ".//a[contains(@class,'single-job-link')]"
+    }
+  },
+  {
+    "company": "Nexler",
+    "url": "https://nexler.com/kariera",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//li[contains(concat(' ',@class,' '),' www-job-off__con__ul__li ')]",
+      "title": ".//*[contains(@class,'www-job-off__con__ul__li--h')]",
+      "city": ".//*[contains(@class,'www-job-off__con__ul__li__loc')]",
+      "link": ".//a[contains(@class,'www-job-off__con__ul__li__apl')]"
+    }
+  },
+  {
+    "company": "thyssenkrupp Materials Polska",
+    "url": "https://pracodawcy.pracuj.pl/company/5011569",
+    "scraper": "PracujPl",
+    "settings": {}
+  },
+  {
+    "company": "EPAM",
+    "url": "https://careers.epam.com/en/jobs/poland",
+    "scraper": "Epam",
+    "settings": {}
+  },
+  {
+    "company": "Siemens",
+    "url": "https://jobs.siemens.com/en_US/externaljobs/SearchJobs/?42386=%5B812023%5D&listFilterMode=1&folderRecordsPerPage=6&folderOffset=0",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//article[contains(@class,'article--result')]",
+      "title": ".//h3/a",
+      "city": ".//span[@class='list-item-location']",
+      "department": ".//span[@class='list-item-family']",
+      "link": ".//h3/a",
+      "nextPages": "https://jobs.siemens.com/en_US/externaljobs/SearchJobs/?42386=%5B812023%5D&listFilterMode=1&folderRecordsPerPage=6&folderOffset={1}"
+    }
+  },
+  {
+    "company": "Hitachi Energy",
+    "url": "https://www.hitachienergy.com/pl/pl/careers/open-jobs",
+    "scraper": "HitachiEnergy",
+    "settings": {}
+  },
+  {
+    "company": "DAC.digital",
+    "url": "https://dac.digital/open-positions/",
+    "scraper": "PageList",
+    "settings": {
+      "offer": "//a[contains(@class,'block-jobs__item')]",
+      "title": ".//h4",
+      "city": ".//div[contains(@class,'fz-tag--filled')]",
+      "rendered": true
+    }
+  }
+]

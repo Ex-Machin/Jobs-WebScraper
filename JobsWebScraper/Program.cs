@@ -31,7 +31,11 @@ if (string.IsNullOrEmpty(app.Configuration[JobsWebScraper.Services.ApiKeyAttribu
 // Bring the database up to date, so pulling new code never needs a separate "dotnet ef database update".
 using (var scope = app.Services.CreateScope())
 {
-    scope.ServiceProvider.GetRequiredService<MyAPIContext>().Database.Migrate();
+    var context = scope.ServiceProvider.GetRequiredService<MyAPIContext>();
+    context.Database.Migrate();
+
+    // The websites to scrape live in the database; the ones in websites.json are kept in step with the file.
+    JobsWebScraper.Services.WebsiteScrapers.Sync(context, Path.Combine(AppContext.BaseDirectory, "websites.json"), app.Logger);
 }
 
 // Configure the HTTP request pipeline.
