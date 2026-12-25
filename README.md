@@ -85,17 +85,33 @@ Sign-in uses one shared password. After five wrong passwords from one address, t
 
 ## Adding a company
 
-Add a class that implements `IScraper` in `JobsWebScraper/Scrapers`, then add it to `Sites()` in `AutomationController`. Many sites run on a shared job board, so check the existing scrapers first: `Workday`, `SmartRecruiters`, `Workable`, `Lever`, `Greenhouse`, `Ashby`, `Recruitee`, `Teamtailor`, `BambooHr`, `SuccessFactors`, `OracleHcm`, `Phenom`, `Traffit`, `Elevato`, `Softgarden`, `Radancy`, `ERecruiter`, `HrManager`, `WpJobOpenings` and `PracujPl` each take the company name and work for any company on that platform, for example:
+The websites to scrape are kept in the `Websites` table. Each row names a company, its career page, a scraper (a class in `JobsWebScraper/Scrapers`) and that scraper's settings as JSON. The settings are the class's constructor arguments by name, and the company name is passed to the scrapers that take one. The websites that come with the project are listed in `JobsWebScraper/websites.json`, and the API brings the table in step with that file each time it starts:
 
-```csharp
-("https://pracodawcy.pracuj.pl/company/20311616", new PracujPl("Odyssey Logistics")),
+- A website in the file but not in the table is added.
+- A website in both gets the file's address, scraper and settings.
+- A website that came from the file and has been taken out of it is removed.
+- Websites added straight to the table are left alone, and so is `Enabled` on every row. Set it to `0` to leave a website out of **Run all websites**; it can still be run on its own from the dashboard.
+
+To add a company for yourself, insert a row; there's nothing to rebuild or restart:
+
+```sql
+INSERT INTO Websites (Company, Url, Scraper, Settings)
+VALUES ('Odyssey Logistics', 'https://pracodawcy.pracuj.pl/company/20311616', 'PracujPl', '{}');
 ```
 
-When a company lists its offers on its own page, `PageList` reads them with XPath, without a new class: one expression finds each offer, and the others, relative to it, find the title, city, department and link. It can follow numbered pages, keep only offers that mention a place, and load the page in Chrome first when JavaScript builds the list:
+To add one for everyone, add it to `websites.json` instead. A row whose settings don't fit its scraper fails on its own with a message saying what's wrong, and the API log lists such rows when it starts.
 
-```csharp
-("https://www.griddynamics.com/careers/discover-openings", new PageList("Grid Dynamics", "//a[contains(@class,'job-row')]", ".//div[@class='job-title']",
-    city: ".//div[@class='job-location']", only: "Poland")),
+Many sites run on a shared job board, so check the existing scrapers first: `Workday`, `SmartRecruiters`, `Workable`, `Lever`, `Greenhouse`, `Ashby`, `Recruitee`, `Teamtailor`, `BambooHr`, `SuccessFactors`, `OracleHcm`, `Phenom`, `Traffit`, `Elevato`, `Softgarden`, `Radancy`, `ERecruiter`, `HrManager`, `WpJobOpenings` and `PracujPl` each take only the company name and work for any company on that platform. A site that needs its own code gets a class that implements `IScraper`, and then a row.
+
+When a company lists its offers on its own page, `PageList` reads them with XPath, without a new class: `offer` finds each offer, and `title`, `city`, `department` and `link`, relative to it, find the rest. `nextPages` follows numbered pages, `only` keeps only offers that mention a place, and `rendered` loads the page in Chrome first when JavaScript builds the list:
+
+```json
+{
+  "company": "Grid Dynamics",
+  "url": "https://www.griddynamics.com/careers/discover-openings",
+  "scraper": "PageList",
+  "settings": { "offer": "//a[contains(@class,'job-row')]", "title": ".//div[@class='job-title']", "city": ".//div[@class='job-location']", "only": "Poland" }
+}
 ```
 
 ## Roadmap
@@ -114,10 +130,10 @@ The app is for finding jobs in Gdańsk, Sopot and Gdynia, at companies that most
 
 ### Phase 2: more companies
 
-- Finish the companies left over in the spreadsheet: EPAM, which needs its own scraper, then Siemens, Hitachi Energy, Yamaha, AMS and SoftServe. Retry Capgemini, Nethansa and DAC.digital, whose sites were down.
-- Run the pracuj.pl companies from the dashboard once, and fix any that fail.
-- Find more companies that don't post on the big job boards: Invest in Pomerania's investors, the Pomeranian special economic zone, tenants of office complexes such as Olivia, Alchemia and Garnizon, and suppliers of the shipyards and the port.
-- Move the website list out of the code into a file or the database, so adding a company needs no rebuild.
+- Done: the companies left over in the spreadsheet. EPAM, Siemens, Hitachi Energy and DAC.digital were added. Yamaha and TK Elevator have no jobs in Poland. AMS, SoftServe and Cognizant check for bots, so they wait for phase 4. Capgemini's job service and Nethansa didn't answer twice.
+- Done: run the pracuj.pl companies once. Only Navblue failed, because pracuj.pl now shows it a bot check, so it waits for phase 4 too.
+- Done: move the website list out of the code into the `Websites` table, so adding a company needs no rebuild.
+- Later: find more companies that don't post on the big job boards: Invest in Pomerania's investors, the Pomeranian special economic zone, tenants of office complexes such as Olivia, Alchemia and Garnizon, and suppliers of the shipyards and the port.
 
 ### Phase 3: accounts
 
