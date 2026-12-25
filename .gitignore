@@ -370,3 +370,6 @@ Thumbs.db
 *.db
 *.db-shm
 *.db-wal
+
+# Settings for compose.yaml
+.env

@@ -1,0 +1,58 @@
+# Runs the database, the API and the web app:  podman compose up -d --build
+# The passwords and the API key come from a .env file next to this one; copy .env.example to start.
+name: jobs-webscraper
+
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env, see .env.example}
+    volumes:
+      - db-data:/var/opt/mssql
+    ports:
+      # Only this computer can reach it, for example to add a website with SQL.
+      - "127.0.0.1:${DB_PORT:-1433}:1433"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -b -Q 'SELECT 1' -o /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: JobsWebScraper/Dockerfile
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=db,1433;Database=JobsWebScraper;User Id=sa;Password=${DB_PASSWORD};TrustServerCertificate=True;"
+      Api__Key: ${API_KEY:?Set API_KEY in .env, see .env.example}
+    ports:
+      - "127.0.0.1:${API_PORT:-5235}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: JobsWebScraper.Web/Dockerfile
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=db,1433;Database=JobsWebScraper;User Id=sa;Password=${DB_PASSWORD};TrustServerCertificate=True;"
+      JobsApi__BaseUrl: http://api:8080
+      Api__Key: ${API_KEY}
+      Developer__Password: ${DEVELOPER_PASSWORD:?Set DEVELOPER_PASSWORD in .env, see .env.example}
+    volumes:
+      - web-keys:/home/app/.aspnet/DataProtection-Keys
+    ports:
+      # Plain HTTP, so only this computer can reach it until the app sits behind HTTPS (phase 4).
+      - "127.0.0.1:${WEB_PORT:-5094}:8080"
+    depends_on:
+      - api
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  web-keys:
