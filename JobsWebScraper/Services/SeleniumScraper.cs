@@ -26,7 +26,24 @@ namespace JobsWebScraper.Services
                 options.AddArgument("--window-size=1600,1200");
             }
 
-            _lazyDriver = new Lazy<IWebDriver>(() => new ChromeDriver(options));
+            // In a container (see compose.yaml) Chrome and its driver come from the system's packages,
+            // and the container is the sandbox: Chrome's own needs rights a container doesn't give.
+            if (Environment.GetEnvironmentVariable("CHROME_BIN") is { Length: > 0 } chrome)
+            {
+                options.BinaryLocation = chrome;
+            }
+
+            if (Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER") == "true")
+            {
+                options.AddArgument("--no-sandbox");
+                options.AddArgument("--disable-dev-shm-usage");
+            }
+
+            string? driver = Environment.GetEnvironmentVariable("CHROMEDRIVER_PATH");
+
+            _lazyDriver = new Lazy<IWebDriver>(() => string.IsNullOrEmpty(driver)
+                ? new ChromeDriver(options)
+                : new ChromeDriver(ChromeDriverService.CreateDefaultService(Path.GetDirectoryName(driver)!, Path.GetFileName(driver)), options));
             _rnd = new Random();
         }
 
