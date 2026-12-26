@@ -47,6 +47,7 @@ namespace JobsWebScraper.Controllers
                 ("https://careers.kemira.com/search/?q=&locationsearch=Poland", new SuccessFactors("Kemira")),
                 ("https://clickmeeting.traffit.com/career/", new Traffit("ClickMeeting")),
                 ("https://wakacjetomy.pl/", new Softgarden("Wakacje.pl")),
+                ("https://kariera.ergohestia.pl/job-offers/list/", new ErgoHestia()),
             };
 
             var results = new List<ScrapeResult>();
