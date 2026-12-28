@@ -50,6 +50,7 @@ namespace JobsWebScraper.Controllers
                 ("https://kariera.ergohestia.pl/job-offers/list/", new ErgoHestia()),
                 ("https://collabmgmt.pl/career-page/", new CollabManagement()),
                 ("https://www.credit-agricole.pl/kariera", new CreditAgricole()),
+                ("https://career.luxoft.com/jobs/poland-jobs", new Luxoft()),
             };
 
             var results = new List<ScrapeResult>();
