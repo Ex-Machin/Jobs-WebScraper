@@ -57,6 +57,7 @@ namespace JobsWebScraper.Controllers
                 ("https://thomsonreuters.wd5.myworkdayjobs.com/External_Career_Site", new Workday("Thomson Reuters", "Location_Country")),
                 ("https://careers.ing.com/en/search-jobs/Poland/3121/2/798544/52/19/50/2", new Radancy("ING")),
                 ("https://www.sygnity.pl/kariera/oferty-pracy/", new Sygnity()),
+                ("https://www.vorwerk.com/pl/pl/c/strona-glowna/wspolpracuj-z-nami/vorwerk.html", new Vorwerk()),
             };
 
             var results = new List<ScrapeResult>();
